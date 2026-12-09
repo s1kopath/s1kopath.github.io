@@ -46,7 +46,6 @@
 
     <!-- main css -->
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/projects.css">
 
 </head>
 
@@ -582,19 +581,6 @@
                     "description": "A collaborative task management application with real-time updates and team collaboration features."
                 }
             ]
-        }
-    </script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js')
-                    .then(registration => {
-                        console.log('ServiceWorker registration successful');
-                    })
-                    .catch(error => {
-                        console.log('ServiceWorker registration failed:', error);
-                    });
-            });
         }
     </script>
 </body>
