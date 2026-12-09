@@ -39,7 +39,7 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 2.7 | Curate projects: featured vs archive | Positioning | ✅ |
 | 2.8 | Redesign project cards (readable, fully clickable) | Positioning | ✅ |
 | 2.9 | Group skills instead of a logo wall | Positioning | ✅ |
-| 2.10 | Social share image (1200×630) | Positioning | ⬜ |
+| 2.10 | Social share image (1200×630) | Positioning | ✅ |
 | 2.11 | Add analytics | Positioning | ⬜ |
 | 2.12 | Smooth scrolling on all pages (your request) | Positioning | ✅ |
 | 2.13 | Floating WhatsApp button (your request) | Positioning | ✅ |
@@ -362,6 +362,11 @@ These need decisions or content from you. Start with 2.1, since most of the rest
 - **Proposed change:** A 1200×630 image with your name, the new headline and avatar, saved as `assets/images/og-card.png`, plus a separate one for the projects page.
 - **Your thoughts:**
   > 
+- **Applied (2026-12-09):**
+  - `assets/images/og-card.jpg` (home, 49 KB): new portrait on the left; name, "Experienced Software Engineer", your hero lines (stack and "Helped 20+ Businesses…"), and s1kopath.github.io. Site font and colours, thin dark bar along the bottom.
+  - `assets/images/og-card-projects.jpg` (projects page, 89 KB): "Some of My Projects", your name and title, and the six featured screenshots in a grid.
+  - Both pages' `og:image` and `twitter:image` now point to these (instead of the square avatar), plus `og:image:width/height` and alt text. Both are JPEGs well under 300 KB, which WhatsApp needs to show a preview.
+  - After this is live, LinkedIn and others may still show the old cached preview. Paste the URL into LinkedIn's Post Inspector (linkedin.com/post-inspector) to refresh it.
 
 ### 2.11 Add analytics
 
