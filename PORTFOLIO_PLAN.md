@@ -29,8 +29,8 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 1.9 | Real alt text and accessible link labels | Quick fix | ✅ |
 | 1.10 | Remove "looks clickable but isn't" effects | Quick fix | ✅ |
 | 1.11 | Pick one font | Quick fix | ✅ |
-| 1.12 | Fix contact copy that promises a newsletter | Quick fix | ⬜ |
-| 2.1 | Decide the primary audience | Positioning | ⬜ |
+| 1.12 | Fix contact copy that promises a newsletter | Quick fix | ✅ |
+| 2.1 | Decide the primary audience | Positioning | ✅ |
 | 2.2 | New hero: niche headline + call-to-action buttons | Positioning | ⬜ |
 | 2.3 | Add navigation | Positioning | ⬜ |
 | 2.4 | Add CV download | Positioning | ⬜ |
@@ -199,6 +199,8 @@ Technical and accuracy fixes. None of these need content from you, but read them
 - **Proposed change:** Title like "Let's work together" and a line that says what to contact you about and how fast you reply. The final wording depends on 2.1.
 - **Your thoughts:**
   > 
+- **Your decision:** the "for both" version (employers and clients).
+- **Applied (2026-12-09):** On both pages: heading "Let's Keep in Touch" → "Let's Work Together"; text → "Open to remote senior roles and contract projects. Based in Dhaka (GMT+6), and I usually reply within 24 hours." Adjust the reply time if 24h isn't realistic.
 
 ---
 
@@ -215,6 +217,7 @@ These need decisions or content from you. Start with 2.1, since most of the rest
   - **C. Both**, with A first and a smaller "Available for contract work" line.
 - **Your thoughts:**
   > 
+- **Your decision (2026-12-09):** C, both. Employers lead, contract work is offered alongside. Applied first in the 1.12 contact copy; drives the hero and buttons in 2.2.
 
 ### 2.2 New hero: niche headline + call-to-action buttons
 
