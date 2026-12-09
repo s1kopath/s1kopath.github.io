@@ -24,11 +24,11 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 1.4 | Remove the missing `projects.css` link | Quick fix | ✅ |
 | 1.5 | Make years of experience consistent | Quick fix | ✅ |
 | 1.6 | Fix dead and blocked project links | Quick fix | ✅ |
-| 1.7 | Replace fake structured data on projects page | Quick fix | ⬜ |
-| 1.8 | Unique page titles and canonical tags | Quick fix | ⬜ |
-| 1.9 | Real alt text and accessible link labels | Quick fix | ⬜ |
-| 1.10 | Remove "looks clickable but isn't" effects | Quick fix | ⬜ |
-| 1.11 | Pick one font | Quick fix | ⬜ |
+| 1.7 | Replace fake structured data on projects page | Quick fix | ✅ |
+| 1.8 | Unique page titles and canonical tags | Quick fix | ✅ |
+| 1.9 | Real alt text and accessible link labels | Quick fix | ✅ |
+| 1.10 | Remove "looks clickable but isn't" effects | Quick fix | ✅ |
+| 1.11 | Pick one font | Quick fix | ✅ |
 | 1.12 | Fix contact copy that promises a newsletter | Quick fix | ⬜ |
 | 2.1 | Decide the primary audience | Positioning | ⬜ |
 | 2.2 | New hero: niche headline + call-to-action buttons | Positioning | ⬜ |
@@ -136,6 +136,7 @@ Technical and accuracy fixes. None of these need content from you, but read them
 - **Proposed change:** Replace with entries for the real featured projects (name, URL, description), or remove the `mainEntity` list entirely.
 - **Your thoughts:**
   > 
+- **Applied (2026-12-09):** Option B (your choice after the explanation). Removed the placeholder `mainEntity` list ("E-Commerce Platform", "Task Management App"); the block still describes the page as a project collection by you. Add real entries for the featured projects once 2.7 settles which ones they are.
 
 ### 1.8 Unique page titles and canonical tags
 
@@ -149,6 +150,8 @@ Technical and accuracy fixes. None of these need content from you, but read them
 - **Note from 1.5:** the site now says "Senior Software Engineer" everywhere. Decide here whether the home title says that too (consistent) or "Senior Laravel Engineer" (sharper niche, matches the 2.2 hero draft). If you pick the Laravel one, the meta tags should follow.
 - **Your thoughts:**
   > 
+- **Your decision:** keep "Senior Software Engineer" (consistent with 1.5).
+- **Applied (2026-12-09):** Home title → `Md. Asaduzzaman - Senior Software Engineer`; projects title → `Projects - Md. Asaduzzaman`; added canonical tag to projects page; sitemap `lastmod` → 2026-12-09 for both pages.
 
 ### 1.9 Real alt text and accessible link labels
 
@@ -161,6 +164,12 @@ Technical and accuracy fixes. None of these need content from you, but read them
   - Open external social links in a new tab with `rel="noopener noreferrer"`.
 - **Your thoughts:**
   > 
+- **Applied (2026-12-09):** Applied as proposed.
+  - All 30 project images (2 home, 28 projects page): `alt="<Project name> screenshot"`.
+  - All 30 🔗 links: `aria-label="Visit <Project name> (opens in a new tab)"`.
+  - Avatar: `alt="Md. Asaduzzaman"`.
+  - Social links on both pages: `aria-label`; GitHub, LinkedIn, WhatsApp and Telegram now open in a new tab with `rel="noopener noreferrer"` (email doesn't).
+  - All Font Awesome icons: `aria-hidden="true"` so screen readers skip them.
 
 ### 1.10 Remove "looks clickable but isn't" effects
 
@@ -169,6 +178,7 @@ Technical and accuracy fixes. None of these need content from you, but read them
 - **Proposed change:** Remove the pointer cursor and zoom from tech icons. For project cards, this gets fully solved in 2.8 (whole card becomes the link); until then, remove the pointer cursor.
 - **Your thoughts:**
   > 
+- **Applied (2026-12-09):** Removed the zoom and pointer cursor from tech icons, and the pointer cursor from project images (the zoom on project images stays until 2.8 makes the whole card a link).
 
 ### 1.11 Pick one font
 
@@ -179,6 +189,8 @@ Technical and accuracy fixes. None of these need content from you, but read them
   - **B.** Drop Google Fonts and use a modern system font stack (fastest, native look on every device).
 - **Your thoughts:**
   > 
+- **Your decision:** B, system fonts.
+- **Applied (2026-12-09):** Removed the Google Fonts links (2 preconnects + Raleway stylesheet) from both pages. Body font → `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`. Removed the Arial override on project cards.
 
 ### 1.12 Fix contact copy that promises a newsletter
 

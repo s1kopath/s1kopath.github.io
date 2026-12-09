@@ -14,7 +14,7 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.6;
     color: var(--text-color);
     overflow-x: hidden;
@@ -170,7 +170,6 @@ body {
     border-radius: 12px;
     overflow: hidden;
     position: relative;
-    font-family: Arial, Helvetica, sans-serif;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
     transition: all 300ms;
 }
@@ -188,7 +187,6 @@ body {
 
 .projects-article-card img:hover,
 .projects-article-card img:focus {
-    cursor: pointer;
     transform: scale(1.1);
 }
 
@@ -513,10 +511,4 @@ body {
 .terminal-box .icons img {
     height: 40px;
     width: auto;
-    transition: transform 0.2s ease;
-}
-
-.terminal-box .icons img:hover {
-    transform: scale(1.5);
-    cursor: pointer;
 }
