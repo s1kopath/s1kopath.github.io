@@ -32,9 +32,9 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 1.12 | Fix contact copy that promises a newsletter | Quick fix | ✅ |
 | 2.1 | Decide the primary audience | Positioning | ✅ |
 | 2.2 | New hero: niche headline + call-to-action buttons | Positioning | ✅ |
-| 2.3 | Add navigation | Positioning | ⬜ |
-| 2.4 | Add CV download | Positioning | ⬜ |
-| 2.5 | Availability, timezone and visible email | Positioning | ⬜ |
+| 2.3 | Add navigation | Positioning | ⏭️ |
+| 2.4 | Add CV download | Positioning | ✅ |
+| 2.5 | Availability, timezone and visible email | Positioning | ✅ |
 | 2.6 | Add achievement bullets to experience | Positioning | ⬜ |
 | 2.7 | Curate projects: featured vs archive | Positioning | ⬜ |
 | 2.8 | Redesign project cards (readable, fully clickable) | Positioning | ⬜ |
@@ -42,6 +42,7 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 2.10 | Social share image (1200×630) | Positioning | ⬜ |
 | 2.11 | Add analytics | Positioning | ⬜ |
 | 2.12 | Smooth scrolling on all pages (your request) | Positioning | ✅ |
+| 2.13 | Floating WhatsApp button (your request) | Positioning | ✅ |
 | 3.1 | Case-study pages (3–4) | Proof & reach | ⬜ |
 | 3.2 | Testimonials | Proof & reach | ⬜ |
 | 3.3 | AI work section | Proof & reach | ⬜ |
@@ -260,6 +261,7 @@ These need decisions or content from you. Start with 2.1, since most of the rest
 - **Proposed change:** A slim sticky top bar: name on the left; Work · Experience · About · Contact on the right; a "Hire me" / "Download CV" button. Collapses on mobile.
 - **Your thoughts:**
   > 
+- **Skipped (2026-12-09, your decision):** Built and tested a slim bar that appeared after the hero, then removed it at your request; the site has no navigation bar. The projects page keeps its "Back to Home" button.
 
 ### 2.4 Add CV download
 
@@ -267,7 +269,7 @@ These need decisions or content from you. Start with 2.1, since most of the rest
 - **Proposed change:** Add `assets/cv/Md-Asaduzzaman-CV.pdf` (you provide the file) and link it from the hero, nav and contact section.
 - **Your thoughts:**
   > 
-- **Applied (partial, 2026-12-09):** CV added as `assets/cv/Md-Asaduzzaman-CV.pdf` (copied from `~/Downloads/Md. Asaduzzaman-cv.pdf`). After the hero revision it's linked as a download icon next to the social icons in the contact section on both pages, not from the hero. Still to do: link it from the nav (2.3).
+- **Applied (partial, 2026-12-09):** CV added as `assets/cv/Md-Asaduzzaman-CV.pdf` (copied from `~/Downloads/Md. Asaduzzaman-cv.pdf`). After the hero revision it's linked as a download icon next to the social icons in the contact section on both pages, not from the hero. There's no nav (2.3 skipped), so the contact section is where the CV lives.
 - **Known issues in the published CV (your call to publish as is):** it shows your home address and your reference's personal phone/email; the Nagadhat link is the dead `nagadhat.com.bd`; typos ("Archived 1st price", "Build the backend", "Timeq", "Linked In"). When you export a fixed version, overwrite the same file path. No HTML changes needed.
 
 ### 2.5 Availability, timezone and visible email
@@ -280,6 +282,12 @@ These need decisions or content from you. Start with 2.1, since most of the rest
   - Optional: a booking link (Cal.com / Calendly).
 - **Your thoughts:**
   > 
+- **Your decisions:** do it; skip the booking link (Calendly).
+- **Applied (2026-12-09):**
+  - Availability and timezone were already added to the contact text in 1.12.
+  - Email address shown as text under the contact text on both pages, with a small copy icon. Clicking copies the address; the icon turns into a ✓ for 2 seconds and screen readers hear "Email address copied". If the browser refuses clipboard access, the address gets selected instead so it can be copied by hand.
+  - Social icon row can now wrap: with the CV icon there are six, which is right at the limit of a 390px phone.
+  - Tested in a scripted real Chrome: copy puts the address on the clipboard, icon resets after 2s, fallback selects the address; no sideways overflow on a 390px phone.
 
 ### 2.6 Add achievement bullets to experience
 
@@ -351,6 +359,13 @@ These need decisions or content from you. Start with 2.1, since most of the rest
   - `script.js`: `new Lenis({ anchors: true, autoRaf: true })` replaces the old hand-written `#link` handler. Phones keep native touch scrolling; visitors with "reduce motion" turned on get normal scrolling (Lenis default).
   - `style.css`: `scroll-behavior: smooth` as a fallback if Lenis doesn't load, switched off while Lenis is active (`html.lenis`) so the two don't fight; off for reduced motion.
   - Checked in headless Chrome: Lenis starts on both pages (`<html class="lenis">`), no console errors. The scroll feel needs a check by hand.
+
+### 2.13 Floating WhatsApp button (your request)
+
+- **Where:** end of `<body>` in both pages, `.whatsapp-float` in [assets/css/style.css](assets/css/style.css)
+- **Your request:** a floating WhatsApp button in the bottom-right corner.
+- **Applied (2026-12-09):** Green (#25D366) 56px circle with the WhatsApp icon, fixed 24px from the bottom-right (50px and 16px on phones), slight grow on hover. Opens `https://wa.me/8801762979871` in a new tab, labelled "Chat on WhatsApp" for screen readers. Shown on both pages, including over the hero. Like any floating button it can briefly cover what's under that corner while scrolling.
+- **Pulse (2026-12-09, your follow-up):** A green ring keeps expanding from the button and fading out (every 2s, scale 1 → 1.6). Turned off for visitors whose system is set to reduce motion.
 
 ---
 
