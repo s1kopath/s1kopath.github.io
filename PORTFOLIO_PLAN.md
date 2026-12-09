@@ -38,7 +38,7 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 2.6 | Add achievement bullets to experience | Positioning | ⏭️ |
 | 2.7 | Curate projects: featured vs archive | Positioning | ✅ |
 | 2.8 | Redesign project cards (readable, fully clickable) | Positioning | ✅ |
-| 2.9 | Group skills instead of a logo wall | Positioning | ⬜ |
+| 2.9 | Group skills instead of a logo wall | Positioning | ✅ |
 | 2.10 | Social share image (1200×630) | Positioning | ⬜ |
 | 2.11 | Add analytics | Positioning | ⬜ |
 | 2.12 | Smooth scrolling on all pages (your request) | Positioning | ✅ |
@@ -349,6 +349,11 @@ These need decisions or content from you. Start with 2.1, since most of the rest
   - **AI:** LLM APIs, Laravel AI SDK / Prism, MCP
 - **Your thoughts (what to add or drop):**
   > 
+- **Your decisions:** keep the logos and hover zoom, regroup; add TypeScript, Redis, Google Cloud, Express.js; remove nothing.
+- **Applied (2026-12-09):**
+  - Five groups: **Frontend** (12, + TypeScript after JavaScript), **Backend** (PHP, Laravel, Node.js, + Express.js, Filament), **Databases** (+ Redis), **Cloud & DevOps** (new: AWS, + Google Cloud, DigitalOcean, Docker moved from Backend, Firebase, Heroku, Netlify, cPanel), **Tools** (Git, Postman).
+  - New icons from Devicon 2.17.0 (same icon set as the existing ones), self-hosted in `assets/images/icons/`: `typescript-original.svg`, `express-original.svg`, `redis-original-wordmark.svg`, `googlecloud-original.svg`. Picked the variants that read best at 40px.
+  - Checked in a real Chrome: all 32 icons load, no overflow on a 390px phone.
 
 ### 2.10 Social share image (1200×630)
 
