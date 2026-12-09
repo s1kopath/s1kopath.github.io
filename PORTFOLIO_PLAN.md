@@ -35,8 +35,8 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 2.3 | Add navigation | Positioning | ⏭️ |
 | 2.4 | Add CV download | Positioning | ✅ |
 | 2.5 | Availability, timezone and visible email | Positioning | ✅ |
-| 2.6 | Add achievement bullets to experience | Positioning | ⬜ |
-| 2.7 | Curate projects: featured vs archive | Positioning | ⬜ |
+| 2.6 | Add achievement bullets to experience | Positioning | ⏭️ |
+| 2.7 | Curate projects: featured vs archive | Positioning | ✅ |
 | 2.8 | Redesign project cards (readable, fully clickable) | Positioning | ⬜ |
 | 2.9 | Group skills instead of a logo wall | Positioning | ⬜ |
 | 2.10 | Social share image (1200×630) | Positioning | ⬜ |
@@ -299,6 +299,7 @@ These need decisions or content from you. Start with 2.1, since most of the rest
   - "Cut [page load / query time / manual work] by [X%] by [what you did]."
 - **Your thoughts:**
   > 
+- **Skipped (2026-12-09, your decision).**
 
 ### 2.7 Curate projects: featured vs archive
 
@@ -312,6 +313,12 @@ These need decisions or content from you. Start with 2.1, since most of the rest
   - Consider adding recent GitHub work not on the site yet (`news-pulse`, `evanafresh-ERP-POS`, `bechakeena-investment-platform`, `livewire-inertia-boilerplate`, `opencode-figma-webflow-mcp`) if any are in shape to show.
 - **Your thoughts (which to feature, which to drop):**
   > 
+- **Your decisions:** feature your CV's top 6; keep all 28 projects; 4 on the homepage; the rest in the same card style under their own heading.
+- **Applied (2026-12-09):**
+  - Projects page: **Featured** (bKash Cattle Market, Utshob, TimeQ, RUCHI Explore Limitless, Vidmology, Nagadhat.com: same order as your CV), then **More projects** with the other 22 in their previous order. Headings are 1.8rem with the same fade-in as the cards. Card markup unchanged; Vidmology moved up from #11.
+  - Homepage: 4 cards instead of 2 (added Utshob and RUCHI, lazy-loaded), then "View All Projects" as before.
+  - Checked: 6 + 22 cards on the projects page, 4 on the homepage, HTML balanced, no script errors.
+  - Follow-up from 1.7: the featured list is now settled, so these 6 could be added to the projects page's structured data.
 
 ### 2.8 Redesign project cards (readable, fully clickable)
 
