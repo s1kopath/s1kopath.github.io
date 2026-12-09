@@ -23,7 +23,7 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 1.3 | Delete the broken service worker | Quick fix | ✅ |
 | 1.4 | Remove the missing `projects.css` link | Quick fix | ✅ |
 | 1.5 | Make years of experience consistent | Quick fix | ✅ |
-| 1.6 | Fix dead and blocked project links | Quick fix | ⬜ |
+| 1.6 | Fix dead and blocked project links | Quick fix | ✅ |
 | 1.7 | Replace fake structured data on projects page | Quick fix | ⬜ |
 | 1.8 | Unique page titles and canonical tags | Quick fix | ⬜ |
 | 1.9 | Real alt text and accessible link labels | Quick fix | ⬜ |
@@ -121,7 +121,13 @@ Technical and accuracy fixes. None of these need content from you, but read them
   - `paikarihat.promiseassets.com` returns 403 Forbidden (may be bot-blocking; please check in your browser).
 - **Proposed change:** For offline projects, keep the card but replace the link with an "Offline — screenshots only" label (or a Wayback Machine snapshot link if one exists). Same for Paikarihat if it's really down.
 - **Your thoughts:**
-  > 
+  > I don't want to remove the dead links, though the project URLs are not working. What do you suggest?
+- **Revised proposal (after checking):**
+  - **Nagadhat:** keep the card and a working link. Point the 🔗 at the Wayback Machine snapshot from 14 Apr 2023 (the month you left, so it shows the version you built; checked, it has the real storefront): `https://web.archive.org/web/20230414185540/https://nagadhat.com.bd/`. Add a small "Archived" label next to the title so visitors know it's a saved copy.
+  - **Paikarihat:** the 403 comes from Cloudflare bot protection, so it probably works for real visitors. Open it in your browser: if it loads, no change. If it doesn't, there's no archived copy, so keep the link and add an "Offline" label.
+  - **For later:** save a Wayback snapshot of each live client project now (web.archive.org/save), so future dead links can be swapped the same way.
+- **Your decision:** Paikarihat moved to `https://paikarihat.promisemart.com`; for Nagadhat use `https://promisemart.com/`.
+- **Applied (2026-12-09):** Nagadhat link → `https://promisemart.com/`, Paikarihat link → `https://paikarihat.promisemart.com` (both checked: 200, titles "Promise Mart Ltd." and "Paikarihat Bangladesh"). Card titles and descriptions unchanged.
 
 ### 1.7 Replace fake structured data on projects page
 
