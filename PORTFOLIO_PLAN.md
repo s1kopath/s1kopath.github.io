@@ -22,7 +22,7 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 1.2 | Compress and lazy-load project images | Quick fix | ✅ |
 | 1.3 | Delete the broken service worker | Quick fix | ✅ |
 | 1.4 | Remove the missing `projects.css` link | Quick fix | ✅ |
-| 1.5 | Make years of experience consistent | Quick fix | ⬜ |
+| 1.5 | Make years of experience consistent | Quick fix | ✅ |
 | 1.6 | Fix dead and blocked project links | Quick fix | ⬜ |
 | 1.7 | Replace fake structured data on projects page | Quick fix | ⬜ |
 | 1.8 | Unique page titles and canonical tags | Quick fix | ⬜ |
@@ -108,6 +108,10 @@ Technical and accuracy fixes. None of these need content from you, but read them
 - **Proposed change:** Use "5+ years" everywhere. Also make the job title consistent ("Senior Software Engineer" in hero, structured data and meta tags).
 - **Your thoughts:**
   > 
+- **Applied (2026-12-09):** Applied as proposed.
+  - Years: meta description "3+" → "5+", About text "over 4" → "over 5", structured data "4+" → "5+".
+  - Title: "Experienced Software Engineer", "Sr. Software Engineer" and "Full Stack (Software) Engineer" → "Senior Software Engineer" in the hero, meta description, Open Graph/Twitter titles and descriptions (both pages), structured data `jobTitle`, the Qtec timeline entry and `site.webmanifest`.
+  - Left alone: the `<title>` tags (1.8), the rest of the hero wording (2.2), keyword meta tags, and "20+ businesses".
 
 ### 1.6 Fix dead and blocked project links
 
@@ -136,6 +140,7 @@ Technical and accuracy fixes. None of these need content from you, but read them
   - Projects: `Projects — Md. Asaduzzaman`
   - Add `<link rel="canonical" href="https://s1kopath.github.io/projects.html">` to the projects page.
   - Update the sitemap `lastmod` whenever pages change.
+- **Note from 1.5:** the site now says "Senior Software Engineer" everywhere. Decide here whether the home title says that too (consistent) or "Senior Laravel Engineer" (sharper niche, matches the 2.2 hero draft). If you pick the Laravel one, the meta tags should follow.
 - **Your thoughts:**
   > 
 
