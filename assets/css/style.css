@@ -13,6 +13,27 @@
     box-sizing: border-box;
 }
 
+/* Fallback for in-page links if Lenis doesn't load */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Lenis drives scrolling when active; CSS smoothing would fight it */
+html.lenis {
+    scroll-behavior: auto !important;
+}
+
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;

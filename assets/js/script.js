@@ -5,15 +5,9 @@ AOS.init({
     offset: 100
 });
 
-// Add smooth scrolling for all navigation links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth'
-            });
-        }
-    });
+// Smooth scrolling: eased wheel/trackpad scrolling and gliding in-page links.
+// Lenis falls back to normal scrolling when the OS asks for reduced motion.
+new Lenis({
+    anchors: true,
+    autoRaf: true
 });

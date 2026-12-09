@@ -27,8 +27,8 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 1.7 | Replace fake structured data on projects page | Quick fix | ✅ |
 | 1.8 | Unique page titles and canonical tags | Quick fix | ✅ |
 | 1.9 | Real alt text and accessible link labels | Quick fix | ✅ |
-| 1.10 | Remove "looks clickable but isn't" effects | Quick fix | ✅ |
-| 1.11 | Pick one font | Quick fix | ✅ |
+| 1.10 | Remove "looks clickable but isn't" effects | Quick fix | ✅ (partly reverted) |
+| 1.11 | Pick one font | Quick fix | ⏭️ |
 | 1.12 | Fix contact copy that promises a newsletter | Quick fix | ✅ |
 | 2.1 | Decide the primary audience | Positioning | ✅ |
 | 2.2 | New hero: niche headline + call-to-action buttons | Positioning | ✅ |
@@ -41,6 +41,7 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 2.9 | Group skills instead of a logo wall | Positioning | ⬜ |
 | 2.10 | Social share image (1200×630) | Positioning | ⬜ |
 | 2.11 | Add analytics | Positioning | ⬜ |
+| 2.12 | Smooth scrolling on all pages (your request) | Positioning | ✅ |
 | 3.1 | Case-study pages (3–4) | Proof & reach | ⬜ |
 | 3.2 | Testimonials | Proof & reach | ⬜ |
 | 3.3 | AI work section | Proof & reach | ⬜ |
@@ -179,6 +180,7 @@ Technical and accuracy fixes. None of these need content from you, but read them
 - **Your thoughts:**
   > 
 - **Applied (2026-12-09):** Removed the zoom and pointer cursor from tech icons, and the pointer cursor from project images (the zoom on project images stays until 2.8 makes the whole card a link).
+- **Partly reverted (2026-12-09, your request):** Tech icon hover zoom (1.5×) restored as on the live site, but without the hand cursor so the icons don't look clickable (your follow-up). Project images still have no hand cursor.
 
 ### 1.11 Pick one font
 
@@ -191,6 +193,7 @@ Technical and accuracy fixes. None of these need content from you, but read them
   > 
 - **Your decision:** B, system fonts.
 - **Applied (2026-12-09):** Removed the Google Fonts links (2 preconnects + Raleway stylesheet) from both pages. Body font → `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`. Removed the Arial override on project cards.
+- **Reverted (2026-12-09, your request):** Back to the original fonts: body `'Segoe UI', Tahoma, Geneva, Verdana, sans-serif` (Tahoma on Mac, Segoe UI on Windows) and Arial on project cards. The Google Fonts (Raleway) download stays removed; it was never actually displayed, so it made no visual difference.
 
 ### 1.12 Fix contact copy that promises a newsletter
 
@@ -238,6 +241,18 @@ These need decisions or content from you. Start with 2.1, since most of the rest
   - Buttons: **See my work** (scrolls to projects), **Download CV**, **Email me**. New `.btn` / `.btn-primary` / `.btn-secondary` styles, plus a `--muted-color` token (#666) for better contrast than the old grey.
   - Hero is no longer full-screen (`min-height: 70vh`). Removed the bouncing scroll arrow and its JS; that JS also crashed on the projects page, where the arrow didn't exist.
   - Checked in Chrome at 1280×800 and in a true 390px phone frame: no overflow, buttons wrap 2 + 1.
+- **Follow-up (2026-12-09):** New avatar from your `Confident Corporate Portrait.png`: cropped to head and shoulders, placed on light grey (#f0f0f0) so the circle reads against the white page, 400×400 JPEG (20 KB, was 100 KB). It replaces `assets/images/avatar.jpg`, so the share previews and structured data use it too. Added `width`/`height` to the hero `<img>`.
+- **Your feedback (after the first version):** The buttons aren't the feel you wanted. The idea was not to overwhelm visitors with information, which is why the hero was a clean, full-screen view.
+- **Revised (2026-12-09):** Back to the original minimal layout: full screen (`min-height: 100vh`), avatar, name, one-line headline, bouncing arrow. Kept the new headline text and the new avatar. Removed the proof line and all three buttons (and their CSS). Headline is grey again (`--muted-color` #767676, the lightest grey that still passes contrast). The arrow is now a real link to #about (keyboard-accessible, no extra JS) and is properly centred while bouncing. The CV moved to the contact section (see 2.4).
+- **Tagline update (2026-12-09, your request to bring it closer to the original):** "Senior Software Engineer building Laravel SaaS, commerce & payment-integrated products. Helped 20+ businesses turn ideas into scalable web solutions." Removed the 640px width limit so it wraps across the full width like the original.
+- **Tagline rewrite (2026-12-09, your request):** You don't want to sound technical; you want to come across as someone who solves problems, not only programming problems. New tagline: "Problem solver first, software engineer second. I help businesses turn complicated problems into simple solutions that work. 20+ businesses so far." Added `text-wrap: balance` so the lines come out even (no lone "so far."), and a non-breaking space in "I help". Technical detail stays further down the page (About, skills, projects), and the search/share descriptions keep their keywords for recruiters searching by tech stack.
+- **Final tagline (2026-12-09, your decision):** Your original text, word for word: "Experienced Software Engineer specializing in PHP, Laravel, VueJs, ReactJs, NextJs, DBMS, Cloud and more. Helped 20+ Businesses turn ideas into scalable Web Solutions". The hero says "Experienced"; page titles, share titles and structured data still say "Senior Software Engineer" (from 1.5). Line breaks are the browser default, as on the live site.
+- **Hero matches the live site (2026-12-09, your request: same text, font and effects as s1kopath.github.io):** Tagline back to the light grey (`--secondary-color` #979797), no `text-wrap: balance`, hero `height: 100vh` as before, and removed the unused `--muted-color` token. Differences from the live hero: the new portrait (your request), and the bouncing arrow is now a link that stays centred while bouncing (on the live site it drifts right of centre).
+- **Icons (2026-12-09, your request: use the new avatar everywhere):** Regenerated every icon in `assets/favicon_io/` from the new portrait, with a tighter head crop so it reads at small sizes and the same light grey background as the hero:
+  - `favicon.ico` (16/32/48), `favicon-16x16.png`, `favicon-32x32.png`: browser tab
+  - `android-chrome-192x192.png`, `android-chrome-512x512.png`: Android home screen and splash screen
+  - `apple-touch-icon.png`: full square, since iOS rounds the corners itself and turns transparent corners black
+  - Share previews (Open Graph/Twitter) and structured data already use `avatar.jpg`, so they have the new photo too. Not in this repo: the photo inside your CV PDF, GitHub and LinkedIn profile pictures.
 
 ### 2.3 Add navigation
 
@@ -252,7 +267,7 @@ These need decisions or content from you. Start with 2.1, since most of the rest
 - **Proposed change:** Add `assets/cv/Md-Asaduzzaman-CV.pdf` (you provide the file) and link it from the hero, nav and contact section.
 - **Your thoughts:**
   > 
-- **Applied (partial, 2026-12-09):** CV added as `assets/cv/Md-Asaduzzaman-CV.pdf` (copied from `~/Downloads/Md. Asaduzzaman-cv.pdf`) and linked from the hero. Still to do: link it from the nav (2.3) and contact section (2.5).
+- **Applied (partial, 2026-12-09):** CV added as `assets/cv/Md-Asaduzzaman-CV.pdf` (copied from `~/Downloads/Md. Asaduzzaman-cv.pdf`). After the hero revision it's linked as a download icon next to the social icons in the contact section on both pages, not from the hero. Still to do: link it from the nav (2.3).
 - **Known issues in the published CV (your call to publish as is):** it shows your home address and your reference's personal phone/email; the Nagadhat link is the dead `nagadhat.com.bd`; typos ("Archived 1st price", "Build the backend", "Timeq", "Linked In"). When you export a fixed version, overwrite the same file path. No HTML changes needed.
 
 ### 2.5 Availability, timezone and visible email
@@ -326,6 +341,16 @@ These need decisions or content from you. Start with 2.1, since most of the rest
 - **Proposed change:** A free, privacy-friendly option with no cookie banner: GoatCounter or Cloudflare Web Analytics. Track CV downloads and contact clicks as events.
 - **Your thoughts (which tool, or none):**
   > 
+
+### 2.12 Smooth scrolling on all pages (your request)
+
+- **Where:** [assets/js/lenis.min.js](assets/js/lenis.min.js), [assets/js/script.js](assets/js/script.js), [assets/css/style.css](assets/css/style.css), script tags in both pages
+- **Your request:** add a smooth scroll effect to all pages. Asked which kind, you chose both: eased wheel/trackpad scrolling and gliding in-page links.
+- **Applied (2026-12-09):**
+  - Added Lenis v1.3.27 (MIT, released 2026-10-15), self-hosted like `aos.js`, loaded on both pages before `script.js`.
+  - `script.js`: `new Lenis({ anchors: true, autoRaf: true })` replaces the old hand-written `#link` handler. Phones keep native touch scrolling; visitors with "reduce motion" turned on get normal scrolling (Lenis default).
+  - `style.css`: `scroll-behavior: smooth` as a fallback if Lenis doesn't load, switched off while Lenis is active (`html.lenis`) so the two don't fight; off for reduced motion.
+  - Checked in headless Chrome: Lenis starts on both pages (`<html class="lenis">`), no console errors. The scroll feel needs a check by hand.
 
 ---
 
