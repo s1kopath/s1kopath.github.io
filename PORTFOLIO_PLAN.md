@@ -31,7 +31,7 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 1.11 | Pick one font | Quick fix | ✅ |
 | 1.12 | Fix contact copy that promises a newsletter | Quick fix | ✅ |
 | 2.1 | Decide the primary audience | Positioning | ✅ |
-| 2.2 | New hero: niche headline + call-to-action buttons | Positioning | ⬜ |
+| 2.2 | New hero: niche headline + call-to-action buttons | Positioning | ✅ |
 | 2.3 | Add navigation | Positioning | ⬜ |
 | 2.4 | Add CV download | Positioning | ⬜ |
 | 2.5 | Availability, timezone and visible email | Positioning | ⬜ |
@@ -231,6 +231,13 @@ These need decisions or content from you. Start with 2.1, since most of the rest
   Also reduce the hero from full-screen height so the next section peeks in, and keep the avatar.
 - **Your thoughts:**
   > 
+- **Your decisions:** headline keeps "Senior Software Engineer" plus the niche; proof line = 5+ years, 20+ businesses helped, Dhaka (GMT+6) remote (no client names); three buttons including the CV.
+- **Applied (2026-12-09):**
+  - Headline: "Senior Software Engineer building Laravel SaaS, commerce & payment-integrated products."
+  - Proof line: "5+ years · 20+ businesses helped · Dhaka (GMT+6), remote".
+  - Buttons: **See my work** (scrolls to projects), **Download CV**, **Email me**. New `.btn` / `.btn-primary` / `.btn-secondary` styles, plus a `--muted-color` token (#666) for better contrast than the old grey.
+  - Hero is no longer full-screen (`min-height: 70vh`). Removed the bouncing scroll arrow and its JS; that JS also crashed on the projects page, where the arrow didn't exist.
+  - Checked in Chrome at 1280×800 and in a true 390px phone frame: no overflow, buttons wrap 2 + 1.
 
 ### 2.3 Add navigation
 
@@ -245,6 +252,8 @@ These need decisions or content from you. Start with 2.1, since most of the rest
 - **Proposed change:** Add `assets/cv/Md-Asaduzzaman-CV.pdf` (you provide the file) and link it from the hero, nav and contact section.
 - **Your thoughts:**
   > 
+- **Applied (partial, 2026-12-09):** CV added as `assets/cv/Md-Asaduzzaman-CV.pdf` (copied from `~/Downloads/Md. Asaduzzaman-cv.pdf`) and linked from the hero. Still to do: link it from the nav (2.3) and contact section (2.5).
+- **Known issues in the published CV (your call to publish as is):** it shows your home address and your reference's personal phone/email; the Nagadhat link is the dead `nagadhat.com.bd`; typos ("Archived 1st price", "Build the backend", "Timeq", "Linked In"). When you export a fixed version, overwrite the same file path. No HTML changes needed.
 
 ### 2.5 Availability, timezone and visible email
 
