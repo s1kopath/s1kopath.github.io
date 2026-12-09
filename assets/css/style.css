@@ -195,6 +195,7 @@ body {
     max-width: 350px;
     height: 220px;
     border-radius: 12px;
+    cursor: zoom-in;
     overflow: hidden;
     position: relative;
     font-family: Arial, Helvetica, sans-serif;
@@ -249,6 +250,64 @@ body {
 .projects-article-card .title a {
     text-decoration: none;
     transition: var(--transition);
+}
+
+/* Project screenshot viewer */
+.image-viewer {
+    max-width: min(90vw, 1000px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--background-color);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.image-viewer[open] {
+    animation: viewer-in 0.2s ease-out;
+}
+
+.image-viewer::backdrop {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.image-viewer img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(90vh - 3rem);
+    margin: 0 auto;
+}
+
+.image-viewer-caption {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.image-viewer-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.image-viewer-close:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+@keyframes viewer-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
 }
 
 .view-all-projects {

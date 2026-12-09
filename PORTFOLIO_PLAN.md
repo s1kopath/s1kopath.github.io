@@ -37,7 +37,7 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 2.5 | Availability, timezone and visible email | Positioning | ✅ |
 | 2.6 | Add achievement bullets to experience | Positioning | ⏭️ |
 | 2.7 | Curate projects: featured vs archive | Positioning | ✅ |
-| 2.8 | Redesign project cards (readable, fully clickable) | Positioning | ⬜ |
+| 2.8 | Redesign project cards (readable, fully clickable) | Positioning | ✅ |
 | 2.9 | Group skills instead of a logo wall | Positioning | ⬜ |
 | 2.10 | Social share image (1200×630) | Positioning | ⬜ |
 | 2.11 | Add analytics | Positioning | ⬜ |
@@ -327,6 +327,14 @@ These need decisions or content from you. Start with 2.1, since most of the rest
 - **Proposed change:** Screenshot on top, then below it: title, a one-line summary, stack tags (e.g. `Laravel` `Vue` `bKash PGW`) and "Live site" / "Case study" / "Code" links. The whole card is clickable.
 - **Your thoughts:**
   > 
+- **Your direction:** keep the current card style; clicking a card's image should show it in a large view.
+- **Applied (2026-12-09):**
+  - Clicking anywhere on a project card (except its 🔗) opens the screenshot large in a viewer over a dark backdrop, with the project name underneath. Close with ✕, a click on the backdrop, or Esc. The 🔗 still opens the live site.
+  - Built on the native `<dialog>` element (keyboard focus stays inside, Esc works). Page scrolling (Lenis) pauses while it's open. Short fade/zoom-in when it opens.
+  - Cards now show a zoom-in (magnifier) cursor, since clicking them really does open the large view. Works on both pages (homepage cards too) and on phones.
+  - Tested in a scripted real Chrome: opens with the right image and caption, page stays put while scrolling with it open, ✕ and backdrop close it, 🔗 doesn't open it, scrolling resumes after closing.
+  - Not done from the original proposal (by your choice): text below the image, tech tags.
+  - Option: the viewer shows screenshots at up to 800px (the size from 1.2). Higher-resolution copies could be made from the originals in git history and loaded only when a card is clicked.
 
 ### 2.9 Group skills instead of a logo wall
 
