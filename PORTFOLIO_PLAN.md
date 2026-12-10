@@ -40,7 +40,7 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 2.8 | Redesign project cards (readable, fully clickable) | Positioning | ✅ |
 | 2.9 | Group skills instead of a logo wall | Positioning | ✅ |
 | 2.10 | Social share image (1200×630) | Positioning | ✅ |
-| 2.11 | Add analytics | Positioning | ⬜ |
+| 2.11 | Add analytics | Positioning | ✅ |
 | 2.12 | Smooth scrolling on all pages (your request) | Positioning | ✅ |
 | 2.13 | Floating WhatsApp button (your request) | Positioning | ✅ |
 | 3.1 | Case-study pages (3–4) | Proof & reach | ⏭️ |
@@ -374,6 +374,13 @@ These need decisions or content from you. Start with 2.1, since most of the rest
 - **Proposed change:** A free, privacy-friendly option with no cookie banner: GoatCounter or Cloudflare Web Analytics. Track CV downloads and contact clicks as events.
 - **Your thoughts (which tool, or none):**
   > 
+- **Your decisions:** free tools only → GoatCounter, site code `s1kopath` (dashboard: https://s1kopath.goatcounter.com).
+- **Applied (2026-12-10):**
+  - GoatCounter script on both pages (your snippet, with `https://` for the script URL). No cookies, no banner needed.
+  - Click events (`data-goatcounter-click`), same on both pages: `cv-download`, `email-icon`, `email-address`, `email-copy`, `whatsapp-icon`, `whatsapp-float`, `github`, `linkedin`, `telegram`.
+  - Tested in a real Chrome with GoatCounter's requests answered locally (nothing sent to your dashboard): one page view per page load, one event per click, all 9 on both pages, no script errors. GoatCounter ignores localhost visits on its own, so local testing never shows up in your stats.
+  - Counting starts once the site is live (after merging into `main`).
+  - To keep your own visits out of the stats: open `https://s1kopath.github.io/#toggle-goatcounter` once in each browser you use.
 
 ### 2.12 Smooth scrolling on all pages (your request)
 
