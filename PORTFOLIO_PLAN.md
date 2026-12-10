@@ -43,12 +43,12 @@ Status key: ⬜ to do · 💬 discussing · ✅ done · ⏭️ skipped
 | 2.11 | Add analytics | Positioning | ⬜ |
 | 2.12 | Smooth scrolling on all pages (your request) | Positioning | ✅ |
 | 2.13 | Floating WhatsApp button (your request) | Positioning | ✅ |
-| 3.1 | Case-study pages (3–4) | Proof & reach | ⬜ |
-| 3.2 | Testimonials | Proof & reach | ⬜ |
-| 3.3 | AI work section | Proof & reach | ⬜ |
-| 3.4 | Custom domain | Proof & reach | ⬜ |
-| 3.5 | Align GitHub and LinkedIn with the site | Proof & reach | ⬜ |
-| 3.6 | Niche write-ups | Proof & reach | ⬜ |
+| 3.1 | Case-study pages (3–4) | Proof & reach | ⏭️ |
+| 3.2 | Testimonials | Proof & reach | ⏭️ |
+| 3.3 | AI work section | Proof & reach | ⏭️ |
+| 3.4 | Custom domain | Proof & reach | ⏭️ |
+| 3.5 | Align GitHub and LinkedIn with the site | Proof & reach | ⏭️ |
+| 3.6 | Niche write-ups | Proof & reach | ⏭️ |
 
 ---
 
@@ -412,6 +412,7 @@ Bigger pieces that raise your rate and response rate. Most need content only you
 - **What I need from you:** the facts and numbers for each, and anything under NDA to leave out.
 - **Your thoughts:**
   > 
+- **Skipped (2026-12-10, your decision).**
 
 ### 3.2 Testimonials
 
@@ -419,6 +420,7 @@ Bigger pieces that raise your rate and response rate. Most need content only you
 - **Proposed change:** Ask 2–3 past managers or clients for a 2–3 sentence quote with name, role and company (LinkedIn recommendations work). Show them between projects and contact.
 - **Your thoughts (who could you ask?):**
   > 
+- **Skipped (2026-12-10, your decision).**
 
 ### 3.3 AI work section
 
@@ -426,6 +428,7 @@ Bigger pieces that raise your rate and response rate. Most need content only you
 - **Proposed change:** A short "AI in Laravel products" section (or a featured case study) covering what you've built with LLM APIs, MCP, or the Laravel AI SDK / Prism.
 - **Your thoughts:**
   > 
+- **Skipped (2026-12-10, your decision).**
 
 ### 3.4 Custom domain
 
@@ -433,6 +436,7 @@ Bigger pieces that raise your rate and response rate. Most need content only you
 - **Proposed change:** Buy a domain with your name (e.g. a `.dev` or `.com`, about $10–15/year), point GitHub Pages at it, and update canonical tags, sitemap and `og:url`. Optional: matching email address.
 - **Your thoughts:**
   > 
+- **Skipped (2026-12-10, your decision).**
 
 ### 3.5 Align GitHub and LinkedIn with the site
 
@@ -442,6 +446,7 @@ Bigger pieces that raise your rate and response rate. Most need content only you
   - GitHub: rewrite the bio (currently a pipe-separated stack list), set "Available for hire", pin 4–6 repos with descriptions and READMEs (most recent repos have no description).
 - **Your thoughts:**
   > 
+- **Skipped (2026-12-10, your decision).**
 
 ### 3.6 Niche write-ups
 
@@ -449,6 +454,7 @@ Bigger pieces that raise your rate and response rate. Most need content only you
 - **Proposed change:** One short article a month on narrow topics you know well, e.g. "Integrating bKash PGW v2 with Laravel", "Azure SSO in a Laravel + Inertia app", "Adding AI features to a Laravel SaaS". These searches likely have little competition and match what clients and employers look for. Can be hosted here, on dev.to, or both.
 - **Your thoughts:**
   > 
+- **Skipped (2026-12-10, your decision).**
 
 ---
 
