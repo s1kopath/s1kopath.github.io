@@ -315,6 +315,11 @@
     .card-shot { aspect-ratio: 16 / 9.4; border-bottom: 1px solid var(--color-line); }
     .card:hover .card-shot img { transform: scale(1.04); }
 
+    /* A project's own logo beside its name */
+    .logo { flex: none; width: 2.9rem; height: 2.9rem; padding: .35rem; border: 1px solid var(--color-line); border-radius: .8rem; background: #fff; object-fit: contain; }
+    @media (width < 24rem) { .logo { width: 2.4rem; height: 2.4rem; padding: .28rem; border-radius: .7rem; } }
+    .logo-full { padding: 0; border: 0; }
+
     /* What I can build: a project screen looking out of a blue panel, and two short lines below it */
     .services { display: grid; gap: 1.25rem; margin-top: 2.25rem; @media (width >= 64rem) { grid-template-columns: repeat(3, 1fr); } }
 
