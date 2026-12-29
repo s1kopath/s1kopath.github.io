@@ -59,6 +59,14 @@ if (!calm.matches) {
     }
 }
 
+// The city at the end of the page only moves while it is on the screen
+const city = document.querySelector('[data-city]');
+
+if (city && !calm.matches) {
+    city.classList.add('is-out');
+    new IntersectionObserver(([entry]) => city.classList.toggle('is-out', !entry.isIntersecting)).observe(city);
+}
+
 // The opening portrait turns a little towards the mouse
 const picture = document.querySelector('[data-tilt]');
 
