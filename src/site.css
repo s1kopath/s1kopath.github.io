@@ -283,6 +283,22 @@
         &[aria-pressed="true"] { background: var(--color-brand); color: #fff; }
     }
 
+    /* The filters stay on one line. Where they do not fit, the row runs to the edge of the screen and scrolls sideways. */
+    .filters {
+        position: relative; /* site.js measures the place of the chosen button from here */
+        display: flex;
+        gap: .5rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        margin: 0 calc(var(--spacing-side) * -1) -.5rem;
+        padding: .5rem var(--spacing-side); /* above and below: room for the focus ring */
+        scroll-padding-inline: var(--spacing-side);
+        scrollbar-width: none;
+        @media (hover: hover) { scrollbar-width: thin; scrollbar-color: transparent transparent; &:hover { scrollbar-color: #b9cbf7 transparent; } } /* a mouse may have no other way to scroll it */
+
+        > * { flex: none; white-space: nowrap; }
+    }
+
     /* White cards for services, projects and offers */
     .card {
         position: relative; /* keeps screen-reader text inside the card when a row scrolls */

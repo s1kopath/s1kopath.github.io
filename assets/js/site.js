@@ -10,7 +10,7 @@ if (filters) {
     const cards = [...document.querySelectorAll('[data-type]')];
     const status = document.querySelector('[data-filter-status]');
 
-    const show = type => {
+    const show = (type, behavior = calm.matches ? 'instant' : 'smooth') => {
         const active = buttons.some(button => button.value === type) ? type : 'all';
         let count = 0;
         cards.forEach(card => {
@@ -18,6 +18,9 @@ if (filters) {
             if (!card.hidden) count++;
         });
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button.value === active)));
+        // On a narrow screen the buttons scroll sideways: bring the chosen one to the middle
+        const chosen = buttons.find(button => button.value === active);
+        filters.scrollTo({ left: chosen.offsetLeft - (filters.clientWidth - chosen.offsetWidth) / 2, behavior });
         status.textContent = `Showing ${count} ${count === 1 ? 'project' : 'projects'}`;
         filters.dispatchEvent(new CustomEvent('filtered'));
     };
@@ -43,7 +46,7 @@ if (filters) {
         glide(button.value);
     });
     window.addEventListener('hashchange', () => show(location.hash.slice(1)));
-    show(location.hash.slice(1));
+    show(location.hash.slice(1), 'instant');
 }
 
 // Sliders of logos and tools: they stop under the mouse. A tap stops or restarts them, and so does a button that the keyboard reaches.
