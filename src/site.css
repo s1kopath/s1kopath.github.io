@@ -1,4 +1,5 @@
 @import "tailwindcss" source(none);
+@import "./hover.css";
 @source "../*.html";
 @source "../assets/js/site.js";
 
@@ -121,17 +122,13 @@
         font-weight: 700;
         line-height: 1.2;
         cursor: pointer;
-        transition: background-color .2s, translate .2s var(--ease-out);
 
         &[hidden] { display: none; }
-        &:hover { background-color: var(--color-brand-deep); translate: 0 -2px; }
-        &:active { translate: 0 0; }
-        &:hover .icon { transform: scale(1.12) rotate(-6deg); }
     }
 
-    .btn-soft { background-color: var(--color-sky); color: var(--color-brand-deep); &:hover { background-color: #d6e2ff; } }
-    .btn-white { background-color: #fff; color: var(--color-brand-deep); &:hover { background-color: var(--color-sky); } }
-    .btn-line { border: 1.5px solid currentColor; background-color: transparent; &:hover { background-color: rgb(255 255 255 / .14); } }
+    .btn-soft { background-color: var(--color-sky); color: var(--color-brand-deep); }
+    .btn-white { background-color: #fff; color: var(--color-brand-deep); }
+    .btn-line { border: 1.5px solid currentColor; background-color: transparent; }
 
     .link {
         display: inline-flex;
@@ -140,9 +137,6 @@
         min-height: 2.75rem;
         color: var(--color-brand);
         font-weight: 700;
-
-        &:hover { text-decoration: underline; text-underline-offset: .25em; }
-        &:hover .icon { transform: translate(1px, -2px); }
     }
 
     .tools {
@@ -248,7 +242,6 @@
 
         li:last-child > & { border-bottom: 1px solid rgb(255 255 255 / .6); }
         .icon { width: 1.1em; height: 1.1em; }
-        &:hover .icon-arrow-up-right { transform: translate(3px, -3px); }
     }
 
     /* Logo slider: two equal lists follow each other without end. Without movement it is a plain wrapped list. */
@@ -287,7 +280,6 @@
         cursor: pointer;
         transition: background-color .2s, color .2s;
 
-        &:hover { background: #d6e2ff; }
         &[aria-pressed="true"] { background: var(--color-brand); color: #fff; }
     }
 
@@ -300,17 +292,14 @@
         border: 1px solid var(--color-line);
         border-radius: 1.5rem;
         background: var(--color-paper);
-        transition: translate .3s var(--ease-out), box-shadow .3s;
 
         &.flex-row { flex-direction: row; > div { min-width: 0; overflow-wrap: anywhere; } }
         &[hidden] { display: none; }
-        &:hover { translate: 0 -4px; box-shadow: 0 1.25rem 2.75rem rgb(26 50 107 / .14); }
         &:target { outline: 3px solid var(--color-brand); outline-offset: 3px; }
     }
 
-    .card-shot { overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s var(--ease-out); } }
+    .card-shot { overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; object-position: top; } }
     .card-shot { aspect-ratio: 16 / 9.4; border-bottom: 1px solid var(--color-line); }
-    .card:hover .card-shot img { transform: scale(1.04); }
 
     /* A project's own logo beside its name */
     .logo { flex: none; width: 2.9rem; height: 2.9rem; padding: .35rem; border: 1px solid var(--color-line); border-radius: .8rem; background: #fff; object-fit: contain; }
@@ -335,11 +324,10 @@
         padding: 1.1rem 1.1rem 0;
         background: linear-gradient(170deg, #e6eeff, #bfd1ff);
 
-        > div { display: flex; flex-direction: column; overflow: hidden; height: calc(100% + .5rem); border-radius: .7rem .7rem 0 0; background: #fff; box-shadow: 0 .8rem 2rem rgb(26 50 107 / .2); transition: transform .4s var(--ease-out); }
+        > div { display: flex; flex-direction: column; overflow: hidden; height: calc(100% + .5rem); border-radius: .7rem .7rem 0 0; background: #fff; box-shadow: 0 .8rem 2rem rgb(26 50 107 / .2); }
         p { padding: .3rem .8rem; font-size: .78rem; font-weight: 700; }
         img { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: top; }
     }
-    .service:hover .service-pic > div { transform: translateY(-.35rem); }
 
     .service-text { display: grid; grid-template-columns: auto 1fr; gap: .85rem; padding: 1.15rem 1.2rem; p { margin-top: .2rem; font-size: .97rem; line-height: 1.5; } }
 
@@ -429,7 +417,6 @@
         box-shadow: 0 .5rem 1.4rem rgb(28 80 224 / .35);
 
         .icon { width: 1.45rem; height: 1.45rem; stroke-width: 2.2; }
-        &:hover { background: var(--color-brand-deep); }
         &.is-away:not(:focus-visible) { opacity: 0; visibility: hidden; }
         @media (width >= 48rem) { position: absolute; top: calc(100svh - 3.9rem); left: calc(50% - 1.45rem); }
         @media (width < 48rem) { grid-area: 2 / 1; place-self: start center; margin-top: -1.45rem; + .hero-pic { grid-area: 2 / 1; } }
@@ -462,16 +449,11 @@
         justify-content: center;
         gap: clamp(.5rem, 1.4vw, 1.1rem);
 
-        img { width: 31.5%; max-width: 13.5rem; height: auto; border-radius: clamp(.6rem, 1.5vw, 1.1rem); box-shadow: 0 1rem 2.4rem rgb(94 62 8 / .22); transition: translate .45s var(--ease-out); }
+        img { width: 31.5%; max-width: 13.5rem; height: auto; border-radius: clamp(.6rem, 1.5vw, 1.1rem); box-shadow: 0 1rem 2.4rem rgb(94 62 8 / .22); }
         img:nth-child(2) { translate: 0 1.6rem; }
     }
 
     .phones + figcaption { padding-top: 1.6rem; }
-
-    @media (hover: hover) {
-        .case:hover .phones img { translate: 0 1rem; }
-        .case:hover .phones img:nth-child(2) { translate: 0 0; }
-    }
 
     /* Ways to hire me: four calendar pages, the blue days show how much of a month each one takes */
     .months {
