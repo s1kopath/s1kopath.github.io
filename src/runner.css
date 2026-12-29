@@ -1,0 +1,89 @@
+/* "How a project starts": a pale Dhaka behind the steps, and Asad who runs through it (assets/js/runner.js).
+   The ground is the line between the icons. On phones the steps stand below each other, so the scene has a line of its own. */
+
+.run {
+    --ground: 0rem;
+    position: relative;
+    height: 9rem;
+    margin-top: 1rem;
+    pointer-events: none;
+    @media (width >= 48rem) { --ground: -1.65rem; height: 12.5rem; margin-top: 0; + .steps { margin-top: 0; } }
+    @media (width < 48rem) { + .steps { margin-top: 2.5rem; } }
+
+    .slider-toggle { right: 0; z-index: 3; pointer-events: auto; }
+}
+
+.run-city {
+    --window: var(--color-mist);
+    --cut: var(--color-mist);
+    position: absolute;
+    inset: 0 calc(50% - 50vw) var(--ground);
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+
+    svg { position: absolute; bottom: 0; left: 50%; height: 100%; aspect-ratio: 5; translate: -50% 0; overflow: visible; }
+    .run-far { color: #e9effd; }
+    .run-mid { color: #dde7fc; }
+
+    @media (width < 48rem) {
+        &::before, &::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 3px; background: #cfdcfa; }
+        &::after { background: var(--color-brand); transform-origin: 0 0; transform: scaleX(var(--fill, 1)); }
+    }
+}
+
+.runner {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    bottom: calc(var(--ground) + 3px);
+    width: 7.25rem;
+    @media (width < 48rem) { width: 5.5rem; }
+
+    transform-origin: 44% 100%;
+
+    svg { display: block; width: 100%; height: auto; overflow: visible; transform-origin: 44% 100%; }
+
+    /* He runs from the side. When he stops he turns to the visitor, and at the end he leans in from the edge and waves. */
+    .r-front, .r-wave, &:is(.is-there, .is-peeking) .r-all, &.is-peeking .r-rest { display: none; }
+    &:is(.is-there, .is-peeking) .r-front, &.is-peeking .r-wave { display: inline; }
+    .r-front, .r-legs { transform-origin: 88px 238px; }
+    .r-torso { transform-origin: 88px 160px; }
+    .r-face { transform-origin: 88px 98px; }
+    .r-hand { transform-origin: 42px 125px; }
+    &.is-peeking {
+        .r-legs { rotate: -3deg; }
+        .r-torso { rotate: -24deg; translate: -4px 0; }
+        .r-face { rotate: 12deg; }
+    }
+}
+
+.puff {
+    position: absolute;
+    z-index: 1;
+    bottom: calc(var(--ground) + 3px);
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    background: #c3d3fa;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .puff { animation: puff .5s var(--ease-out) forwards; }
+    .r-eyes { transform-box: fill-box; transform-origin: 50% 60%; animation: runner-blink 4.6s infinite; }
+    .is-there svg { animation: runner-land .32s var(--ease-out); }
+    .is-there .r-front { animation: runner-turn .24s var(--ease-out); }
+    .is-there .r-face { animation: runner-nod .8s .3s ease-in-out; }
+    .is-peeking {
+        transition: transform .5s var(--ease-out);
+        .r-torso { animation: runner-lean .8s var(--spring) backwards; }
+        .r-hand { animation: runner-wave .3s .55s ease-in-out 10 alternate; }
+    }
+}
+
+@keyframes puff { from { opacity: .9; scale: .4; } to { opacity: 0; scale: 1.5; translate: -1.1rem -.35rem; } }
+@keyframes runner-blink { 0%, 96%, 100% { scale: 1; } 98% { scale: 1 .1; } }
+@keyframes runner-land { from { scale: 1.08 .9; } }
+@keyframes runner-turn { from { scale: .5 1; } }
+@keyframes runner-nod { 35% { translate: 0 3px; } 70% { translate: 0 -1px; } }
+@keyframes runner-lean { from { rotate: 4deg; } }
+@keyframes runner-wave { to { rotate: 24deg; } }

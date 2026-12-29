@@ -1,0 +1,989 @@
+@import "tailwindcss" source(none);
+@import "./hover.css";
+@import "./mascot.css";
+@import "./runner.css";
+@source "../*.html";
+@source "../assets/js/site.js";
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+/* Design tokens: change a value here and every page follows. */
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --color-paper: #ffffff;
+    --color-ink: #10203a;
+    --color-muted: #4b5b76;
+    --color-line: #dfe7f6;
+    --color-mist: #f4f7fd; /* quiet sections */
+    --color-sky: #e8efff; /* soft buttons, small panels */
+    --color-brand: #1c50e0;
+    --color-brand-deep: #173c9e;
+
+    --spacing-side: clamp(1.25rem, 5vw, 5rem);
+    --shadow-float: 0 1.1rem 2.75rem rgb(26 50 107 / .2);
+    --ease-out: cubic-bezier(.2, .7, .2, 1);
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+        scroll-padding-top: 1.5rem;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html { scroll-behavior: smooth; }
+    }
+
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-size: 1.0625rem;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { text-wrap: balance; }
+    p, li, dd { text-wrap: pretty; }
+
+    /* The opening screens slide in from outside the page edge; clip keeps phones from zooming out for them */
+    main { overflow-x: clip; }
+
+    :focus-visible {
+        outline: 3px solid var(--color-brand);
+        outline-offset: 3px;
+        border-radius: 6px;
+    }
+
+    .on-dark :focus-visible { outline-color: #fff; }
+}
+
+@layer components {
+    .wrap {
+        margin-inline: auto;
+        width: 100%;
+        max-width: calc(75rem + 2 * var(--spacing-side));
+        padding-inline: var(--spacing-side);
+    }
+
+    .section { padding-block: clamp(4rem, 8vw, 6.75rem); }
+
+    .title-1 { font-size: clamp(2.35rem, 5.2vw, 4.1rem); line-height: 1.08; font-weight: 750; letter-spacing: -0.035em; }
+    .title-2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.12; font-weight: 750; letter-spacing: -0.033em; }
+    .title-case { font-size: clamp(1.55rem, 2.6vw, 2.1rem); line-height: 1.15; font-weight: 750; letter-spacing: -0.03em; }
+    .title-3 { font-size: 1.3rem; line-height: 1.28; font-weight: 700; letter-spacing: -0.022em; }
+    .lead { font-size: 1.14rem; line-height: 1.6; color: var(--color-muted); }
+
+    /* Icons: Lucide, drawn in the colour of the text beside them */
+    .icon {
+        display: inline-block;
+        flex: none;
+        width: 1.25em;
+        height: 1.25em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform .25s var(--ease-out);
+    }
+
+    .icon:is(.icon-github, .icon-linkedin, .icon-whatsapp, .icon-telegram) { stroke: none; }
+
+    .badge {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 3.25rem;
+        height: 3.25rem;
+        border-radius: 1rem;
+        background: var(--color-brand);
+        color: #fff;
+        font-size: 1.2rem;
+    }
+
+    .badge-soft { background: var(--color-sky); color: var(--color-brand); }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .6em;
+        min-height: 3.25rem;
+        padding: .5rem 1.4rem;
+        border-radius: .9rem;
+        background-color: var(--color-brand);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.2;
+        cursor: pointer;
+
+        &[hidden] { display: none; }
+    }
+
+    .btn-soft { background-color: var(--color-sky); color: var(--color-brand-deep); }
+    .btn-white { background-color: #fff; color: var(--color-brand-deep); }
+    .btn-line { border: 1.5px solid currentColor; background-color: transparent; }
+
+    .link {
+        display: inline-flex;
+        align-items: center;
+        gap: .5em;
+        min-height: 2.75rem;
+        color: var(--color-brand);
+        font-weight: 700;
+    }
+
+    .tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .9rem 1.6rem;
+        font-weight: 600;
+
+        li { display: flex; align-items: center; gap: .6rem; }
+        img { max-width: 2.9rem; object-fit: contain; }
+        img:not([alt=""]) { max-width: 5rem; }
+    }
+
+    /* Career: each job is a step, and the latest one is the tallest */
+    .career {
+        display: grid;
+        gap: 1.25rem;
+
+        @media (width >= 48rem) {
+            grid-template: auto 4.75rem auto / repeat(3, minmax(0, 1fr));
+            view-timeline: --career;
+        }
+    }
+
+    .career-intro {
+        padding-bottom: 1.5rem;
+        @media (width >= 48rem) { grid-column: 1 / 3; padding: 0 2.5rem 1.5rem 0; }
+    }
+
+    .career-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; @media (width < 40rem) { flex-direction: column; } @media (width >= 48rem) { margin-right: -2.5rem; } }
+
+    .job {
+        display: flex;
+        flex-direction: column;
+        gap: 1.75rem;
+        padding: clamp(1.25rem, 2.2vw, 2rem);
+        border-radius: 1.5rem;
+
+        @media (width >= 48rem) { grid-row-end: 4; }
+    }
+
+    .job-1 { background: #dbe6ff; @media (width >= 48rem) { grid-area: 3 / 1; } }
+    .job-2 { background: #b6caff; @media (width >= 48rem) { grid-area: 2 / 2 / 4; } }
+    .job-3 { background: var(--color-brand-deep); color: #fff; @media (width >= 48rem) { grid-area: 1 / 3 / 4; } }
+    .job-role { margin-top: 1.25rem; font-size: 1.3rem; font-weight: 750; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+    .job-3 .job-role { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.15; }
+    .job-time { font-size: clamp(1.7rem, 3.3vw, 2.75rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; white-space: nowrap; }
+    .job-dates { display: flex; gap: .6rem; margin-top: auto; font-weight: 650; .icon { margin-top: .15em; } }
+    .job-3 .job-dates { margin-top: 0; }
+
+    .panel { min-width: 0; border-radius: 1.5rem; background: var(--color-paper); padding: clamp(1.5rem, 2.6vw, 2.25rem); }
+
+    /* Tools: a fixed name and a row of tools that moves without end. Without movement each row is a plain grid. */
+    .tool-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; margin-top: 1.5rem; }
+    .panel .slider-toggle { inset: 1rem 1rem auto auto; transform: none; }
+
+    .tool-row {
+        dt { display: flex; align-items: center; align-self: start; gap: .6rem; font-weight: 700; }
+        dd { margin-top: .8rem; }
+        .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.4rem, 1fr)); gap: .7rem .5rem; font-size: .97rem; }
+        .tools :is(img[alt=""], .icon) { width: 1.75rem; height: 1.5rem; } /* one width, so the names line up */
+        @media (width >= 40rem) { display: grid; grid-template-columns: 7.75rem 1fr; dd { margin-top: 0; } }
+    }
+
+    .tool-view > [aria-hidden] { display: none; }
+
+    /* Contact: a large question, two ways to write, and the profiles in a lined list */
+    .contact {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3rem 4rem;
+        align-items: end;
+        padding: clamp(1.25rem, 5.2vw, 4rem);
+        padding-block: clamp(1.75rem, 5.2vw, 4rem);
+        border-radius: 2rem;
+        background: var(--color-brand);
+        color: #fff;
+
+        .btn { border-radius: 99rem; }
+        @media (width >= 64rem) { grid-template-columns: minmax(0, 1fr) 20.5rem; }
+    }
+
+    .contact-title { margin-top: clamp(1.25rem, 3vw, 2.25rem); max-width: 9.2em; font-size: clamp(min(9.8vw, 2.6rem), 6.1vw, 5.1rem); font-weight: 700; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
+
+    .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .75rem;
+        margin-top: clamp(1.75rem, 3.4vw, 2.5rem);
+
+        @media (width < 40rem) { > a { width: 100%; gap: .45em; padding-inline: .4rem; font-size: clamp(.8rem, 3.9vw, 1rem); } }
+    }
+
+    .contact-link {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        min-height: 4.4rem;
+        border-top: 1px solid rgb(255 255 255 / .6);
+        font-size: 1.35rem;
+        font-weight: 650;
+        letter-spacing: -.015em;
+
+        li:last-child > & { border-bottom: 1px solid rgb(255 255 255 / .6); }
+        .icon { width: 1.1em; height: 1.1em; }
+    }
+
+    /* Logo slider: two equal lists follow each other without end. Without movement it is a plain wrapped list. */
+    .slider { position: relative; }
+    .slider-view { padding-block: .5rem; > [aria-hidden] { display: none; } }
+
+    .slider-toggle {
+        position: absolute;
+        inset: 50% var(--spacing-side) auto auto;
+        transform: translateY(-50%);
+
+        &:not(:focus-visible) { opacity: 0; pointer-events: none; }
+    }
+
+    .chip {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .45rem .8rem;
+        border-radius: .7rem;
+        background: rgb(255 255 255 / .75);
+        font-size: .95rem;
+        font-weight: 650;
+    }
+
+    .filter {
+        display: inline-flex;
+        align-items: center;
+        gap: .55rem;
+        min-height: 2.875rem;
+        padding-inline: 1rem;
+        border-radius: .8rem;
+        background: var(--color-sky);
+        color: var(--color-brand-deep);
+        font-weight: 650;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color .2s, color .2s;
+
+        &[aria-pressed="true"] { background: var(--color-brand); color: #fff; }
+    }
+
+    /* The filters stay on one line. Where they do not fit, the row runs to the edge of the screen and scrolls sideways. */
+    .filters {
+        position: relative; /* site.js measures the place of the chosen button from here */
+        display: flex;
+        gap: .5rem;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        margin: 0 calc(var(--spacing-side) * -1) -.5rem;
+        padding: .5rem var(--spacing-side); /* above and below: room for the focus ring */
+        scroll-padding-inline: var(--spacing-side);
+        scrollbar-width: none;
+        @media (hover: hover) { scrollbar-width: thin; scrollbar-color: transparent transparent; &:hover { scrollbar-color: #b9cbf7 transparent; } } /* a mouse may have no other way to scroll it */
+
+        > * { flex: none; white-space: nowrap; }
+    }
+
+    /* White cards for services, projects and offers */
+    .card {
+        position: relative; /* keeps screen-reader text inside the card when a row scrolls */
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--color-line);
+        border-radius: 1.5rem;
+        background: var(--color-paper);
+
+        &.flex-row { flex-direction: row; > div { min-width: 0; overflow-wrap: anywhere; } }
+        &[hidden] { display: none; }
+        &:target { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+    }
+
+    .card-shot { overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; object-position: top; } }
+    .card-shot { aspect-ratio: 16 / 9.4; border-bottom: 1px solid var(--color-line); }
+
+    /* A project's own logo beside its name */
+    .logo { flex: none; width: 2.9rem; height: 2.9rem; padding: .35rem; border: 1px solid var(--color-line); border-radius: .8rem; background: #fff; object-fit: contain; }
+    @media (width < 24rem) { .logo { width: 2.4rem; height: 2.4rem; padding: .28rem; border-radius: .7rem; } }
+    .logo-full { padding: 0; border: 0; }
+
+    /* What I can build: a project screen looking out of a blue panel, and two short lines below it */
+    .services { display: grid; gap: 1.25rem; margin-top: 2.25rem; @media (width >= 64rem) { grid-template-columns: repeat(3, 1fr); } }
+
+    .service {
+        @media (34rem <= width < 64rem) { flex-direction: row; align-items: stretch; .service-pic { flex: 0 0 42%; } .service-text { align-self: center; } }
+
+        h3 { font-size: 1.12rem; font-weight: 750; line-height: 1.3; letter-spacing: -.018em; }
+        .badge { width: 2.6rem; height: 2.6rem; border-radius: .8rem; font-size: 1.02rem; }
+        .link { margin-bottom: -.6rem; font-size: .95rem; &::after { content: ""; position: absolute; inset: 0; } } /* the whole card opens the projects */
+        &:has(.link:focus-visible) { outline: 3px solid var(--color-brand); outline-offset: 3px; .link { outline: none; } }
+    }
+
+    .service-pic {
+        overflow: hidden;
+        aspect-ratio: 16 / 8.6;
+        padding: 1.1rem 1.1rem 0;
+        background: linear-gradient(170deg, #e6eeff, #bfd1ff);
+
+        > div { display: flex; flex-direction: column; overflow: hidden; height: calc(100% + .5rem); border-radius: .7rem .7rem 0 0; background: #fff; box-shadow: 0 .8rem 2rem rgb(26 50 107 / .2); }
+        p { padding: .3rem .8rem; font-size: .78rem; font-weight: 700; }
+        img { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: top; }
+    }
+
+    .service-text { display: grid; grid-template-columns: auto 1fr; gap: .85rem; padding: 1.15rem 1.2rem; p { margin-top: .2rem; font-size: .97rem; line-height: 1.5; } }
+
+    /* On phones the extra projects sit in one row that scrolls sideways */
+    @media (width < 40rem) {
+        .strip {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            scroll-snap-type: x mandatory;
+            margin-inline: calc(var(--spacing-side) * -1);
+            padding: .25rem var(--spacing-side) 1rem;
+            scroll-padding-inline: var(--spacing-side);
+
+            > * { flex: 0 0 84%; scroll-snap-align: start; }
+        }
+    }
+
+    /* Opening: what I do, and the portrait in an arch, in front of a string that two notes hang from */
+    .opening { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; @media (width >= 48rem) { position: relative; padding-bottom: 3.9rem; } } /* fills the first screen; the space below is for the arrow */
+    .hero {
+        --rest: 36.5rem; /* height that everything but the picture takes */
+        display: grid;
+        flex: 1;
+        align-content: center;
+        gap: 2rem;
+        padding-block: 1.5rem;
+
+        @media (width >= 48rem) { gap: 2.5rem; padding-top: 2rem; }
+        @media (width >= 60rem) and (prefers-reduced-motion: reduce) { --rest: 18rem !important; } /* the logos then take three rows */
+        @media (width >= 60rem) { --rest: 12.75rem; grid-template-columns: 1.1fr .9fr; gap: 4.5rem; align-items: center; }
+    }
+
+    .hero-title { font-size: clamp(2.6rem, 5.7vw, 4.9rem); font-weight: 750; line-height: 1.05; letter-spacing: -.045em; @media (width >= 60rem) { font-size: clamp(3.2rem, min(5.7vw, 11svh), 5.3rem); } }
+
+    /* Everything in the picture is measured in hundredths of its width */
+    .hero-pic { --x: 0; --y: 0; container-type: inline-size; position: relative; width: 100%; max-width: 32rem; aspect-ratio: 1; margin-inline: auto; @media (width >= 48rem) { max-width: max(20rem, min(32rem, 100svh - var(--rest))); } }
+    .arch {
+        position: absolute;
+        inset: 0 7cqw;
+        overflow: hidden;
+        border: 1px solid rgb(28 80 224 / .16);
+        border-radius: 41cqw 41cqw 1rem 1rem;
+        background: linear-gradient(170deg, #e6eeff, #bfd1ff);
+        box-shadow: 0 1.5rem 3.5rem rgb(26 50 107 / .12);
+
+        svg { --window: #c9d8ff; position: absolute; inset: auto -4% 0; width: 108%; height: 38%; transform: translateX(calc(var(--x) * 8px)); }
+        .city-far { color: rgb(255 255 255 / .4); }
+        .city-mid { color: rgb(255 255 255 / .6); }
+        &::after { content: ""; position: absolute; inset: 2.7cqw; border: 1px solid rgb(28 80 224 / .22); border-radius: 38.4cqw 38.4cqw .75rem .75rem; }
+    }
+    .hero-me { position: absolute; inset: auto auto 1px 11.5cqw; width: 80cqw; height: auto; transform: translateX(calc(var(--x) * -4px)); border-radius: 0 0 1rem 1rem; }
+    .hero-string { position: absolute; inset: 24.5cqw auto auto -4cqw; width: 108cqw; overflow: visible; fill: var(--color-brand-deep); path { fill: none; stroke: #2a4796; stroke-width: 2.6; vector-effect: non-scaling-stroke; } .twist { stroke: #a9bff5; stroke-width: 1.1; stroke-dasharray: 2.5 5; } }
+
+    .tag {
+        position: absolute;
+        display: grid;
+        gap: clamp(.2rem, 1.2cqw, .4rem);
+        width: max(6.1rem, 28cqw);
+        padding: clamp(1.35rem, 5.4cqw, 1.7rem) clamp(.65rem, 2.9cqw, .9rem) clamp(.6rem, 2.6cqw, .85rem);
+        border-radius: .8rem;
+        background: #fff;
+        font-size: clamp(.85rem, 3.1cqw, 1rem);
+        font-weight: 700;
+        line-height: 1.25;
+        box-shadow: 0 .1rem .3rem rgb(26 50 107 / .1), 0 1rem 2.1rem rgb(26 50 107 / .2);
+        transform: translateX(-50%) rotate(calc(var(--lean) + var(--x) * -5deg));
+        transform-origin: 50% 0;
+
+        .icon { width: 1.4rem; height: 1.4rem; color: var(--color-brand); }
+    }
+    @container (width < 21rem) { .tag .icon { display: none; } }
+    .tag-1 { --lean: -3deg; inset: 51.1cqw auto auto max(10cqw, 2.4rem); }
+    .tag-2 { --lean: 3.5deg; inset: 32.5cqw auto auto 87cqw; }
+    /* The notes can be pulled (assets/js/notes.js); one in the hand comes in front of the arrow */
+    .can-pull .tag { cursor: grab; user-select: none; -webkit-touch-callout: none; &.is-held { z-index: 3; cursor: grabbing; } }
+
+    /* Says that the page goes on: at the bottom of the first screen, on phones on top of the arch. It leaves with the first scroll. */
+    .cue {
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 2.9rem;
+        height: 2.9rem;
+        border-radius: 50%;
+        background: var(--color-brand);
+        color: #fff;
+        box-shadow: 0 .5rem 1.4rem rgb(28 80 224 / .35);
+
+        .icon { width: 1.45rem; height: 1.45rem; stroke-width: 2.2; }
+        &.is-away:not(:focus-visible) { opacity: 0; visibility: hidden; }
+        @media (width >= 48rem) { position: absolute; top: calc(100svh - 3.9rem); left: calc(50% - 1.45rem); }
+        @media (width < 48rem) { grid-area: 2 / 1; place-self: start center; margin-top: -1.45rem; + .hero-pic { grid-area: 2 / 1; } }
+    }
+
+    /* Featured Projects: each project stops near the top while the next one slides over it */
+    .cases { display: grid; gap: 1.5rem; margin-top: 2.5rem; }
+
+    .case {
+        display: grid;
+        gap: 2rem;
+        align-items: center;
+        padding: clamp(1.4rem, 4.2vw, 3.25rem);
+        border-radius: 1.9rem;
+
+        > * { min-width: 0; }
+        .tools { gap: .8rem 1.05rem; font-size: .97rem; }
+        .role { display: flex; gap: .6rem; margin-top: 1.25rem; font-size: 1.1rem; font-weight: 750; .icon { margin-top: .16em; } }
+        :focus-visible { outline-color: currentColor; }
+        .btn:focus-visible { outline-color: var(--color-ink); }
+
+        @media (width >= 64rem) { grid-template-columns: .82fr 1.18fr; gap: 3.25rem; min-height: 38rem; }
+        @media (width >= 64rem) and (height >= 42rem) { position: sticky; top: 1.5rem; box-shadow: 0 -.6rem 2rem rgb(26 50 107 / .09); }
+    }
+
+    .case-wide { width: 100%; height: auto; border-radius: .9rem; box-shadow: var(--shadow-float); }
+
+    .phones {
+        display: flex;
+        justify-content: center;
+        gap: clamp(.5rem, 1.4vw, 1.1rem);
+
+        img { width: 31.5%; max-width: 13.5rem; height: auto; border-radius: clamp(.6rem, 1.5vw, 1.1rem); box-shadow: 0 1rem 2.4rem rgb(94 62 8 / .22); }
+        img:nth-child(2) { translate: 0 1.6rem; }
+    }
+
+    .phones + figcaption { padding-top: 1.6rem; }
+
+    /* Ways to hire me: four calendar pages, the blue days show how much of a month each one takes */
+    .months {
+        display: grid;
+        gap: 2.1rem 1.25rem;
+        margin-top: 3.25rem;
+
+        @media (width >= 40rem) { grid-template-columns: repeat(2, 1fr); }
+        @media (width >= 64rem) { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .month {
+        position: relative;
+        display: grid;
+        border: 1px solid var(--color-line);
+        border-radius: 1.4rem;
+        background: var(--color-paper);
+        box-shadow: 0 .8rem 2rem rgb(26 50 107 / .07);
+
+        /* The two rings that hold the page */
+        &::before, &::after { content: ""; position: absolute; top: -.75rem; width: .6rem; height: 1.6rem; border: 2px solid #fff; border-radius: 1rem; background: var(--color-brand); }
+        &::before { left: 22%; }
+        &::after { right: 22%; }
+
+        h3 {
+            display: flex;
+            gap: .65rem;
+            align-items: center;
+            padding: 1.35rem 1.25rem 1rem;
+            border-radius: 1.35rem 1.35rem 0 0;
+            background: linear-gradient(170deg, #e6eeff, #d3e0ff);
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -.015em;
+            text-wrap: balance;
+
+            .icon { flex: none; color: var(--color-brand); font-size: 1.25rem; }
+        }
+
+        @media (width < 40rem) { grid-template-columns: min(8.25rem, 38%) 1fr; h3 { grid-column: 1 / -1; } }
+        @media (width >= 40rem) { grid-template-rows: subgrid; grid-row: span 3; gap: 0; }
+    }
+
+    .days {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: .4rem;
+        align-content: start;
+        padding: 1rem 1.25rem .35rem;
+
+        b { color: var(--color-muted); font-size: .8rem; font-weight: 600; text-align: center; }
+        i { display: grid; place-items: center; height: 1.75rem; border-radius: .5rem; background: #edf2fd; }
+        .on { background: var(--color-brand); }
+        .done { background: var(--color-brand-deep); color: #fff; font-size: .95rem; }
+
+        @media (width < 40rem) { gap: .28rem; padding: .95rem 0 1.15rem 1.15rem; i { height: auto; aspect-ratio: 1; border-radius: .35rem; } .done { font-size: .75rem; } }
+    }
+
+    .month-text { padding: .9rem 1.25rem 1.35rem; @media (width < 40rem) { padding-inline: 1.1rem 1rem; } }
+
+    /* How a project starts: a line runs through the three steps */
+    .steps {
+        position: relative;
+        display: grid;
+        gap: 2.25rem;
+        margin-top: 2.75rem;
+
+        &::before, &::after { content: ""; position: absolute; inset: 0 auto 0 1.55rem; width: 3px; border-radius: 3px; background: #cfdcfa; }
+        /* It fills as Asad runs along it: --fill comes from assets/js/runner.js, and without that the line is full */
+        &::after { background: var(--color-brand); transform-origin: 0 0; transform: scaleY(var(--fill, 1)); }
+
+        @media (width >= 48rem) {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            /* The line ends at the third icon: two gaps and two of the three columns */
+            &::before, &::after { inset: 1.55rem calc((100% - 4rem) / 3) auto 0; width: auto; height: 3px; }
+            &::after { transform: scaleX(var(--fill, 1)); }
+        }
+    }
+
+    .step {
+        position: relative;
+        z-index: 1;
+
+        @media (width < 48rem) {
+            padding-inline-start: 5rem;
+            .badge { position: absolute; inset: 0 auto auto 0; }
+            &:last-child::before { content: ""; position: absolute; z-index: -1; inset: 1.6rem auto -1px 0; width: 3.25rem; background: var(--color-mist); }
+        }
+    }
+
+    /* Common questions as a conversation: the question on the left, my reply on the right */
+    .talks {
+        display: grid;
+        gap: 2.5rem 3rem;
+        margin-top: 2.5rem;
+        @media (width >= 64rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .talk-ask {
+        display: flex;
+        gap: .7rem;
+        width: fit-content;
+        margin-inline-end: 1.25rem;
+        padding: .95rem 1.4rem 1rem 1.15rem;
+        border-radius: 1.5rem 1.5rem 1.5rem .3rem;
+        background: var(--color-brand);
+        color: #fff;
+        font-size: 1.18rem;
+        font-weight: 700;
+        line-height: 1.35;
+        letter-spacing: -.018em;
+        text-wrap: balance;
+        @media (width >= 40rem) { margin-inline-end: 0; }
+
+        .icon { margin-top: .06em; }
+    }
+
+    .talk-reply {
+        position: relative;
+        display: flex;
+        align-items: end;
+        gap: .75rem;
+        margin: .75rem 0 0 1.25rem;
+
+        > img { flex: none; width: 3rem; height: 3rem; border-radius: 50%; background: linear-gradient(160deg, #cfdcff, var(--color-sky)); object-fit: cover; object-position: 50% 20%; }
+
+        /* On phones the portrait sits on the corner, so the words get the full width */
+        @media (width < 40rem) { > img { position: absolute; right: -.5rem; bottom: -1.25rem; border: 3px solid #fff; } }
+        @media (width >= 40rem) { margin-inline-start: 2.5rem; }
+    }
+
+    .talk-text {
+        flex: 1;
+        min-width: 0;
+        container-type: inline-size;
+        padding: 1.15rem 1.4rem 1.3rem;
+        border-radius: 1.5rem 1.5rem .3rem 1.5rem;
+        background: var(--color-sky);
+        font-size: 1.06rem;
+        line-height: 1.6;
+
+        .link { color: var(--color-brand-deep); }
+    }
+
+    .zones {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: .5rem;
+        margin: .9rem 0 .3rem;
+
+        li { padding: .55rem .5rem .6rem .75rem; border-radius: .9rem; background: #fff; line-height: 1.4; }
+        span { display: flex; align-items: center; gap: .35rem; font-size: .92rem; color: var(--color-muted); white-space: nowrap; }
+        time { font-weight: 700; white-space: nowrap; }
+        .icon { color: var(--color-brand); }
+        @container (width < 24rem) { .icon { display: none; } li { padding-inline: .6rem .25rem; } time { font-size: .95rem; } }
+        @container (width < 15rem) { grid-template-columns: 1fr; }
+    }
+}
+
+/* Projects on a string. Without scripts the prints read as cards; html.strung hangs them up (assets/js/string.js). */
+@layer components {
+    .strings { position: relative; padding-block: 2.25rem 5rem; }
+    .prints { display: grid; gap: 1.5rem 1.25rem; @media (width >= 40rem) { grid-template-columns: repeat(2, 1fr); } @media (width >= 64rem) { grid-template-columns: repeat(3, 1fr); } }
+    .print { position: relative; &[hidden] { display: none; } }
+    .print-body { height: 100%; padding: .7rem .7rem 1.4rem; border: 1px solid var(--color-line); border-radius: 1rem; background: var(--color-paper); }
+    .print-shot { position: relative; overflow: hidden; aspect-ratio: 16 / 9.4; border-radius: .5rem; background: var(--color-sky); img { width: 100%; height: 100%; object-fit: cover; object-position: top; } }
+    .print-shot::after { content: ""; position: absolute; inset: 0; border: 1px solid rgb(28 80 224 / .16); border-radius: inherit; }
+    .print-name { margin: .8rem .5rem 0; font-size: 1.25rem; font-weight: 750; line-height: 1.25; letter-spacing: -.02em; }
+    .print-more { margin: .6rem .5rem 0; .tools { gap: .7rem 1rem; } }
+    .print-foot { margin-top: 1.5rem; }
+    .print-type { display: flex; align-items: center; gap: .55rem; font-weight: 650; color: var(--color-brand-deep); }
+    .print-open, .strung-only { display: none; }
+    html:not(.strung) [data-filters="still"] { display: none !important; } /* the buttons need scripts */
+
+    .strung {
+        .strung-only { display: inline; }
+        .strings:not(.is-hung) > * { opacity: 0; } /* prints and string come in together */
+        .print-shot img.is-coming { opacity: 0; }
+        /* Below: how far the middle of the last string hangs down, then the space that should stay clear under it */
+        .strings { padding-block: clamp(3.5rem, 5.4vw, 4.75rem) calc(clamp(1.625rem, 6.6vw, 6.5rem) * .75 + clamp(6rem, 7.5vw, 7rem)); }
+        .prints {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+            gap: 4.75rem clamp(1rem, 3.4vw, 3rem);
+            @media (width >= 48rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 5.5rem; }
+            @media (width >= 64rem) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+
+        .print-body {
+            position: relative;
+            height: auto;
+            padding: 3.6% 3.6% .85rem;
+            border: 0;
+            border-radius: .7rem;
+            box-shadow: 0 .1rem .3rem rgb(26 50 107 / .12), 0 1rem 2.1rem rgb(26 50 107 / .15);
+            transform-origin: 50% 0;
+            will-change: transform;
+            user-select: none;
+        }
+        .print-shot { border-radius: .4rem; }
+        .print .print-name { margin: .6rem .25rem 0; font-size: clamp(.92rem, 1.5vw, 1.08rem); }
+        .print-more { display: none; }
+        .print.is-held { z-index: 3; }
+        .print.is-gone .print-body { visibility: hidden; }
+
+        /* The whole print is the button. On touch screens the tab below is what you pull, so the page still scrolls. */
+        .print-open {
+            position: absolute;
+            inset: 0;
+            display: block;
+            border-radius: .7rem;
+            cursor: grab;
+            &:active { cursor: grabbing; }
+        }
+        .print-tab {
+            display: none;
+            @media (pointer: coarse) {
+                position: absolute;
+                inset: auto auto -1.5rem calc(50% - 1.5rem);
+                display: grid;
+                place-items: center;
+                width: 3rem;
+                height: 3rem;
+                touch-action: none;
+                &::before { content: ""; position: absolute; z-index: -1; inset: .55rem .3rem; border-radius: 99rem; background: var(--color-sky); box-shadow: 0 0 0 3px #fff; }
+                .icon { width: 1.1rem; height: 1.1rem; color: var(--color-brand-deep); }
+            }
+        }
+        @media (pointer: coarse) { .print-body { padding-bottom: 1.6rem; } }
+    }
+
+    .lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; path { fill: none; stroke: #2a4796; stroke-width: 2.6; stroke-linecap: round; } .twist { stroke: #a9bff5; stroke-width: 1.1; stroke-dasharray: 2.5 5; } }
+
+    .peg {
+        position: absolute;
+        inset: -1.05rem auto auto calc(50% - .5rem);
+        width: 1rem;
+        height: 2.6rem;
+        overflow: visible;
+        pointer-events: none;
+        transform-origin: 50% 1.05rem;
+        will-change: transform;
+
+        path { fill: var(--color-brand); transform-origin: 8px 17px; transition: transform .16s var(--ease-out); }
+        .peg-back { fill: #5c86f2; }
+        rect { fill: #0f2a75; }
+        &.is-open path { transform: rotate(13deg); }
+        &.is-open .peg-back { transform: rotate(-13deg); }
+    }
+
+    /* The project that dropped: its print, then what it is */
+    .drop {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        padding: 0;
+        border: 0;
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+        background: none;
+        color: var(--color-ink);
+
+        &::backdrop { background: none; }
+        &.is-moving { overflow: hidden; }
+        &:not(.is-landed) .drop-text { opacity: 0; visibility: hidden; translate: 0 1rem; }
+        &:not(.is-in) .drop-shade { opacity: 0; }
+    }
+
+    .drop-shade { position: fixed; inset: 0; background: linear-gradient(rgb(255 255 255 / .98), rgb(214 227 255 / .985)); }
+
+    .drop-stage {
+        position: relative;
+        display: grid;
+        gap: 2rem;
+        align-content: center;
+        width: min(100% - 2 * var(--spacing-side), 76rem);
+        min-height: 100%;
+        margin-inline: auto;
+        padding-block: min(2rem, 4dvh);
+        pointer-events: none;
+        > * { pointer-events: auto; }
+
+        @media (width >= 60rem), (width >= 40rem) and (height < 34rem) { grid-template-columns: 1.45fr 1fr; gap: clamp(1.75rem, 4.5vw, 4rem); align-items: center; }
+    }
+
+    .drop-print {
+        justify-self: center;
+        width: min(100%, max(17rem, (100dvh - 9.5rem) * 1.5)); /* never taller than the screen */
+        padding: 3.6% 3.6% 1.5rem;
+        border-radius: 1.4rem;
+        background: #fff;
+        box-shadow: 0 .2rem .6rem rgb(26 50 107 / .1), 0 2.2rem 4.5rem rgb(26 50 107 / .24);
+        transform-origin: 50% 0;
+        rotate: -1.2deg;
+
+        .print-shot { border-radius: .8rem; }
+        .print-name { margin: 1.2rem .5rem 0; font-size: clamp(1.7rem, 3.2vw, 2.35rem); letter-spacing: -.03em; line-height: 1.15; }
+    }
+
+    .drop-text {
+        font-size: 1.15rem;
+        .tools { gap: .9rem 1.2rem; font-size: 1.02rem; }
+        .print-type { font-size: 1.05rem; }
+        .drop-actions { display: flex; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 1.9rem; }
+        .btn-white { box-shadow: 0 .3rem 1rem rgb(26 50 107 / .12); }
+        p.min-h-11 { width: 100%; }
+        @media (width < 40rem) { .btn { width: 100%; } }
+        @media (height < 34rem) { font-size: 1.02rem; .drop-actions { margin-top: 1rem; } .tools { margin-top: .8rem; } }
+    }
+}
+
+/* The page ends in Dhaka: three layers of the city, drawn in assets/images/skyline.svg */
+@layer components {
+    .site-end { background: linear-gradient(var(--color-paper), #dbe6ff); }
+
+    .skyline {
+        --window: var(--color-sky);
+        --cut: #8aa9f8;
+        --sun: #ff7a85;
+        --lamp: #ffd68a;
+        --u: calc(100cqh / 320); /* one unit of the drawing, which is 1600 wide and 320 high */
+        position: relative;
+        height: max(9.5rem, 20vw);
+
+        .slider-toggle { inset: auto 0 1rem; width: fit-content; margin-inline: auto; transform: none; }
+    }
+
+    .city {
+        position: relative;
+        container-type: size;
+        height: 100%;
+        overflow: clip;
+
+        svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    }
+
+    .layer { position: absolute; inset: 0; }
+    .layer-far { color: #c6d6ff; }
+    .layer-mid { color: #94b0fa; }
+    .layer-front { color: var(--color-brand-deep); }
+    .lamps { opacity: 0; }
+    .water { color: var(--cut); }
+
+    /* Everything that travels is placed by its spot in the drawing: --at across, --top down, --size as its width */
+    .city :is(.boat, .cloud, .flock) {
+        position: absolute;
+        inset: calc(var(--top) * var(--u)) auto auto 0;
+        width: calc(var(--size) * var(--u));
+        height: auto;
+        translate: calc(50cqw + (var(--at) - 800) * var(--u)) 0;
+    }
+
+    .cloud { color: #fff; }
+    .cloud-1 { --at: 90; --top: 26; --size: 170; --time: 150s; --start: -9s; }
+    .cloud-2 { --at: 760; --top: 4; --size: 230; --time: 200s; --start: -95s; opacity: .8; }
+    .cloud-3 { --at: 1130; --top: 44; --size: 130; --time: 120s; --start: -86s; }
+
+    .flock {
+        --at: 960;
+        --top: 62;
+        --size: 120;
+        color: #6f90ee;
+
+        .city & .bird { inset: calc(var(--y) * var(--u)) auto auto calc(var(--x) * var(--u)); width: calc(17 * var(--u)); height: auto; }
+        .bird:nth-child(1) { --x: 98; --y: 14; }
+        .bird:nth-child(2) { --x: 76; --y: 3; }
+        .bird:nth-child(3) { --x: 72; --y: 25; }
+        .bird:nth-child(4) { --x: 47; --y: 33; }
+        .bird:nth-child(5) { --x: 40; --y: 0; }
+    }
+
+    .boat { color: var(--cut); .wake { opacity: .6; } }
+    .boat-1 { --at: 540; --top: 284; --size: 124; --time: 105s; --start: -64s; }
+    .boat-2 { --at: 980; --top: 287; --size: 92; --time: 135s; --start: -84s; }
+    .boat-3 { --at: 152; --top: 285; --size: 106; --time: 120s; --start: -101s; }
+    .boat-4 { --at: 1352; --top: 286; --size: 112; --time: 95s; --start: -78s; }
+    .boat:is(.boat-2, .boat-4) { scale: -1 1; } /* these two row to the right */
+}
+
+/* Movement. Everything rests in its finished place, so nothing is hidden where these rules do not apply. */
+@media (prefers-reduced-motion: no-preference) {
+    .slider-view {
+        display: flex;
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 clamp(1.5rem, 6vw, 5rem), #000 calc(100% - clamp(1.5rem, 6vw, 5rem)), transparent);
+
+        > .tools { display: flex; flex: none; flex-wrap: nowrap; gap: 2.75rem; padding-inline-end: 2.75rem; white-space: nowrap; animation: slide 55s linear infinite; }
+        img { max-width: none; }
+    }
+
+    .tool-view {
+        display: flex;
+        min-width: 0;
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+
+        > .tools { display: flex; flex: none; flex-wrap: nowrap; gap: .75rem; padding-inline-end: .75rem; white-space: nowrap; animation: slide calc(var(--count) * 5s) linear infinite; }
+        li { min-height: 2.75rem; padding: .4rem 1rem .4rem .8rem; border: 1px solid var(--color-line); border-radius: 99rem; background: var(--color-mist); }
+        img { max-width: none; }
+    }
+
+    .drop-shade { transition: opacity .45s; }
+    .is-hung > *, .print-shot img { transition: opacity .35s; }
+    .drop.is-landed .drop-text { transition: opacity .4s, translate .5s var(--ease-out), visibility 0s; }
+    .drop:not(.is-landed) .drop-text { transition: opacity .15s, visibility 0s .15s; }
+
+    .tool-row:nth-child(even) .tools { animation-direction: reverse; }
+    @media (width >= 40rem) { .tool-row { align-items: center; dt { align-self: center; } } }
+    @media (width < 40rem) { .tool-view { margin-inline: calc(clamp(1.5rem, 2.6vw, 2.25rem) * -1); } }
+
+    .is-paused .tools { animation-play-state: paused; }
+    @media (hover: hover) { [data-slider-view]:hover .tools { animation-play-state: paused; } }
+    @media (width < 48rem) { .slider-view { margin-inline: calc(var(--spacing-side) * -1); } }
+
+    .hero-me, .arch svg { transition: transform .7s var(--ease-out); }
+    .tag { transition: transform 1.1s cubic-bezier(.3, 1.9, .5, 1); animation: sway 2.4s .25s ease-in-out backwards; }
+    .tag-2 { animation-name: sway-back; }
+    .cue { transition: opacity .3s, visibility .3s, background-color .2s; .icon { animation: nudge 1.8s ease-in-out infinite; } }
+    .opening:has(.is-paused) .cue .icon { animation-play-state: paused; }
+    .arch { animation: panel .9s var(--ease-out) backwards; }
+    .hero-me { animation: portrait .9s .1s var(--ease-out) backwards; }
+    /* The city lives: the metro calls at its last station, boats cross the river, birds and clouds pass, lamps go on and off */
+    .train { animation: metro 26s infinite; }
+    .cloud { animation: pass var(--time) var(--start) linear infinite; }
+    .boat { animation: pass var(--time) var(--start) linear infinite reverse, bob 3.4s ease-in-out infinite alternate; > use { transform-box: view-box; } }
+    .boat:is(.boat-2, .boat-4) { animation-direction: normal, alternate; animation-duration: var(--time), 2.9s; }
+    .boat .oar { transform-origin: 72px 7px; animation: row 1.5s ease-in-out infinite alternate; }
+    .boat .rower { transform-origin: 67px 20px; animation: lean 1.5s ease-in-out infinite alternate; }
+    .boat .wake { animation: glint 2.2s ease-in-out infinite alternate; }
+    .boat:is(.boat-2, .boat-3) > use { animation-delay: -.8s; }
+    .water { animation: drift 5s ease-in-out infinite alternate, glint 3.1s ease-in-out infinite alternate; + .water { animation-delay: -5s, -3.1s; } }
+    .flock { animation: fly 44s -3s linear infinite, soar 5s ease-in-out infinite alternate; }
+    .bird { animation: flap .42s ease-in-out infinite alternate; }
+    .bird:nth-child(2n) { animation-duration: .36s; animation-delay: -.2s; }
+    .bird:nth-child(3n) { animation-duration: .48s; animation-delay: -.3s; }
+    .lamps { animation: lamp 11s -2s infinite; }
+    .lamps:nth-child(3) { animation-duration: 17s; animation-delay: -9s; }
+    .lamps:nth-child(4) { animation-duration: 14s; animation-delay: -12s; }
+    :is(.is-paused, .is-out) .city :not(.layer) { animation-play-state: paused; }
+    @media (width < 48rem) { :is(.boat, .cloud) { animation-duration: calc(var(--time) * .45), 3.4s; animation-delay: calc(var(--start) * .45), 0s; } .flock { animation-duration: 24s, 5s; } .boat-1 { --start: -25s; } .boat-2 { --start: -30s; } .boat-3 { display: none; } .boat-4 { --start: -50s; } }
+
+    @supports (animation-timeline: view()) {
+        .rise, .card:not(.flex-row), .card.flex-row {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry min(14rem, 100%);
+        }
+
+        /* A question comes in from the left, then the reply from the right */
+        .talk { view-timeline: --talk; }
+        .talk-ask, .talk-reply { animation: from-ask linear both; animation-timeline: --talk; animation-range: cover 2% cover 16%; }
+        .talk-reply { animation-name: from-reply; animation-range: cover 8% cover 24%; }
+
+        /* The city rises layer by layer as the page comes to its end */
+        .skyline { view-timeline: --skyline; }
+        .layer { animation: city-rise linear both; animation-timeline: --skyline; animation-range: entry 0% entry 100%; }
+        .layer-far { --from: 46%; }
+        .layer-mid { --from: 24%; }
+        .layer-front { --from: 0%; }
+
+        /* The calendar pages come up, then their blue days fill in week by week */
+        .month { view-timeline: --month; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry min(14rem, 100%); }
+        .days :is(.on, .done) { animation: day linear both; animation-timeline: --month; animation-range: cover 14% cover 22%; }
+        .days :nth-child(n + 11):is(.on, .done) { animation-range: cover 18% cover 26%; }
+        .days :nth-child(n + 16):is(.on, .done) { animation-range: cover 22% cover 30%; }
+        .days :nth-child(n + 21):is(.on, .done) { animation-range: cover 26% cover 34%; }
+
+        /* The steps go up one after another, from the first job to the latest */
+        .job { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry min(14rem, 100%); }
+        @media (width >= 48rem) {
+            .job { animation-name: grow; animation-timeline: --career; animation-range: cover 24% cover 35%; }
+            .job-2 { animation-range: cover 28% cover 39%; }
+            .job-3 { animation-range: cover 32% cover 44%; }
+        }
+    }
+}
+
+@keyframes slide { to { transform: translateX(-100%); } }
+@keyframes panel { from { opacity: 0; scale: .96; } }
+@keyframes portrait { from { translate: 0 6%; } }
+@keyframes nudge { 0%, 100% { translate: 0 -.15rem; } 50% { translate: 0 .25rem; } }
+@keyframes sway { from { opacity: 0; rotate: 16deg; } 22% { opacity: 1; rotate: -9deg; } 45% { rotate: 5deg; } 68% { rotate: -2.5deg; } 86% { rotate: 1deg; } }
+@keyframes sway-back { from { opacity: 0; rotate: -14deg; } 22% { opacity: 1; rotate: 8deg; } 45% { rotate: -5deg; } 68% { rotate: 2.5deg; } 86% { rotate: -1deg; } }
+@keyframes rise { from { opacity: .2; transform: translateY(2.75rem); } }
+@keyframes day { from { background-color: #edf2fd; scale: .7; } }
+@keyframes grow { from { clip-path: inset(100% 0 0 round 1.5rem); } to { clip-path: inset(0 round 1.5rem); } }
+@keyframes city-rise { from { translate: 0 var(--from); } }
+@keyframes metro {
+    0% { transform: translateX(26%); animation-timing-function: cubic-bezier(.12, .62, .3, 1); }
+    24%, 56% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .85, .45); }
+    76%, 100% { transform: translateX(26%); }
+}
+@keyframes pass { from { translate: -100% 0; } to { translate: 100cqw 0; } }
+@keyframes fly { from { translate: -100% 0; } 72%, to { translate: 100cqw 0; } }
+@keyframes soar { to { transform: translateY(calc(-16 * var(--u))); } }
+@keyframes flap { from { transform: scaleY(1.15); } to { transform: scaleY(.25); } }
+@keyframes bob { from { rotate: -1.1deg; } to { rotate: 1.1deg; } }
+@keyframes row { from { transform: rotate(-9deg); } to { transform: rotate(15deg); } }
+@keyframes lean { from { transform: rotate(-7deg); } to { transform: rotate(5deg); } }
+@keyframes drift { from { transform: translateX(-.7%); } to { transform: translateX(.7%); } }
+@keyframes glint { from { opacity: .25; } to { opacity: 1; } }
+@keyframes lamp { 0%, 44% { opacity: 0; } 47%, 93% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes from-ask { from { opacity: .15; translate: -2.5rem 0; } }
+@keyframes from-reply { from { opacity: .15; translate: 2.5rem 0; } }
+
+/* Projects page: cards glide to their new places when a type is chosen */
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-group(*) { animation-duration: .4s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+}

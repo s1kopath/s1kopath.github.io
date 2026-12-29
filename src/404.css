@@ -1,0 +1,176 @@
+/* The 404 page: the digits stand in the Dhaka skyline as three buildings, and the cartoon of Asad looks out of the 0.
+   Only 404.html loads this file. The city is in src/site.css, the parts of Asad in src/mascot.css, the digits in assets/images/404.svg. */
+
+@property --reach { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+.lost {
+    --city: max(9.5rem, 20vw);
+    --unit: calc(var(--city) / 320); /* one unit of the skyline drawing */
+    --ground: calc(34 * var(--unit)); /* from the bottom of the skyline up to its ground line */
+
+    /* The digits: their drawing is --art-w x --art-h, and --d is one unit of it. On wide screens they stay in step with
+       the city, so the Martyrs' Monument and the Shaheed Minar stand in the gaps between them. */
+    --art-w: 1280;
+    --art-h: 470;
+    --gap: 110;
+    --d: calc(clamp(400 * var(--unit), 45svh, 500 * var(--unit)) / var(--art-h));
+    --head: clamp(3rem, 7.2svh, 4.25rem); /* room above the digits for the mast and for what Asad says */
+
+    background: linear-gradient(var(--color-paper), #e3ebff 45%, #bdd0ff);
+
+    @media (width < 48rem), (orientation: portrait) {
+        --art-w: 1000;
+        --art-h: 640;
+        --gap: 30;
+        --head: 4.25rem;
+        --d: calc(min(100vw - 2 * var(--spacing-side), 46rem) / var(--art-w));
+    }
+
+    .site-end { background: none; }
+    .skyline { height: var(--city); margin-top: calc(var(--art-h) * var(--d) + var(--head) + var(--ground) - var(--city)); }
+    .city { overflow: clip visible; > * { pointer-events: none; } }
+
+    /* The sky is higher here than on the other pages */
+    .cloud-1 { --top: -170; }
+    .cloud-2 { --top: -250; }
+    .cloud-3 { --top: -90; }
+    .flock { --at: 550; --top: -200; }
+}
+
+.lost-text {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(2.5rem, 7svh, 5rem) 0;
+    text-align: center;
+
+    .lead { margin-top: 1rem; }
+    .btn-white { box-shadow: 0 .3rem 1rem rgb(26 50 107 / .1); }
+}
+
+.lost-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 1.75rem; @media (width < 40rem) { flex-direction: column; } }
+
+/* The digits end at the ground line; the front row of the city stands before them */
+.towers {
+    position: absolute;
+    bottom: var(--ground);
+    left: 50%;
+    display: flex;
+    gap: calc(var(--gap) * var(--d));
+    align-items: end;
+    width: calc(var(--art-w) * var(--d));
+    height: calc(var(--art-h) * var(--d) + var(--head));
+    translate: -50% 0;
+    overflow: visible clip;
+    color: var(--color-brand);
+
+    .city & svg { position: static; display: block; width: auto; height: calc(var(--art-h) * var(--d)); overflow: visible; }
+    .city & .tall { display: none; }
+
+    @media (width < 48rem), (orientation: portrait) {
+        .city & .tall { display: block; }
+        .city & .wide { display: none; }
+    }
+}
+
+.tower { flex: none; --room: #e6eeff; }
+
+/* Copies of the digits with every lamp on (assets/js/404.js): --glow- around the mouse, --wave- runs out from the 0 */
+.glow, .wave {
+    --window: var(--lamp);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    gap: inherit;
+    align-items: end;
+}
+
+/* hover.js gives the place of the mouse from the corner of the city; the digits start further in and higher up */
+.glow {
+    --from-x: calc(50cqw - var(--art-w) * var(--d) / 2);
+    --from-y: calc(var(--city) - var(--ground) - var(--art-h) * var(--d) - var(--head));
+    opacity: 0;
+    transition: opacity .5s;
+    mask-image: radial-gradient(circle clamp(6rem, 12vw, 12rem) at calc(var(--mx, 50%) - var(--from-x)) calc(var(--my, 50%) - var(--from-y)), #000 35%, transparent);
+
+    .city:hover & { opacity: 1; }
+}
+
+.wave {
+    visibility: hidden;
+    mask-image: radial-gradient(circle farthest-side at 50% 55%, transparent calc(var(--reach) - 42%), #000 calc(var(--reach) - 24%), #000 calc(var(--reach) - 8%), transparent var(--reach));
+}
+
+/* The opening of the 0, measured in the drawing */
+.zero {
+    --w: 190;
+    --y: 84;
+    --h: 222;
+    position: absolute;
+    left: calc(50% - var(--w) * var(--d) / 2);
+    bottom: calc((var(--art-h) - var(--y) - var(--h)) * var(--d));
+    width: calc(var(--w) * var(--d));
+    height: calc(var(--h) * var(--d));
+    overflow: clip;
+    border-radius: 99rem;
+
+    @media (width < 48rem), (orientation: portrait) { --w: 200; --y: 86; --h: 318; }
+
+    &.mascot { z-index: auto; right: auto; top: auto; }
+    .mascot-asad { position: absolute; inset: auto 0 0; width: 100%; &:focus-visible { outline: none; } }
+    &:has(:focus-visible) { outline: 4px solid #fff; }
+    span.mascot-asad { cursor: default; } /* the picture, until 404.js makes it a button */
+    :is(img, svg) { display: block; width: 100%; height: auto; }
+    .city & svg { position: static; width: 100%; height: auto; }
+}
+
+.zero-says {
+    position: absolute;
+    left: calc(50% + 92 * var(--d));
+    bottom: calc(388 * var(--d));
+    width: max-content;
+    max-width: 15.5rem;
+    padding: .7rem 1.1rem .75rem;
+    border-radius: 1.3rem 1.3rem 1.3rem .25rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-weight: 650;
+    line-height: 1.35;
+    text-wrap: balance;
+    box-shadow: 0 .6rem 1.6rem rgb(26 50 107 / .22);
+    transform-origin: 0 100%;
+
+    /* Where the gap beside the 0 is too narrow for it, it stands on top */
+    @media (width < 64rem), (orientation: portrait) { left: 50%; bottom: calc(var(--art-h) * var(--d) - .3rem); max-width: min(14.5rem, 50%); padding: .55rem .9rem .6rem; font-size: clamp(.9rem, 4.1vw, 1.0625rem); }
+}
+
+/* The river goes on under the city and carries the links that end every page */
+.lost-links {
+    position: relative;
+    margin-top: -1px;
+    background: var(--color-brand-deep);
+    color: #fff;
+    font-weight: 550;
+    @media (width < 40rem) { font-size: min(1rem, 4.2vw); }
+
+    .wrap { display: flex; flex-direction: column; gap: .25rem 1.5rem; padding-block: 1rem 1.25rem; @media (width >= 76rem) { flex-direction: row; align-items: center; justify-content: space-between; padding-block: .6rem .9rem; } }
+    p, a { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; white-space: nowrap; }
+    ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+    a { text-decoration: underline transparent; text-underline-offset: .3em; transition: text-decoration-color .2s; }
+    a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* The digits grow out of the city from left to right, then Asad comes up (404.js) and the lamps run out from the 0 */
+    .tower, .zero { animation: tower-up 1s var(--ease-out) backwards; }
+    .tower:nth-child(1) { animation-delay: .1s; }
+    .tower:nth-child(2), .zero { animation-delay: .24s; }
+    .tower:nth-child(3) { animation-delay: .38s; }
+    :is(.glow, .wave) .tower { animation: none; }
+    .zero-says { animation: tower-says .4s 2s var(--ease-out) backwards; &.is-new { animation: tower-says .3s var(--ease-out); } }
+    .wave.is-running { visibility: visible; animation: tower-wave 1.5s ease-in-out both; }
+    .is-paused .city :is(.zero-says.is-new, .wave.is-running) { animation: none; } /* a paused start would keep the words hidden */
+}
+
+@keyframes tower-up { from { translate: 0 calc((var(--art-h) + 60) * var(--d)); } }
+@keyframes tower-says { from { opacity: 0; scale: .7; } }
+@keyframes tower-wave { from { --reach: 0%; } to { --reach: 150%; } }

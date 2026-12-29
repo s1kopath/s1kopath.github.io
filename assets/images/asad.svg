@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 -34 232 274" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g class="m-arm">
+    <path fill="#e0a27b" d="M204 236c1-16 4-34 8-50h20c1 18 1 34-1 50z"/>
+    <path stroke="#e0a27b" stroke-width="9.5" d="m213 158-5-25m13 23-1-31m9 32 4-29m4 34 8-23m-29 41-13-15"/>
+    <path fill="#e0a27b" d="M208 156c8-5 24-5 33 0 1 14-2 25-9 32h-20c-4-9-6-20-4-32z"/>
+    <path stroke="#c4835e" stroke-width="2" d="M216 170c5 3 11 3 16-1"/>
+    <path stroke="#d0742c" stroke-width="11" stroke-linecap="butt" d="M210 199h23"/>
+    <rect width="15" height="18" x="214" y="190" fill="#23262f" stroke="#c9ced8" stroke-width="2" rx="4.5"/>
+    <path fill="#17191f" d="M192 246c0-14 4-23 9-29 10-4 23-4 32 0 3 10 3 19 2 29z"/>
+    <path stroke="#3b4050" stroke-width="2.5" d="M203 225c9-3 20-3 29 0"/>
+  </g>
+
+  <g class="m-body">
+    <path fill="#17191f" d="M30 246c0-30 22-46 56-54l34-6 34 6c34 8 56 24 56 54z"/>
+    <path fill="#c98a64" d="M99 150h42v44c0 14-12 28-21 34-9-6-21-20-21-34z"/>
+    <path fill="#a96e4c" d="M99 160h42v16c-10 13-32 13-42 0z" opacity=".75"/>
+    <path fill="#2b2f3a" d="m97 178-17 13 17 33 23 4zM143 178l17 13-17 33-23 4z"/>
+    <path stroke="#444a5c" stroke-width="1.8" d="m80 191 17 33 23 4 23-4 17-33"/>
+    <path stroke="#343947" stroke-width="2" d="M120 229v14"/>
+  </g>
+
+  <g transform="translate(-19.2 -27.5) scale(1.16)">
+    <g class="m-head">
+      <g class="m-ears">
+        <path fill="#d39069" d="M70 94c-9-6-17 0-15 13 1 12 8 21 17 18zM170 94c9-6 17 0 15 13-1 12-8 21-17 18z"/>
+        <path stroke="#a96e4c" stroke-width="2.2" d="M62 103c3 2 5 7 5 12M178 103c-3 2-5 7-5 12"/>
+      </g>
+      <path fill="#e8ad86" d="M67 84c0-28 24-44 53-44s53 16 53 44c0 24-1 41-7 55-8 19-26 32-46 32s-38-13-46-32c-6-14-7-31-7-55z"/>
+      <path fill="#7c5542" d="M68 112c5 19 15 22 26 19 8-3 17-4 26-4s18 1 26 4c11 3 21 0 26-19-1 11-3 20-6 27-8 19-26 32-46 32s-38-13-46-32c-3-7-5-16-6-27z" opacity=".16"/>
+
+      <g class="m-face">
+        <path fill="#6e4a39" d="M101 138c5-6 12-7 19-4 7-3 14-2 19 4-6 0-12 0-19 0s-13 0-19 0z" opacity=".5"/>
+        <path fill="#6e4a39" d="M115 160c3-1 7-1 10 0-1 4-9 4-10 0z" opacity=".5"/>
+        <g class="m-cheeks" fill="#d97f63" opacity=".25"><ellipse cx="83" cy="131" rx="8" ry="5"/><ellipse cx="157" cy="131" rx="8" ry="5"/></g>
+
+        <path class="m-smile" stroke="#7a3b2e" stroke-width="3" d="M103 144c9 10 25 10 35-2"/>
+        <g class="m-laugh" display="none">
+          <path fill="#7a2f2a" d="M101 143c12 3 26 3 38 0 0 12-8 19-19 19s-19-7-19-19z"/>
+          <path fill="#fff" d="M104 144c10 2 22 2 32 0-1 4-3 5-5 5h-22c-2 0-4-1-5-5z"/>
+        </g>
+        <ellipse class="m-oh" display="none" cx="120" cy="150" fill="#7a2f2a" rx="6" ry="7"/>
+
+        <g class="m-eye m-left">
+          <g class="m-open">
+            <ellipse cx="97" cy="107" fill="#fff" rx="9.5" ry="9.5"/>
+            <g class="m-pupil"><circle cx="98" cy="107" r="6.8" fill="#33241d"/><circle cx="100.5" cy="104.2" r="2.3" fill="#fff"/></g>
+            <path stroke="#1d1a1c" stroke-width="3.4" d="M86 102c5-8 17-8 22-1"/>
+          </g>
+          <path class="m-shut" display="none" stroke="#1d1a1c" stroke-width="3.6" d="M87 110c5-8 15-8 20 0"/>
+        </g>
+        <g class="m-eye m-right">
+          <g class="m-open">
+            <ellipse cx="143" cy="107" fill="#fff" rx="9.5" ry="9.5"/>
+            <g class="m-pupil"><circle cx="142" cy="107" r="6.8" fill="#33241d"/><circle cx="144.5" cy="104.2" r="2.3" fill="#fff"/></g>
+            <path stroke="#1d1a1c" stroke-width="3.4" d="M132 101c5-7 17-7 22 1"/>
+          </g>
+          <path class="m-shut" display="none" stroke="#1d1a1c" stroke-width="3.6" d="M133 110c5-8 15-8 20 0"/>
+        </g>
+
+        <path class="m-brows" stroke="#17191f" stroke-width="6" d="M82 87c8-5 18-6 27-1M131 86c9-5 19-4 27 1"/>
+      </g>
+
+      <path class="m-nose" stroke="#b87450" stroke-width="2.8" d="M122 112c-1 7-7 11-7 15 2 4 9 4 12 1"/>
+
+      <g class="m-glasses" stroke="#a5763f" stroke-width="2.3">
+        <path fill="#fff" fill-opacity=".1" d="M77 97c11-5 26-5 36 0 2 14-3 27-15 29-13 2-22-12-21-29zM127 97c10-5 25-5 36 0 1 17-8 31-21 29-12-2-17-15-15-29z"/>
+        <path d="M111 95.5c6-2.5 12-2.5 18 0M114 103c4-3 8-3 12 0M77 98l-9 2M163 98l9 2"/>
+        <path stroke="#fff" stroke-width="2" d="m84 118 7-12M134 118l7-12" opacity=".5"/>
+      </g>
+
+      <g class="m-hair">
+        <path fill="#17191f" stroke="#17191f" stroke-width="2.5" d="M70 102c-5-10-7-21-6-32l-8-5 5-8-9-7 9-6c-2-9 4-17 13-18l-2-8 12 0C91 9 102 5 112 8l5-7 9 5c12-5 26-3 34 5l9-2 2 9c10 6 16 16 15 28l6 7-6 8c0 16-5 30-15 41-1-14-3-26-8-36-4-7-9-10-15-11-18 5-39 5-57-1-9 8-16 22-21 48z"/>
+        <path stroke="#444b60" stroke-width="2.4" d="M76 49c3-13 13-22 27-25M97 51c4-14 17-25 35-27M121 53c6-13 18-20 33-20M146 52c6-8 14-12 24-11"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,153 @@
+/* Asad as a cartoon in the corner of the homepage (assets/js/mascot.js). The class names that start with m- are in assets/images/asad.svg.
+   --x and --y say where he looks, from -1 to 1. Parts nearer to you move further, so the flat drawing turns like a head. */
+
+.mascot {
+    --wide: 7.25rem;
+    position: fixed;
+    z-index: 10;
+    inset: auto max(1.25rem, env(safe-area-inset-right)) 0 auto;
+    width: var(--wide);
+    pointer-events: none;
+    @media (width < 48rem) { --wide: 6.25rem; right: .5rem; }
+    @media print { display: none; }
+}
+
+.mascot-asad {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: translate .55s var(--ease-out), visibility .55s;
+    -webkit-tap-highlight-color: transparent;
+
+    [data-pose="away"] & { translate: 0 105%; visibility: hidden; }
+    &:focus-visible { outline-offset: -3px; border-radius: 1rem; }
+
+    > svg { --x: 0; --y: 0; display: block; width: 100%; height: auto; overflow: visible; }
+}
+
+.mascot {
+    .m-head { transform-box: fill-box; transform-origin: 50% 90%; rotate: calc(var(--x) * 3deg); translate: calc(var(--x) * 3px) calc(var(--y) * 2px); }
+    .m-ears { translate: calc(var(--x) * -4px) calc(var(--y) * -2px); }
+    .m-hair { translate: calc(var(--x) * 2px) calc(var(--y) * 2px); }
+    .m-face { translate: calc(var(--x) * 7px) calc(var(--y) * 5px); }
+    .m-glasses { translate: calc(var(--x) * 8px) calc(var(--y) * 5px); }
+    .m-nose { translate: calc(var(--x) * 11px) calc(var(--y) * 6px); }
+    .m-pupil { translate: calc(var(--x) * 2.6px) calc(var(--y) * 2.6px); }
+    .m-open { transform-box: fill-box; transform-origin: 50% 65%; }
+    .is-blinking .m-open { scale: 1 .1; }
+    .m-brows { transition: translate .2s var(--ease-out); }
+
+    .m-arm { translate: -14px 130px; transform-box: fill-box; transform-origin: 50% 100%; transition: translate .45s var(--ease-out); }
+    .is-waving .m-arm { translate: 0; animation: mascot-wave .62s .25s ease-in-out 3 alternate-reverse both; }
+
+    [data-face="happy"] :is(.m-laugh, .m-shut),
+    [data-face="talk"] .m-laugh,
+    [data-face="wink"] .m-right .m-shut { display: inline; }
+    [data-face="happy"] :is(.m-smile, .m-open),
+    [data-face="talk"] .m-smile,
+    [data-face="wink"] .m-right .m-open { display: none; }
+    :is([data-face="happy"], [data-face="wink"]) .m-brows { translate: 0 -4px; }
+}
+
+/* On phones, after the opening: his whole face in a small circle */
+.mascot.is-small {
+    --wide: 4rem;
+    right: .85rem;
+    bottom: max(.85rem, env(safe-area-inset-bottom));
+
+    .mascot-asad {
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 50%;
+        background: linear-gradient(160deg, #cfdcff, var(--color-sky));
+        box-shadow: 0 0 0 3px var(--color-paper), var(--shadow-float);
+    }
+    &[data-pose="away"] .mascot-asad { translate: 0 calc(100% + 2rem); }
+    .mascot-asad:focus-visible { outline-offset: 4px; border-radius: 50%; }
+    svg { width: 106%; margin: 3% 0 0 5%; }
+}
+
+@keyframes mascot-wave { from { rotate: -14deg; } to { rotate: 13deg; } }
+
+.mascot-talk {
+    position: absolute;
+    right: calc(100% + .15rem);
+    bottom: 2.5rem;
+    width: max-content;
+    max-width: 19rem;
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    padding: 1rem 2.9rem 1.1rem 1.25rem;
+    border-radius: 1.5rem 1.5rem .3rem 1.5rem;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-float), 0 0 0 1px var(--color-line);
+    line-height: 1.5;
+    pointer-events: auto;
+    transform-origin: 100% 100%;
+
+    &[hidden], [hidden] { display: none; }
+    @media (width < 48rem) {
+        right: .5rem;
+        bottom: calc(100% + .4rem);
+        max-width: min(19rem, 100vw - 2rem);
+        max-height: calc(100dvh - 9rem);
+
+        /* The first hello stays low, beside him, so it does not cover the face in the portrait */
+        &.is-hello { right: 100%; bottom: 1.25rem; max-width: min(15rem, 100vw - var(--wide) - 1.5rem); }
+    }
+
+    .link { margin-top: .35rem; }
+}
+
+.mascot-says { font-weight: 600; text-wrap: pretty; }
+
+.mascot-asks {
+    display: grid;
+    justify-items: start;
+    gap: .4rem;
+    margin: .8rem -1.65rem 0 0;
+
+    button {
+        display: flex;
+        align-items: center;
+        gap: .55rem;
+        min-height: 2.75rem;
+        padding: .4rem 1rem .4rem .85rem;
+        border-radius: .9rem;
+        background: var(--color-sky);
+        color: var(--color-brand-deep);
+        font-size: 1rem;
+        font-weight: 650;
+        text-align: start;
+        cursor: pointer;
+        transition: background-color .2s, color .2s;
+        @media (hover: hover) { &:hover { background: var(--color-brand); color: #fff; } }
+    }
+}
+
+.mascot-close {
+    position: absolute;
+    inset: .2rem .2rem auto auto;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--color-muted);
+    font-size: .95rem;
+    cursor: pointer;
+    @media (hover: hover) { &:hover { color: var(--color-ink); } }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .mascot.is-small[data-pose="up"] .mascot-asad { animation: mascot-shrink .35s var(--ease-out); }
+    @keyframes mascot-shrink { from { opacity: 0; scale: .5; } }
+
+    .mascot-talk { animation: mascot-say .35s var(--ease-out) backwards; }
+    @keyframes mascot-say { from { opacity: 0; scale: .85; } }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot *, .mascot { transition: none; }
+}
