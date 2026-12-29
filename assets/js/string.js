@@ -84,6 +84,9 @@ const hang = taut => {
             // A row swings one way, as in the wind, each print a little differently
             item.side = (index % 2 ? -1 : 1) * (row.items.indexOf(item) % 2 ? .8 : 1);
         }
+        // How far a print may swing before it would reach the one next to it
+        const [one, two] = row.items;
+        row.room = two ? clamp((two.middle - one.middle - one.body.offsetWidth) / one.height * .6, .05, .15) : .15;
         row.lines = [make('path', {}, lines), make('path', { class: 'twist' }, lines)];
         row.quiet = 0;
         // Let it come to rest, then lift it so that its highest print hangs just below its place on the page
@@ -91,7 +94,9 @@ const hang = taut => {
         settle(row, 3);
         const lift = Math.min(...row.items.map(item => item.knot.y)) - row.top - 14;
         row.at.forEach((p, i) => {
-            const y = falls ? Math.max(straight[i] - lift, row.top - 12) : p.y - lift;
+            p.rest = p.y - lift;
+            // A string that falls starts straight between the same two ends, so every row comes to rest at the same height
+            const y = falls ? straight[i] - lift : p.rest;
             if (falls) p.x = p.wasX = -OVER + span * i / count;
             p.wasY += y - p.y;
             if (falls) p.wasY = y;
@@ -108,7 +113,11 @@ const move = row => {
     let most = 0;
     for (const p of at) {
         if (!p.ease) continue;
-        const dx = (p.x - p.wasX) * .993, dy = (p.y - p.wasY) * .993;
+        const dx = (p.x - p.wasX) * .993;
+        let dy = (p.y - p.wasY) * .993;
+        // It catches a falling print softly and hardly bounces, so a row never lands on the row above or below it
+        if (dy < 0) dy *= .93;
+        else if (p.y > p.rest) dy *= .8;
         p.wasX = p.x;
         p.wasY = p.y;
         p.x += dx;
@@ -136,6 +145,8 @@ const move = row => {
         } else {
             item.turning += (-SWING / long * Math.sin(item.angle - item.lean) + push / long * .45 * Math.cos(item.angle) - item.turning * 1.05) * STEP;
         }
+        const out = item.angle - item.lean;
+        if (item !== held?.item && Math.abs(out) > row.room && out * item.turning > 0) item.turning *= .8;
         item.turning = clamp(item.turning, -9, 9);
         item.angle += item.turning * STEP;
         most = Math.max(most, Math.abs(item.turning) * 2.5, Math.abs(item.angle - item.lean) * 4);
@@ -207,7 +218,7 @@ addEventListener('scroll', () => {
     for (const row of rows) {
         if (!inSight(row)) continue;
         for (const item of row.items) {
-            push(item, by * .006 * item.side, .09, .4);
+            push(item, by * .006 * item.side, row.room * .6, .4);
             if (Math.abs(item.knot.y - item.knot.wasY) < .7) item.knot.wasY -= by * .012;
         }
     }
@@ -219,7 +230,7 @@ board.addEventListener('pointermove', event => {
     const item = items.find(i => i.slot === event.target.closest('.print'));
     if (!item || item.gone) return;
     const low = clamp((event.clientY - item.body.getBoundingClientRect().top) / item.height, .2, 1);
-    push(item, -clamp(event.movementX, -40, 40) * .022 * low, .3, 1.3);
+    push(item, -clamp(event.movementX, -40, 40) * .022 * low, item.row.room, 1.3);
     wake(item.row);
 });
 

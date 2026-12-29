@@ -277,6 +277,7 @@
         background: var(--color-sky);
         color: var(--color-brand-deep);
         font-weight: 650;
+        text-align: left;
         cursor: pointer;
         transition: background-color .2s, color .2s;
 
@@ -648,7 +649,8 @@
         .strung-only { display: inline; }
         .strings:not(.is-hung) > * { opacity: 0; } /* prints and string come in together */
         .print-shot img.is-coming { opacity: 0; }
-        .strings { padding-block: clamp(3.5rem, 5.4vw, 4.75rem) clamp(6.5rem, 10vw, 9rem); }
+        /* Below: how far the middle of the last string hangs down, then the space that should stay clear under it */
+        .strings { padding-block: clamp(3.5rem, 5.4vw, 4.75rem) calc(clamp(1.625rem, 6.6vw, 6.5rem) * .75 + clamp(6rem, 7.5vw, 7rem)); }
         .prints {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             align-items: start;
