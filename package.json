@@ -2,11 +2,15 @@
   "name": "s1kopath-portfolio",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i src/site.css -o assets/css/site.css --minify",
+    "build": "npm run css && npm run scene",
+    "css": "tailwindcss -i src/site.css -o assets/css/site.css --minify",
+    "scene": "esbuild src/scene.js --bundle --minify --format=esm --target=es2022 --outfile=assets/js/scene.js",
     "dev": "tailwindcss -i src/site.css -o assets/css/site.css --watch"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0"
   }
 }
