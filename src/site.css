@@ -311,15 +311,35 @@
         &:target { outline: 3px solid var(--color-brand); outline-offset: 3px; }
     }
 
-    .card-shot, .card-peek { overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s var(--ease-out); } }
+    .card-shot { overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s var(--ease-out); } }
     .card-shot { aspect-ratio: 16 / 9.4; border-bottom: 1px solid var(--color-line); }
-    .card-peek { margin: auto 0 0 1.75rem; aspect-ratio: 16 / 9; border: 1px solid var(--color-line); border-width: 1px 0 0 1px; border-start-start-radius: 1rem; img { object-position: left top; } }
-    .card:hover :is(.card-shot, .card-peek) img { transform: scale(1.04); }
+    .card:hover .card-shot img { transform: scale(1.04); }
 
-    /* On tablets the third service takes the full row */
-    @media (48rem <= width < 64rem) {
-        .services > :last-child { grid-column: 1 / -1; .card-peek { aspect-ratio: 3 / 1; } }
+    /* What I can build: a project screen looking out of a blue panel, and two short lines below it */
+    .services { display: grid; gap: 1.25rem; margin-top: 2.25rem; @media (width >= 64rem) { grid-template-columns: repeat(3, 1fr); } }
+
+    .service {
+        @media (34rem <= width < 64rem) { flex-direction: row; align-items: stretch; .service-pic { flex: 0 0 42%; } .service-text { align-self: center; } }
+
+        h3 { font-size: 1.12rem; font-weight: 750; line-height: 1.3; letter-spacing: -.018em; }
+        .badge { width: 2.6rem; height: 2.6rem; border-radius: .8rem; font-size: 1.02rem; }
+        .link { margin-bottom: -.6rem; font-size: .95rem; &::after { content: ""; position: absolute; inset: 0; } } /* the whole card opens the projects */
+        &:has(.link:focus-visible) { outline: 3px solid var(--color-brand); outline-offset: 3px; .link { outline: none; } }
     }
+
+    .service-pic {
+        overflow: hidden;
+        aspect-ratio: 16 / 8.6;
+        padding: 1.1rem 1.1rem 0;
+        background: linear-gradient(170deg, #e6eeff, #bfd1ff);
+
+        > div { display: flex; flex-direction: column; overflow: hidden; height: calc(100% + .5rem); border-radius: .7rem .7rem 0 0; background: #fff; box-shadow: 0 .8rem 2rem rgb(26 50 107 / .2); transition: transform .4s var(--ease-out); }
+        p { padding: .3rem .8rem; font-size: .78rem; font-weight: 700; }
+        img { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: top; }
+    }
+    .service:hover .service-pic > div { transform: translateY(-.35rem); }
+
+    .service-text { display: grid; grid-template-columns: auto 1fr; gap: .85rem; padding: 1.15rem 1.2rem; p { margin-top: .2rem; font-size: .97rem; line-height: 1.5; } }
 
     /* On phones the extra projects sit in one row that scrolls sideways */
     @media (width < 40rem) {
