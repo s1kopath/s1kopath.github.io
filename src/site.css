@@ -471,6 +471,66 @@
         .case:hover .phones img:nth-child(2) { translate: 0 0; }
     }
 
+    /* Ways to hire me: four calendar pages, the blue days show how much of a month each one takes */
+    .months {
+        display: grid;
+        gap: 2.1rem 1.25rem;
+        margin-top: 3.25rem;
+
+        @media (width >= 40rem) { grid-template-columns: repeat(2, 1fr); }
+        @media (width >= 64rem) { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .month {
+        position: relative;
+        display: grid;
+        border: 1px solid var(--color-line);
+        border-radius: 1.4rem;
+        background: var(--color-paper);
+        box-shadow: 0 .8rem 2rem rgb(26 50 107 / .07);
+
+        /* The two rings that hold the page */
+        &::before, &::after { content: ""; position: absolute; top: -.75rem; width: .6rem; height: 1.6rem; border: 2px solid #fff; border-radius: 1rem; background: var(--color-brand); }
+        &::before { left: 22%; }
+        &::after { right: 22%; }
+
+        h3 {
+            display: flex;
+            gap: .65rem;
+            align-items: center;
+            padding: 1.35rem 1.25rem 1rem;
+            border-radius: 1.35rem 1.35rem 0 0;
+            background: linear-gradient(170deg, #e6eeff, #d3e0ff);
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -.015em;
+            text-wrap: balance;
+
+            .icon { flex: none; color: var(--color-brand); font-size: 1.25rem; }
+        }
+
+        @media (width < 40rem) { grid-template-columns: min(8.25rem, 38%) 1fr; h3 { grid-column: 1 / -1; } }
+        @media (width >= 40rem) { grid-template-rows: subgrid; grid-row: span 3; gap: 0; }
+    }
+
+    .days {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: .4rem;
+        align-content: start;
+        padding: 1rem 1.25rem .35rem;
+
+        b { color: var(--color-muted); font-size: .8rem; font-weight: 600; text-align: center; }
+        i { display: grid; place-items: center; height: 1.75rem; border-radius: .5rem; background: #edf2fd; }
+        .on { background: var(--color-brand); }
+        .done { background: var(--color-brand-deep); color: #fff; font-size: .95rem; }
+
+        @media (width < 40rem) { gap: .28rem; padding: .95rem 0 1.15rem 1.15rem; i { height: auto; aspect-ratio: 1; border-radius: .35rem; } .done { font-size: .75rem; } }
+    }
+
+    .month-text { padding: .9rem 1.25rem 1.35rem; @media (width < 40rem) { padding-inline: 1.1rem 1rem; } }
+
     /* How a project starts: a line runs through the three steps */
     .steps {
         position: relative;
@@ -803,6 +863,13 @@
         .skyline-front { --from: 0%; }
         .skyline .skyline-train { animation-name: metro; }
 
+        /* The calendar pages come up, then their blue days fill in week by week */
+        .month { view-timeline: --month; animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry min(14rem, 100%); }
+        .days :is(.on, .done) { animation: day linear both; animation-timeline: --month; animation-range: cover 14% cover 22%; }
+        .days :nth-child(n + 11):is(.on, .done) { animation-range: cover 18% cover 26%; }
+        .days :nth-child(n + 16):is(.on, .done) { animation-range: cover 22% cover 30%; }
+        .days :nth-child(n + 21):is(.on, .done) { animation-range: cover 26% cover 34%; }
+
         /* The steps go up one after another, from the first job to the latest */
         .job { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry min(14rem, 100%); }
         @media (width >= 48rem) {
@@ -823,6 +890,7 @@
 @keyframes sway { from { opacity: 0; rotate: 16deg; } 22% { opacity: 1; rotate: -9deg; } 45% { rotate: 5deg; } 68% { rotate: -2.5deg; } 86% { rotate: 1deg; } }
 @keyframes sway-back { from { opacity: 0; rotate: -14deg; } 22% { opacity: 1; rotate: 8deg; } 45% { rotate: -5deg; } 68% { rotate: 2.5deg; } 86% { rotate: -1deg; } }
 @keyframes rise { from { opacity: .2; transform: translateY(2.75rem); } }
+@keyframes day { from { background-color: #edf2fd; scale: .7; } }
 @keyframes grow { from { clip-path: inset(100% 0 0 round 1.5rem); } to { clip-path: inset(0 round 1.5rem); } }
 @keyframes city-rise { from { translate: 0 var(--from); } }
 @keyframes metro { from { translate: 26% 0; } }

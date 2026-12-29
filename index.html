@@ -235,18 +235,49 @@
             </div>
         </section>
 
-        <section class="wrap section grid gap-x-12 gap-y-9 lg:grid-cols-[.62fr_1fr]" aria-labelledby="hire-title">
-            <div>
-                <h2 id="hire-title" class="title-2">Ways to hire me</h2>
-                <p class="lead mt-4 max-w-[26em]">Not sure which one fits? Describe the work, and I will suggest one.</p>
-                <a href="#contact" class="btn btn-soft mt-7"><svg class="icon icon-message-square-text" aria-hidden="true"><use href="/assets/icons/ui.svg#message-square-text"/></svg>Ask me</a>
+        <section class="wrap section" aria-labelledby="hire-title">
+            <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
+                <div>
+                    <h2 id="hire-title" class="title-2">Ways to hire me</h2>
+                    <p class="lead mt-4">Not sure which one fits? Describe the work, and I will suggest one.</p>
+                </div>
+                <a href="#contact" class="btn btn-soft"><svg class="icon icon-message-square-text" aria-hidden="true"><use href="/assets/icons/ui.svg#message-square-text"/></svg>Ask me</a>
             </div>
-            <ul class="grid gap-4">
-                    <li class="card flex-row gap-4 p-6 sm:p-7"><span class="badge badge-soft"><svg class="icon icon-package-check" aria-hidden="true"><use href="/assets/icons/ui.svg#package-check"/></svg></span><div><h3 class="title-3">Fixed-price project</h3><p class="mt-1.5 text-muted">A defined scope with one agreed price.</p></div></li>
-                    <li class="card flex-row gap-4 p-6 sm:p-7"><span class="badge badge-soft"><svg class="icon icon-calendar-clock" aria-hidden="true"><use href="/assets/icons/ui.svg#calendar-clock"/></svg></span><div><h3 class="title-3">Hourly or monthly contract</h3><p class="mt-1.5 text-muted">Ongoing work alongside you or your team.</p></div></li>
-                    <li class="card flex-row gap-4 p-6 sm:p-7"><span class="badge badge-soft"><svg class="icon icon-wrench" aria-hidden="true"><use href="/assets/icons/ui.svg#wrench"/></svg></span><div><h3 class="title-3">Maintenance and support</h3><p class="mt-1.5 text-muted">Fixes, upgrades and care for an existing Laravel system.</p></div></li>
-                    <li class="card flex-row gap-4 p-6 sm:p-7"><span class="badge badge-soft"><svg class="icon icon-laptop" aria-hidden="true"><use href="/assets/icons/ui.svg#laptop"/></svg></span><div><h3 class="title-3">Full-time remote</h3><p class="mt-1.5 text-muted">A long-term senior role on your team.</p></div></li>
+            <ul class="months">
+                <li class="month">
+                    <h3><svg class="icon icon-package-check" aria-hidden="true"><use href="/assets/icons/ui.svg#package-check"/></svg>Fixed-price project</h3>
+                    <div class="days" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="done"><svg class="icon icon-check" aria-hidden="true"><use href="/assets/icons/ui.svg#check"/></svg></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="month-text">
+                        <p class="font-bold">You know what you need</p>
+                        <p class="mt-1 text-muted">A defined scope with one agreed price.</p>
+                    </div>
+                </li>
+                <li class="month">
+                    <h3><svg class="icon icon-calendar-clock" aria-hidden="true"><use href="/assets/icons/ui.svg#calendar-clock"/></svg>Hourly or monthly contract</h3>
+                    <div class="days" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+                    <div class="month-text">
+                        <p class="font-bold">The work keeps changing</p>
+                        <p class="mt-1 text-muted">Ongoing work alongside you or your team.</p>
+                    </div>
+                </li>
+                <li class="month">
+                    <h3><svg class="icon icon-wrench" aria-hidden="true"><use href="/assets/icons/ui.svg#wrench"/></svg>Maintenance and support</h3>
+                    <div class="days" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+                    <div class="month-text">
+                        <p class="font-bold">Your system is already live</p>
+                        <p class="mt-1 text-muted">Fixes, upgrades and care for an existing Laravel system.</p>
+                    </div>
+                </li>
+                <li class="month">
+                    <h3><svg class="icon icon-laptop" aria-hidden="true"><use href="/assets/icons/ui.svg#laptop"/></svg>Full-time remote</h3>
+                    <div class="days" aria-hidden="true"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+                    <div class="month-text">
+                        <p class="font-bold">You need someone every day</p>
+                        <p class="mt-1 text-muted">A long-term senior role on your team.</p>
+                    </div>
+                </li>
             </ul>
+            <p class="mt-7 text-muted">Example months. Blue days are the days I work for you, and the tick is the day it is finished.</p>
         </section>
 
         <section id="about" class="bg-mist" aria-labelledby="about-title">
