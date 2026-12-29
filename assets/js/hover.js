@@ -190,64 +190,6 @@ if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion
         addEventListener('resize', () => { if (letters) { at = null; rest(); } });
     }
 
-    /* The opening: the string trembles when the mouse crosses it, and the two notes swing on it */
-
-    const picture = document.querySelector('.hero-pic');
-
-    if (picture) {
-        const string = picture.querySelector('.hero-string'), lines = all('path', string);
-        const FROM = [12, 270], BEND = 262, TO = [1068, 14]; // the curve as drawn in the page
-        const height = t => FROM[1] * (1 - t) ** 2 + 2 * BEND * t * (1 - t) + TO[1] * t * t;
-        const tags = all('.tag', picture).map(tag => ({ tag, angle: 0, turning: 0 }));
-        let pull = 0, speed = 0, side = 0;
-
-        const swing = loop(seconds => {
-            const one = string.getBoundingClientRect().width / 1080; // a unit of the drawing in pixels
-            for (let i = 0; i < 4; i++) {
-                const step = seconds / 4;
-                speed += (-pull * 3400 - speed * 5) * step;
-                pull += speed * step;
-                for (const each of tags) {
-                    each.turning += (-each.angle * 46 - each.turning * 1.7) * step;
-                    each.angle += each.turning * step;
-                }
-            }
-            for (const line of lines) line.setAttribute('d', `M${FROM[0]} ${FROM[1]}Q540 ${(BEND + pull).toFixed(2)} ${TO[0]} ${TO[1]}`);
-            let most = Math.abs(pull) + Math.abs(speed) / 60;
-            for (const { tag, angle, turning } of tags) {
-                const t = clamp((tag.offsetLeft - string.getBoundingClientRect().left + picture.getBoundingClientRect().left) / one / 1056, 0, 1), half = tag.offsetWidth / 2;
-                // The note turns about its peg, which is half its width to the left of the point CSS turns it about
-                tag.style.rotate = `${angle.toFixed(4)}rad`;
-                tag.style.translate = `${(half * (Math.cos(angle) - 1)).toFixed(2)}px ${(half * Math.sin(angle) + 2 * t * (1 - t) * pull * one).toFixed(2)}px`;
-                most = Math.max(most, Math.abs(angle) * 60, Math.abs(turning) * 12);
-            }
-            if (most > .15) return true;
-            pull = speed = 0;
-            for (const each of tags) {
-                each.angle = each.turning = 0;
-                each.tag.style.rotate = each.tag.style.translate = '';
-            }
-            return false;
-        });
-
-        picture.addEventListener('pointermove', event => {
-            if (event.pointerType === 'touch') return;
-            const box = string.getBoundingClientRect(), t = ((event.clientX - box.left) / box.width * 1080 - FROM[0]) / 1056;
-            const now = t > 0 && t < 1 ? Math.sign((event.clientY - box.top) / box.width * 1080 - height(t)) : 0;
-            const hit = tags.find(each => each.tag.contains(event.target));
-            if (hit) {
-                hit.turning = clamp(hit.turning - clamp(event.movementX, -40, 40) * .05, -2.6, 2.6);
-                swing();
-            } else if (now && side && now !== side) {
-                speed += clamp(event.movementY || now * 6, -26, 26) * 52;
-                for (const each of tags) each.turning += (each === tags[0] ? .7 : -.7) * clamp(Math.abs(event.movementY) / 14, .4, 1.4);
-                swing();
-            }
-            side = now;
-        }, { passive: true });
-        picture.addEventListener('pointerleave', () => { side = 0; });
-    }
-
     /* A lens for the wide screenshots, so visitors can read the screens */
 
     for (const shot of all('.case-wide')) {

@@ -420,6 +420,8 @@
     @container (width < 21rem) { .tag .icon { display: none; } }
     .tag-1 { --lean: -3deg; inset: 51.1cqw auto auto max(10cqw, 2.4rem); }
     .tag-2 { --lean: 3.5deg; inset: 32.5cqw auto auto 87cqw; }
+    /* The notes can be pulled (assets/js/notes.js); one in the hand comes in front of the arrow */
+    .can-pull .tag { cursor: grab; user-select: none; -webkit-touch-callout: none; &.is-held { z-index: 3; cursor: grabbing; } }
 
     /* Says that the page goes on: at the bottom of the first screen, on phones on top of the arch. It leaves with the first scroll. */
     .cue {
