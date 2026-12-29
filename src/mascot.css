@@ -23,7 +23,56 @@
     [data-pose="away"] & { translate: 0 105%; visibility: hidden; }
     &:focus-visible { outline-offset: -3px; border-radius: 1rem; }
 
-    > svg { --x: 0; --y: 0; display: block; width: 100%; height: auto; overflow: visible; }
+    > svg, .mascot-pic > svg { --x: 0; --y: 0; display: block; width: 100%; height: auto; overflow: visible; }
+}
+.mascot-pic { display: block; }
+
+/* Says that he can be clicked, for as long as his questions are closed */
+.mascot-cue {
+    position: absolute;
+    inset: auto auto .3rem 50%; /* below his chin */
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .35rem .75rem .35rem .6rem;
+    border-radius: 1rem;
+    background: var(--color-brand);
+    color: #fff;
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    box-shadow: 0 0 0 2px var(--color-paper), var(--shadow-float);
+    translate: -50% 0;
+    transition: background-color .2s, scale .25s var(--ease-out);
+
+    [aria-expanded="true"] > & { display: none; }
+    @media (hover: hover) { .mascot-asad:hover > & { background: var(--color-brand-deep); scale: 1.06; } }
+}
+
+/* Sends him away. The space around it that takes a click grows away from him, so a click meant for him does not hide him. */
+.mascot-bye {
+    position: absolute;
+    inset: 0 -.25rem auto auto;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    background: var(--color-paper);
+    color: var(--color-muted);
+    font-size: .8rem;
+    box-shadow: 0 .15rem .5rem rgb(26 50 107 / .14);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: opacity .25s, visibility .25s, background-color .2s, color .2s;
+
+    &[hidden] { display: none; }
+    [data-pose="up"] > & { transition-delay: .35s, .35s, 0s, 0s; } /* after him */
+    [data-pose="away"] > & { opacity: 0; visibility: hidden; }
+    &::before { content: ""; position: absolute; inset: -.75rem -.5rem -.25rem -.25rem; border-radius: .75rem; }
+    @media (hover: hover) { &:hover { border-color: var(--color-ink); background: var(--color-ink); color: #fff; } }
 }
 
 .mascot {
@@ -56,7 +105,7 @@
     right: .85rem;
     bottom: max(.85rem, env(safe-area-inset-bottom));
 
-    .mascot-asad {
+    .mascot-pic {
         aspect-ratio: 1;
         overflow: hidden;
         border-radius: 50%;
@@ -65,7 +114,11 @@
     }
     &[data-pose="away"] .mascot-asad { translate: 0 calc(100% + 2rem); }
     .mascot-asad:focus-visible { outline-offset: 4px; border-radius: 50%; }
-    svg { width: 106%; margin: 3% 0 0 5%; }
+    .mascot-pic > svg { width: 106%; margin: 3% 0 0 5%; }
+
+    /* Here the button is only its icon, on the edge of the circle */
+    .mascot-cue { inset: auto auto -.2rem -.45rem; padding: .4rem; font-size: .85rem; translate: none; > span { display: none; } }
+    .mascot-bye { inset: -.4rem -.4rem auto auto; width: 1.5rem; height: 1.5rem; font-size: .7rem; }
 }
 
 @keyframes mascot-wave { from { rotate: -14deg; } to { rotate: 13deg; } }
@@ -87,6 +140,7 @@
     transform-origin: 100% 100%;
 
     &[hidden], [hidden] { display: none; }
+    &.is-hello { padding-right: 1.25rem; .mascot-close { display: none; } } /* the cross beside his head is enough */
     @media (width < 48rem) {
         right: .5rem;
         bottom: calc(100% + .4rem);

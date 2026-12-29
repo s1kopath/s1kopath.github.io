@@ -1,10 +1,12 @@
 // Asad as a cartoon in the corner of the homepage. He comes up, waves and says hi, his eyes follow the mouse,
-// and a click opens a few questions that he answers. The drawing is assets/images/asad.svg; src/mascot.css moves its parts.
+// and a click opens a few questions that he answers; the "Ask me" button on his shirt says so. The cross beside his head
+// sends him away for good (localStorage: asad-hidden). The drawing is assets/images/asad.svg; src/mascot.css moves its parts.
 // The answers repeat what the page says, so change them together with the page.
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(done => setTimeout(done, ms));
 const icon = name => `<svg class="icon icon-${name}" aria-hidden="true"><use href="/assets/icons/ui.svg#${name}"/></svg>`;
+const cross = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 const time = () => new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit' }).format();
 const whatsapp = document.querySelector('a[href^="https://wa.me/"]')?.href;
 
@@ -21,17 +23,19 @@ mascot.className = 'mascot';
 mascot.dataset.pose = 'away';
 mascot.setAttribute('aria-label', 'Asad, drawn as a cartoon');
 mascot.innerHTML = `
-    <button type="button" class="mascot-asad" aria-expanded="false" aria-controls="mascot-talk" aria-label="Ask Asad a question"></button>
+    <button type="button" class="mascot-asad" aria-expanded="false" aria-controls="mascot-talk" aria-label="Ask me a question"></button>
+    <button type="button" class="mascot-bye" aria-label="Hide Asad" title="Hide Asad">${cross}</button>
     <div class="mascot-talk" id="mascot-talk" hidden>
         <p class="mascot-says" aria-live="polite"></p>
         ${answers.map(answer => link(answer.link)).join('')}
         <div class="mascot-asks">${answers.map(answer => `<button type="button">${icon(answer.icon)}${answer.ask}</button>`).join('')}</div>
-        <button type="button" class="mascot-close" aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        <button type="button" class="mascot-close" aria-label="Close">${cross}</button>
     </div>`;
 
-const [asad, talk, says, asks, close] = ['.mascot-asad', '.mascot-talk', '.mascot-says', '.mascot-asks', '.mascot-close'].map(name => mascot.querySelector(name));
+const [asad, bye, talk, says, asks, close] = ['.mascot-asad', '.mascot-bye', '.mascot-talk', '.mascot-says', '.mascot-asks', '.mascot-close'].map(name => mascot.querySelector(name));
 const links = [...talk.querySelectorAll('a')], buttons = [...asks.children];
 const narrow = matchMedia('(width < 48rem)');
+const gone = new AbortController(); // the visitor has sent him away
 
 /* His face */
 
@@ -44,6 +48,7 @@ const face = (name, ms) => {
 };
 
 const wave = async () => {
+    if (drawing.classList.contains('is-waving')) return;
     drawing.classList.add('is-waving');
     await wait(2600);
     drawing.classList.remove('is-waving');
@@ -62,7 +67,7 @@ const speak = words => {
 };
 
 const blink = async () => {
-    while (true) {
+    while (!gone.signal.aborted) {
         await wait(2200 + Math.random() * 3800);
         if (document.hidden || mascot.dataset.pose === 'away') continue;
         drawing.classList.add('is-blinking');
@@ -100,7 +105,8 @@ const pose = () => {
     mascot.dataset.pose = away ? 'away' : 'up';
     // On phones he is a small round picture once the page moves, so he covers less of it
     if (!away) mascot.classList.toggle('is-small', !open && narrow.matches && scrollY > 60);
-    asad.inert = away;
+    asad.inert = bye.inert = away;
+    bye.hidden = asad.getAttribute('aria-expanded') === 'true'; // the open questions have their own cross
 };
 
 const show = (words, asking) => {
@@ -132,7 +138,7 @@ const hush = () => {
 const greet = async () => {
     mascot.dataset.pose = 'up';
     await wait(500);
-    if (!talk.hidden || ending) return; // the visitor was faster
+    if (!talk.hidden || ending || gone.signal.aborted) return; // the visitor was faster
     if (!calm) wave();
     show(`Hi, I’m Asad. ${matchMedia('(hover: hover)').matches ? 'Click' : 'Tap'} me if you have a question.`, false);
     const leave = () => { if (greeting) mascot.matches(':hover') ? greeting = setTimeout(leave, 2000) : hush(); };
@@ -159,16 +165,26 @@ asks.addEventListener('click', event => {
 });
 
 close.addEventListener('click', hush);
+bye.addEventListener('click', async () => {
+    try { localStorage.setItem('asad-hidden', '1'); } catch { /* then he is only gone from this page */ }
+    hush();
+    gone.abort();
+    asad.inert = bye.inert = true;
+    mascot.dataset.pose = 'away';
+    await wait(calm ? 0 : 600);
+    mascot.remove();
+});
 links.forEach(each => each.addEventListener('click', hush));
 mascot.addEventListener('keydown', event => { if (event.key === 'Escape') hush(); });
 
 /* He comes in */
 
 const start = async () => {
+    try { if (localStorage.getItem('asad-hidden') === '1') return; } catch { /* nothing is remembered here, so he comes */ }
     const answer = await fetch('/assets/images/asad.svg');
     if (!answer.ok) return;
-    asad.innerHTML = await answer.text();
-    drawing = asad.firstElementChild;
+    asad.innerHTML = `<span class="mascot-pic">${await answer.text()}</span><span class="mascot-cue">${icon('message-square-text')}<span>Ask me</span></span>`;
+    drawing = asad.querySelector('.mascot-pic > svg');
     drawing.setAttribute('aria-hidden', 'true');
     drawing.dataset.face = '';
     document.body.append(mascot);
@@ -190,13 +206,17 @@ const start = async () => {
     await wait(calm ? 0 : 1100);
     const [early, late] = [watch('0px'), watch('0px 0px -25% 0px')];
     ends.forEach((_, end) => (end.matches('[data-run]') ? early : late).observe(end));
+    gone.signal.addEventListener('abort', () => { early.disconnect(); late.disconnect(); });
     if (met || scrollY > innerHeight) pose(); else await greet();
+    if (gone.signal.aborted) return;
 
-    addEventListener('scroll', () => { if (greeting && scrollY > innerHeight * .6) hush(); pose(); }, { passive: true });
-    narrow.addEventListener('change', pose);
+    const live = { passive: true, signal: gone.signal };
+    addEventListener('scroll', () => { if (greeting && scrollY > innerHeight * .6) hush(); pose(); }, live);
+    narrow.addEventListener('change', pose, live);
     if (calm) return;
-    addEventListener('pointermove', follow, { passive: true });
-    addEventListener('pointerdown', follow, { passive: true });
+    addEventListener('pointermove', follow, live);
+    addEventListener('pointerdown', follow, live);
+    asad.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') wave(); });
     blink();
 };
 
