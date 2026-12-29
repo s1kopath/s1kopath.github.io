@@ -43,12 +43,13 @@ if (filters) {
         });
         buttons.forEach(button => button.setAttribute('aria-pressed', String(button.value === active)));
         status.textContent = `Showing ${count} ${count === 1 ? 'project' : 'projects'}`;
+        filters.dispatchEvent(new CustomEvent('filtered'));
     };
 
     // Where the browser can, the cards glide to their new places. Names are set only while they move.
     let latest;
     const glide = type => {
-        if (calm.matches || !document.startViewTransition) return show(type);
+        if (calm.matches || !document.startViewTransition || filters.dataset.filters === 'still') return show(type);
         const name = on => cards.forEach(card => { card.style.viewTransitionName = on ? `card-${card.id}` : ''; });
         name(true);
         const move = latest = document.startViewTransition(() => show(type));

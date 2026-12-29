@@ -554,6 +554,158 @@
     }
 }
 
+/* Projects on a string. Without scripts the prints read as cards; html.strung hangs them up (assets/js/string.js). */
+@layer components {
+    .strings { position: relative; padding-block: 2.25rem 5rem; }
+    .prints { display: grid; gap: 1.5rem 1.25rem; @media (width >= 40rem) { grid-template-columns: repeat(2, 1fr); } @media (width >= 64rem) { grid-template-columns: repeat(3, 1fr); } }
+    .print { position: relative; &[hidden] { display: none; } }
+    .print-body { height: 100%; padding: .7rem .7rem 1.4rem; border: 1px solid var(--color-line); border-radius: 1rem; background: var(--color-paper); }
+    .print-shot { position: relative; overflow: hidden; aspect-ratio: 16 / 9.4; border-radius: .5rem; background: var(--color-sky); img { width: 100%; height: 100%; object-fit: cover; object-position: top; } }
+    .print-shot::after { content: ""; position: absolute; inset: 0; border: 1px solid rgb(28 80 224 / .16); border-radius: inherit; }
+    .print-name { margin: .8rem .5rem 0; font-size: 1.25rem; font-weight: 750; line-height: 1.25; letter-spacing: -.02em; }
+    .print-more { margin: .6rem .5rem 0; .tools { gap: .7rem 1rem; } }
+    .print-foot { margin-top: 1.5rem; }
+    .print-type { display: flex; align-items: center; gap: .55rem; font-weight: 650; color: var(--color-brand-deep); }
+    .print-open, .strung-only { display: none; }
+    html:not(.strung) [data-filters="still"] { display: none !important; } /* the buttons need scripts */
+
+    .strung {
+        .strung-only { display: inline; }
+        .strings:not(.is-hung) > * { opacity: 0; } /* prints and string come in together */
+        .print-shot img.is-coming { opacity: 0; }
+        .strings { padding-block: clamp(3.5rem, 5.4vw, 4.75rem) clamp(6.5rem, 10vw, 9rem); }
+        .prints {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+            gap: 4.75rem clamp(1rem, 3.4vw, 3rem);
+            @media (width >= 48rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 5.5rem; }
+            @media (width >= 64rem) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+
+        .print-body {
+            position: relative;
+            height: auto;
+            padding: 3.6% 3.6% .85rem;
+            border: 0;
+            border-radius: .7rem;
+            box-shadow: 0 .1rem .3rem rgb(26 50 107 / .12), 0 1rem 2.1rem rgb(26 50 107 / .15);
+            transform-origin: 50% 0;
+            will-change: transform;
+            user-select: none;
+        }
+        .print-shot { border-radius: .4rem; }
+        .print .print-name { margin: .6rem .25rem 0; font-size: clamp(.92rem, 1.5vw, 1.08rem); }
+        .print-more { display: none; }
+        .print.is-held { z-index: 3; }
+        .print.is-gone .print-body { visibility: hidden; }
+
+        /* The whole print is the button. On touch screens the tab below is what you pull, so the page still scrolls. */
+        .print-open {
+            position: absolute;
+            inset: 0;
+            display: block;
+            border-radius: .7rem;
+            cursor: grab;
+            &:active { cursor: grabbing; }
+        }
+        .print-tab {
+            display: none;
+            @media (pointer: coarse) {
+                position: absolute;
+                inset: auto auto -1.5rem calc(50% - 1.5rem);
+                display: grid;
+                place-items: center;
+                width: 3rem;
+                height: 3rem;
+                touch-action: none;
+                &::before { content: ""; position: absolute; z-index: -1; inset: .55rem .3rem; border-radius: 99rem; background: var(--color-sky); box-shadow: 0 0 0 3px #fff; }
+                .icon { width: 1.1rem; height: 1.1rem; color: var(--color-brand-deep); }
+            }
+        }
+        @media (pointer: coarse) { .print-body { padding-bottom: 1.6rem; } }
+    }
+
+    .lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; path { fill: none; stroke: #2a4796; stroke-width: 2.6; stroke-linecap: round; } .twist { stroke: #a9bff5; stroke-width: 1.1; stroke-dasharray: 2.5 5; } }
+
+    .peg {
+        position: absolute;
+        inset: -1.05rem auto auto calc(50% - .5rem);
+        width: 1rem;
+        height: 2.6rem;
+        overflow: visible;
+        pointer-events: none;
+        transform-origin: 50% 1.05rem;
+        will-change: transform;
+
+        path { fill: var(--color-brand); transform-origin: 8px 17px; transition: transform .16s var(--ease-out); }
+        .peg-back { fill: #5c86f2; }
+        rect { fill: #0f2a75; }
+        &.is-open path { transform: rotate(13deg); }
+        &.is-open .peg-back { transform: rotate(-13deg); }
+    }
+
+    /* The project that dropped: its print, then what it is */
+    .drop {
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        max-height: none;
+        padding: 0;
+        border: 0;
+        overflow: hidden auto;
+        overscroll-behavior: contain;
+        background: none;
+        color: var(--color-ink);
+
+        &::backdrop { background: none; }
+        &.is-moving { overflow: hidden; }
+        &:not(.is-landed) .drop-text { opacity: 0; visibility: hidden; translate: 0 1rem; }
+        &:not(.is-in) .drop-shade { opacity: 0; }
+    }
+
+    .drop-shade { position: fixed; inset: 0; background: linear-gradient(rgb(255 255 255 / .98), rgb(214 227 255 / .985)); }
+
+    .drop-stage {
+        position: relative;
+        display: grid;
+        gap: 2rem;
+        align-content: center;
+        width: min(100% - 2 * var(--spacing-side), 76rem);
+        min-height: 100%;
+        margin-inline: auto;
+        padding-block: min(2rem, 4dvh);
+        pointer-events: none;
+        > * { pointer-events: auto; }
+
+        @media (width >= 60rem), (width >= 40rem) and (height < 34rem) { grid-template-columns: 1.45fr 1fr; gap: clamp(1.75rem, 4.5vw, 4rem); align-items: center; }
+    }
+
+    .drop-print {
+        justify-self: center;
+        width: min(100%, max(17rem, (100dvh - 9.5rem) * 1.5)); /* never taller than the screen */
+        padding: 3.6% 3.6% 1.5rem;
+        border-radius: 1.4rem;
+        background: #fff;
+        box-shadow: 0 .2rem .6rem rgb(26 50 107 / .1), 0 2.2rem 4.5rem rgb(26 50 107 / .24);
+        transform-origin: 50% 0;
+        rotate: -1.2deg;
+
+        .print-shot { border-radius: .8rem; }
+        .print-name { margin: 1.2rem .5rem 0; font-size: clamp(1.7rem, 3.2vw, 2.35rem); letter-spacing: -.03em; line-height: 1.15; }
+    }
+
+    .drop-text {
+        font-size: 1.15rem;
+        .tools { gap: .9rem 1.2rem; font-size: 1.02rem; }
+        .print-type { font-size: 1.05rem; }
+        .drop-actions { display: flex; flex-wrap: wrap; gap: .8rem 1rem; margin-top: 1.9rem; }
+        .btn-white { box-shadow: 0 .3rem 1rem rgb(26 50 107 / .12); }
+        p.min-h-11 { width: 100%; }
+        @media (width < 40rem) { .btn { width: 100%; } }
+        @media (height < 34rem) { font-size: 1.02rem; .drop-actions { margin-top: 1rem; } .tools { margin-top: .8rem; } }
+    }
+}
+
 /* The page ends in Dhaka: three layers of the city, drawn in assets/images/skyline.svg */
 @layer components {
     .site-end { background: linear-gradient(var(--color-paper), #dbe6ff); }
@@ -595,6 +747,11 @@
         li { min-height: 2.75rem; padding: .4rem 1rem .4rem .8rem; border: 1px solid var(--color-line); border-radius: 99rem; background: var(--color-mist); }
         img { max-width: none; }
     }
+
+    .drop-shade { transition: opacity .45s; }
+    .is-hung > *, .print-shot img { transition: opacity .35s; }
+    .drop.is-landed .drop-text { transition: opacity .4s, translate .5s var(--ease-out), visibility 0s; }
+    .drop:not(.is-landed) .drop-text { transition: opacity .15s, visibility 0s .15s; }
 
     .tool-row:nth-child(even) .tools { animation-direction: reverse; }
     @media (width >= 40rem) { .tool-row { align-items: center; dt { align-self: center; } } }

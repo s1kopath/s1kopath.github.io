@@ -29,10 +29,375 @@
 
     <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="modulepreload" href="assets/js/string.js">
+    <script>
+        document.documentElement.classList.add('strung');
+        setTimeout(() => document.querySelector('.is-hung') || document.documentElement.classList.remove('strung'), 6000);
+    </script>
 </head>
 
 <body class="flex min-h-dvh flex-col">
 
+    <main class="grow">
+        <div class="wrap pt-6 lg:pt-12">
+            <a href="/" class="link mb-5"><svg class="icon icon-house" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>Home</a>
+            <h1 class="title-1">Projects</h1>
+            <p class="lead mt-5 max-w-[46ch]">SaaS platforms, online stores, internal systems and news portals. <span class="strung-only">Click one, or pull it down, and it drops off the string.</span></p>
+            <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by type" data-filters="still">
+                    <button type="button" class="filter" value="all" aria-pressed="true" data-goatcounter-click="filter-all"><svg class="icon icon-layout-grid" aria-hidden="true"><use href="/assets/icons/ui.svg#layout-grid"/></svg>All</button>
+                    <button type="button" class="filter" value="saas" aria-pressed="false" data-goatcounter-click="filter-saas"><svg class="icon icon-app-window" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>SaaS and web apps</button>
+                    <button type="button" class="filter" value="ecommerce" aria-pressed="false" data-goatcounter-click="filter-ecommerce"><svg class="icon icon-shopping-bag" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>E-commerce and marketplaces</button>
+                    <button type="button" class="filter" value="erp" aria-pressed="false" data-goatcounter-click="filter-erp"><svg class="icon icon-clipboard-list" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>ERP and internal tools</button>
+                    <button type="button" class="filter" value="web" aria-pressed="false" data-goatcounter-click="filter-web"><svg class="icon icon-globe" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Websites and news</button>
+            </div>
+            <p class="sr-only" role="status" data-filter-status></p>
+        </div>
+        <div class="strings" data-strings>
+            <ul class="wrap prints">
+                <li id="bkash-cattle-market" data-type="ecommerce" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/bkash-cattle-market.webp" alt="bKash Cattle Market screenshot" width="800" height="450" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">bKash Cattle Market</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-shopping-bag text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>E-commerce and marketplaces</p>
+                            <p class="mt-3">A shop inside the bKash app for booking and buying cattle. I built it alone.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/vue.svg" alt="" width="28" height="24" loading="lazy" decoding="async">Vue.js</li><li><img src="assets/icons/tools/inertia.svg" alt="" width="42" height="24" loading="lazy" decoding="async">Inertia.js</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://cattle-market-dbd950.gitlab.io" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-bkash-cattle-market"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> bKash Cattle Market (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-bkash-cattle-market"><span class="sr-only">Show bKash Cattle Market</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="nagadhat-promise-mart" data-type="ecommerce" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/nagadhat.webp" alt="Nagadhat (Promise Mart) screenshot" width="800" height="372" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Nagadhat (Promise Mart)</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-shopping-bag text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>E-commerce and marketplaces</p>
+                            <p class="mt-3">Multivendor store with multi-level affiliate marketing and APIs for POS and mobile. I led the team.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li>REST API</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li><li>PWA</li></ul>
+                            <div class="print-foot"><a href="https://promisemart.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-nagadhat-promise-mart"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Nagadhat (Promise Mart) (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-nagadhat-promise-mart"><span class="sr-only">Show Nagadhat (Promise Mart)</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="ahmed-mashuque-co-erp" data-type="erp" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/jms-amc.webp" alt="Ahmed Mashuque &amp; Co. ERP screenshot" width="800" height="494" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Ahmed Mashuque &amp; Co. ERP</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-clipboard-list text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>ERP and internal tools</p>
+                            <p class="mt-3">Jobs, timesheets, billing and approvals for an audit firm. I was the lead developer.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><p class="flex min-h-11 items-center gap-2 text-muted"><svg class="icon icon-lock" aria-hidden="true"><use href="/assets/icons/ui.svg#lock"/></svg>Private system</p></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-ahmed-mashuque-co-erp"><span class="sr-only">Show Ahmed Mashuque &amp; Co. ERP</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="utshob" data-type="ecommerce" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/utshob.webp" alt="Utshob screenshot" width="800" height="450" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Utshob</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-shopping-bag text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>E-commerce and marketplaces</p>
+                            <p class="mt-3">Marketplace for booking event services. I built the backend, including payment gateways.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li>REST API</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://www.utshob.xyz" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-utshob"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Utshob (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-utshob"><span class="sr-only">Show Utshob</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="timeq" data-type="saas" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/timeq.webp" alt="TimeQ screenshot" width="800" height="369" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">TimeQ</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-app-window text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>SaaS and web apps</p>
+                            <p class="mt-3">Project management tool for planning, running and tracking team work.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/vue.svg" alt="" width="28" height="24" loading="lazy" decoding="async">Vue.js</li><li>Pusher</li><li>Agora.io</li></ul>
+                            
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-timeq"><span class="sr-only">Show TimeQ</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="ruchi-explore-limitless" data-type="web" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/ruchiexplorelimitless.webp" alt="RUCHI Explore Limitless screenshot" width="800" height="399" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">RUCHI Explore Limitless</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-globe text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Websites and news</p>
+                            <p class="mt-3">Travel platform with destinations, stories, videos and trip albums.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://www.ruchiexplorelimitless.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-ruchi-explore-limitless"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> RUCHI Explore Limitless (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-ruchi-explore-limitless"><span class="sr-only">Show RUCHI Explore Limitless</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="vidmology" data-type="saas" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/vidmology.webp" alt="Vidmology screenshot" width="800" height="374" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Vidmology</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-app-window text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>SaaS and web apps</p>
+                            <p class="mt-3">Video learning platform with short, categorised lessons and subscription tiers.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/nextjs.svg" alt="" width="24" height="24" loading="lazy" decoding="async">Next.js</li><li><img src="assets/icons/tools/aws.svg" alt="" width="40" height="24" loading="lazy" decoding="async">AWS S3</li></ul>
+                            <div class="print-foot"><a href="https://www.vidmology.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-vidmology"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Vidmology (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-vidmology"><span class="sr-only">Show Vidmology</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="1commerce" data-type="saas" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/1commerce.webp" alt="1Commerce screenshot" width="800" height="448" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">1Commerce</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-app-window text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>SaaS and web apps</p>
+                            <p class="mt-3">One-page shop builder for small businesses.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/vue.svg" alt="" width="28" height="24" loading="lazy" decoding="async">Vue.js</li><li>Bootstrap</li></ul>
+                            <div class="print-foot"><a href="https://1commerce.qtecsolution.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-1commerce"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> 1Commerce (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-1commerce"><span class="sr-only">Show 1Commerce</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="hireme" data-type="saas" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/hireme.webp" alt="HireMe screenshot" width="800" height="450" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">HireMe</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-app-window text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>SaaS and web apps</p>
+                            <p class="mt-3">Career portal with job posts, résumé management and a form builder.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/vue.svg" alt="" width="28" height="24" loading="lazy" decoding="async">Vue.js</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://hireme.qtecsolution.net" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-hireme"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> HireMe (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-hireme"><span class="sr-only">Show HireMe</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="mono-marnaz-inventory" data-type="erp" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/mono-marnaz.webp" alt="Mono Marnaz Inventory screenshot" width="800" height="450" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Mono Marnaz Inventory</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-clipboard-list text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>ERP and internal tools</p>
+                            <p class="mt-3">Inventory system for warehouses, products, suppliers and purchase orders.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li></ul>
+                            <div class="print-foot"><p class="flex min-h-11 items-center gap-2 text-muted"><svg class="icon icon-lock" aria-hidden="true"><use href="/assets/icons/ui.svg#lock"/></svg>Private system</p></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-mono-marnaz-inventory"><span class="sr-only">Show Mono Marnaz Inventory</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="paikarihat" data-type="ecommerce" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/paikarihat.webp" alt="Paikarihat screenshot" width="800" height="449" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Paikarihat</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-shopping-bag text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>E-commerce and marketplaces</p>
+                            <p class="mt-3">Wholesale store for businesses that buy in bulk.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://paikarihat.promisemart.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-paikarihat"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Paikarihat (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-paikarihat"><span class="sr-only">Show Paikarihat</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="aicontentpro" data-type="saas" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/aicontentpro.webp" alt="AIContentPro screenshot" width="800" height="444" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">AIContentPro</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-app-window text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>SaaS and web apps</p>
+                            <p class="mt-3">Writing and image generation tool with an AI chat interface.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li></ul>
+                            <div class="print-foot"><a href="https://aicontentpro.qtecsolution.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-aicontentpro"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> AIContentPro (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-aicontentpro"><span class="sr-only">Show AIContentPro</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="dataghor" data-type="saas" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/dataghor.webp" alt="Dataghor screenshot" width="800" height="443" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Dataghor</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-app-window text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>SaaS and web apps</p>
+                            <p class="mt-3">Subscription platform for datasets in PDF, Excel and video.</p>
+                            <div class="print-foot"><a href="https://dataghor.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-dataghor"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Dataghor (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-dataghor"><span class="sr-only">Show Dataghor</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="plant-shop" data-type="ecommerce" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/plantshop.webp" alt="Plant Shop screenshot" width="800" height="370" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Plant Shop</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-shopping-bag text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>E-commerce and marketplaces</p>
+                            <p class="mt-3">Single-page store with a customisable layout and several payment gateways.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/vue.svg" alt="" width="28" height="24" loading="lazy" decoding="async">Vue.js</li><li><img src="assets/icons/tools/inertia.svg" alt="" width="42" height="24" loading="lazy" decoding="async">Inertia.js</li></ul>
+                            <div class="print-foot"><a href="https://plantshop.qtecsolution.net" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-plant-shop"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Plant Shop (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-plant-shop"><span class="sr-only">Show Plant Shop</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="qtec-marketplace" data-type="ecommerce" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/qtecmarketplace.webp" alt="Qtec Marketplace screenshot" width="800" height="448" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Qtec Marketplace</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-shopping-bag text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>E-commerce and marketplaces</p>
+                            <p class="mt-3">Store for business software products and services.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-qtec-marketplace"><span class="sr-only">Show Qtec Marketplace</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="turbo-ridez" data-type="web" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/tarbo-ridez.webp" alt="Turbo Ridez screenshot" width="800" height="372" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Turbo Ridez</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-globe text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Websites and news</p>
+                            <p class="mt-3">Transport booking website with Google Maps location tracking.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/react.svg" alt="" width="27" height="24" loading="lazy" decoding="async">React</li><li><img src="assets/icons/tools/nodejs.svg" alt="" width="21" height="24" loading="lazy" decoding="async">Node.js</li><li>Express</li><li>Firebase</li></ul>
+                            <div class="print-foot"><a href="https://turbo-ridez.web.app" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-turbo-ridez"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Turbo Ridez (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-turbo-ridez"><span class="sr-only">Show Turbo Ridez</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="pharmachine" data-type="erp" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/pharmachine.webp" alt="Pharmachine screenshot" width="800" height="451" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Pharmachine</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-clipboard-list text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>ERP and internal tools</p>
+                            <p class="mt-3">Production management for manufacturing, with real-time production data.</p>
+                            <div class="print-foot"><a href="https://github.com/s1kopath/pharmachine" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-pharmachine"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>View code<span class="sr-only"> Pharmachine (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-pharmachine"><span class="sr-only">Show Pharmachine</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="takowa-pharmacy-management" data-type="erp" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/takwa-pharma.webp" alt="Takowa Pharmacy Management screenshot" width="509" height="252" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Takowa Pharmacy Management</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-clipboard-list text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>ERP and internal tools</p>
+                            <p class="mt-3">Open-source pharmacy management system.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/php.svg" alt="" width="46" height="24" loading="lazy" decoding="async">PHP</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://github.com/s1kopath/Takowa-Pharmacy-Management" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-takowa-pharmacy-management"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>View code<span class="sr-only"> Takowa Pharmacy Management (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-takowa-pharmacy-management"><span class="sr-only">Show Takowa Pharmacy Management</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="pixwin" data-type="saas" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/pixwin.webp" alt="PixWin screenshot" width="800" height="449" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">PixWin</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-app-window text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>SaaS and web apps</p>
+                            <p class="mt-3">Image converter for changing files from one format to another.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li><li><img src="assets/icons/tools/tailwindcss.svg" alt="" width="40" height="24" loading="lazy" decoding="async">Tailwind CSS</li></ul>
+                            <div class="print-foot"><a href="https://pixwin.qtecsolution.net" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-pixwin"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> PixWin (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-pixwin"><span class="sr-only">Show PixWin</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="daily-bangladesh-mirror" data-type="web" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/dailybangladeshmirror.webp" alt="Daily Bangladesh Mirror screenshot" width="800" height="370" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Daily Bangladesh Mirror</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-globe text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Websites and news</p>
+                            <p class="mt-3">Online news portal with an admin panel for managing content.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://daily-bangladeshmirror.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-daily-bangladesh-mirror"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Daily Bangladesh Mirror (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-daily-bangladesh-mirror"><span class="sr-only">Show Daily Bangladesh Mirror</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="megna-tv" data-type="web" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/megnatv.webp" alt="Megna TV screenshot" width="800" height="446" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Megna TV</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-globe text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Websites and news</p>
+                            <p class="mt-3">Online news portal for a local broadcaster in Bangladesh.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://megnatv.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-megna-tv"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Megna TV (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-megna-tv"><span class="sr-only">Show Megna TV</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="cumilla24" data-type="web" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/cumilla24.webp" alt="Cumilla24 screenshot" width="800" height="447" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Cumilla24</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-globe text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Websites and news</p>
+                            <p class="mt-3">Local news portal for Cumilla, Bangladesh.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://cumilla24.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-cumilla24"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Cumilla24 (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-cumilla24"><span class="sr-only">Show Cumilla24</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="e-learning-and-earning" data-type="web" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/e-laeltd.webp" alt="E-Learning and Earning screenshot" width="800" height="368" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">E-Learning and Earning</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-globe text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Websites and news</p>
+                            <p class="mt-3">Company website for an IT training institute.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/php.svg" alt="" width="46" height="24" loading="lazy" decoding="async">PHP</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li><li>Bootstrap</li></ul>
+                            <div class="print-foot"><a href="https://e-laeltd.com" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-e-learning-and-earning"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> E-Learning and Earning (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-e-learning-and-earning"><span class="sr-only">Show E-Learning and Earning</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+                <li id="global-fast-coder" data-type="web" class="print">
+                    <div class="print-body">
+                        <div class="print-shot"><img src="assets/images/projects/global-fast-coder.webp" alt="Global Fast Coder screenshot" width="800" height="370" loading="lazy" decoding="async" draggable="false"></div>
+                        <h2 class="print-name">Global Fast Coder</h2>
+                        <div class="print-more">
+                            <p class="print-type"><svg class="icon icon-globe text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Websites and news</p>
+                            <p class="mt-3">Company website for a software firm in Bangladesh.</p>
+                            <ul class="tools mt-5"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" loading="lazy" decoding="async">Laravel</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" loading="lazy" decoding="async">MySQL</li></ul>
+                            <div class="print-foot"><a href="https://globalfastcoder.com/" class="btn" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-global-fast-coder"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Global Fast Coder (opens in a new tab)</span></a></div>
+                        </div>
+                        <button type="button" class="print-open" aria-haspopup="dialog" data-goatcounter-click="open-global-fast-coder"><span class="sr-only">Show Global Fast Coder</span><span class="print-tab"><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></span></button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <dialog class="drop" aria-labelledby="drop-name" data-drop>
+            <div class="drop-shade" data-drop-close></div>
+            <div class="drop-stage">
+                <div class="drop-print"><div class="print-shot"></div><h2 id="drop-name" class="print-name">Project</h2></div>
+                <div class="drop-text"><div data-drop-text></div><div class="drop-actions"><button type="button" class="btn btn-white" data-drop-close><svg class="icon icon-rotate-ccw" aria-hidden="true"><use href="/assets/icons/ui.svg#rotate-ccw"/></svg>Hang it back</button></div></div>
+            </div>
+        </dialog>
+
+        <section id="contact" aria-labelledby="contact-title">
+            <div class="wrap pb-20 lg:pb-28">
+                <div class="contact on-dark rise">
+                    <div>
+                        <p class="font-semibold">Contact</p>
+                        <h2 id="contact-title" class="contact-title">Have a similar project? <span class="block">Let’s build it.</span></h2>
+                        <div class="contact-actions">
+                            <a href="https://wa.me/8801762979871?text=Hi%20Asaduzzaman%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." class="btn btn-white" target="_blank" rel="noopener noreferrer" data-goatcounter-click="whatsapp-contact"><svg class="icon icon-whatsapp" aria-hidden="true"><use href="/assets/icons/ui.svg#whatsapp"/></svg>Message on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+                            <a href="mailto:asaduzzaman.arob@gmail.com?subject=Project%20inquiry" class="btn btn-line" data-goatcounter-click="email-address"><svg class="icon icon-mail" aria-hidden="true"><use href="/assets/icons/ui.svg#mail"/></svg><span data-email>asaduzzaman.arob@gmail.com</span></a>
+                            <button type="button" class="btn btn-line btn-round" title="Copy email address" data-copy="asaduzzaman.arob@gmail.com" data-goatcounter-click="email-copy" hidden><svg class="icon icon-copy when-idle" aria-hidden="true"><use href="/assets/icons/ui.svg#copy"/></svg><svg class="icon icon-check when-copied" aria-hidden="true"><use href="/assets/icons/ui.svg#check"/></svg><span class="sr-only" data-copy-label aria-live="polite">Copy email address</span></button>
+                        </div>
+                    </div>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/in/asaduzzaman-arob" class="contact-link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="linkedin"><svg class="icon icon-linkedin" aria-hidden="true"><use href="/assets/icons/ui.svg#linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span><svg class="icon icon-arrow-up-right ml-auto" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a></li>
+                        <li><a href="https://t.me/+8801762979871" class="contact-link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="telegram"><svg class="icon icon-telegram" aria-hidden="true"><use href="/assets/icons/ui.svg#telegram"/></svg>Telegram<span class="sr-only"> (opens in a new tab)</span><svg class="icon icon-arrow-up-right ml-auto" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a></li>
+                        <li><a href="https://github.com/s1kopath" class="contact-link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="github"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span><svg class="icon icon-arrow-up-right ml-auto" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- The earlier Projects page, a list of cards. To bring it back, put this <main> in place of the one above
+         and remove the "strung" script and both string.js lines.
     <main class="grow">
         <div class="wrap pt-6 pb-20 lg:pt-12 lg:pb-28">
             <a href="/" class="link mb-5"><svg class="icon icon-house" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>Home</a>
@@ -283,6 +648,7 @@
             </div>
         </section>
     </main>
+    -->
 
     <footer class="site-end">
         <div class="wrap flex flex-col gap-3 py-8 font-medium text-muted lg:flex-row lg:items-center lg:justify-between">
@@ -296,6 +662,7 @@
     </footer>
 
     <script src="assets/js/site.js" defer></script>
+    <script src="assets/js/string.js" type="module" onerror="document.documentElement.classList.remove('strung')"></script>
     <script data-goatcounter="https://s1kopath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script type="application/ld+json">
 {
