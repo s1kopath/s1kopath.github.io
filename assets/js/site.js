@@ -2,30 +2,6 @@
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Copy email address. If the clipboard is unavailable, select the address instead.
-document.querySelectorAll('[data-copy]').forEach(button => {
-    const label = button.querySelector('[data-copy-label]');
-    const original = label.textContent;
-    let timer;
-
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-        try {
-            await navigator.clipboard.writeText(button.dataset.copy);
-            label.textContent = 'Copied';
-            button.classList.add('is-copied');
-        } catch {
-            window.getSelection().selectAllChildren(document.querySelector('[data-email]'));
-            label.textContent = 'Selected, press copy';
-        }
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            label.textContent = original;
-            button.classList.remove('is-copied');
-        }, 2500);
-    });
-});
-
 // Project filter. The choice is kept in the address, so /projects#erp can be shared.
 const filters = document.querySelector('[data-filters]');
 
