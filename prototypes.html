@@ -2,248 +2,126 @@
 <html lang="en">
 
 <head>
-    <!-- meta tags -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Side projects, prototypes and experiments by Md. Asaduzzaman — small apps and tools built to explore ideas, frameworks and technologies.">
-    <meta name="keywords"
-        content="Software Engineer Portfolio, Side Projects, Prototypes, Experiments, Next.js Project, React Project, Electron App, Md. Asaduzzaman">
+    <title>Prototypes and Experiments | Md. Asaduzzaman</title>
+    <meta name="description" content="Prototypes and small experiments by Md. Asaduzzaman, built to explore ideas and technologies.">
     <meta name="author" content="Md. Asaduzzaman">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Prototypes & Experiments - Md. Asaduzzaman | Software Engineer">
-    <meta property="og:site_name" content="Md. Asaduzzaman Portfolio">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://s1kopath.github.io/prototypes">
+
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Md. Asaduzzaman">
+    <meta property="og:title" content="Prototypes and Experiments | Md. Asaduzzaman">
+    <meta property="og:description" content="Prototypes and small experiments by Md. Asaduzzaman, built to explore ideas and technologies.">
+    <meta property="og:url" content="https://s1kopath.github.io/prototypes">
     <meta property="og:image" content="https://s1kopath.github.io/assets/images/og-card-projects.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Prototypes and experiments by Md. Asaduzzaman">
-    <meta property="og:url" content="https://s1kopath.github.io/prototypes">
-    <meta property="og:description"
-        content="Side projects, prototypes and experiments — small apps and tools built to explore ideas and technologies.">
+    <meta property="og:image:alt" content="Screens of three projects by Md. Asaduzzaman">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Prototypes & Experiments - Md. Asaduzzaman | Software Engineer">
-    <meta name="twitter:description"
-        content="Side projects, prototypes and experiments — small apps and tools built to explore ideas and technologies.">
-    <meta name="twitter:image" content="https://s1kopath.github.io/assets/images/og-card-projects.jpg">
-    <meta name="twitter:image:alt" content="Prototypes and experiments by Md. Asaduzzaman">
 
-    <link rel="canonical" href="https://s1kopath.github.io/prototypes">
-
-    <!-- title & favicons -->
-    <title>Prototypes & Experiments - Md. Asaduzzaman</title>
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
     <link rel="manifest" href="assets/favicon_io/site.webmanifest">
-    <link rel="shortcut icon" href="assets/favicon_io/favicon.ico" type="image/x-icon">
 
-    <!-- font awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <!-- aos -->
-    <link href="assets/css/aos.css" rel="stylesheet">
-
-    <!-- main css -->
-    <link rel="stylesheet" href="assets/css/style.css">
-
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
 
-<body>
-    <!-- Prototypes Header -->
-    <header class="projects-header">
-        <div class="container">
-            <h1>Prototypes &amp; Experiments</h1>
-            <p>Side projects and small experiments — apps and tools I built to explore ideas and technologies.</p>
-            <a href="/" class="back-to-home"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Home</a>
+<body class="flex min-h-dvh flex-col">
+
+    <main class="grow">
+        <div class="wrap pt-6 pb-20 lg:pt-12 lg:pb-28">
+            <a href="/" class="link mb-5"><svg class="icon icon-house" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>Home</a>
+            <h1 class="title-1">Prototypes</h1>
+            <p class="lead mt-5 max-w-[46ch]">Working demos I built to try out product ideas.</p>
+            <ul class="mt-10 grid gap-5 sm:grid-cols-2">
+                <li id="field-inspector" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/field-inspector.webp" alt="Field Inspector screenshot" width="1280" height="800" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-flask-conical mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#flask-conical"/></svg>Field Inspector</h2>
+                        <p class="mt-2">Demo of an enforcement platform for field operations and on-site inspections.</p>
+                        <div class="mt-auto pt-2"><a href="https://field-inspector-demo.netlify.app" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-field-inspector"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Field Inspector (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="cng-lgabe" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/cng-lgabe.webp" alt="CNG LGABE screenshot" width="1280" height="800" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-flask-conical mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#flask-conical"/></svg>CNG LGABE</h2>
+                        <p class="mt-2">Connects riders with verified CNG auto-rickshaw drivers in Barishal Division, with metered fares and OTP-verified trips.</p>
+                        <div class="mt-auto pt-2"><a href="https://cng-lgabe-prototype.netlify.app/" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-cng-lgabe"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> CNG LGABE (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+            </ul>
+            <section class="mt-20 lg:mt-24" aria-labelledby="small-title">
+                <h2 id="small-title" class="title-2">Smaller experiments</h2>
+                <ul class="mt-8 grid gap-5 md:grid-cols-2">
+                    <li class="card flex-row gap-4 p-6"><span class="badge badge-soft"><svg class="icon icon-clipboard-check" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-check"/></svg></span><div><h3 class="title-3">OpenTrivia Quiz</h3><p class="mt-1.5 text-muted">Quiz app built with Next.js and the Open Trivia API.</p>
+                        <a href="https://opentriviaquiz.vercel.app" class="link mt-1" target="_blank" rel="noopener noreferrer" data-goatcounter-click="prototype-opentrivia-quiz"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> OpenTrivia Quiz (opens in a new tab)</span></a></div>
+                    </li>
+                    <li class="card flex-row gap-4 p-6"><span class="badge badge-soft"><svg class="icon icon-shopping-cart" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-cart"/></svg></span><div><h3 class="title-3">My Grocery App</h3><p class="mt-1.5 text-muted">Grocery list built with React, Tailwind CSS and local storage.</p>
+                        <a href="https://grocary-app-react.vercel.app" class="link mt-1" target="_blank" rel="noopener noreferrer" data-goatcounter-click="prototype-my-grocery-app"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> My Grocery App (opens in a new tab)</span></a></div>
+                    </li>
+                    <li class="card flex-row gap-4 p-6"><span class="badge badge-soft"><svg class="icon icon-monitor" aria-hidden="true"><use href="/assets/icons/ui.svg#monitor"/></svg></span><div><h3 class="title-3">Electron Screen Recorder</h3><p class="mt-1.5 text-muted">Desktop screen recorder that saves recordings locally.</p>
+                        <a href="https://github.com/s1kopath/electron-js-screen-recorder" class="link mt-1" target="_blank" rel="noopener noreferrer" data-goatcounter-click="prototype-electron-screen-recorder"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>View code<span class="sr-only"> Electron Screen Recorder (opens in a new tab)</span></a></div>
+                    </li>
+                    <li class="card flex-row gap-4 p-6"><span class="badge badge-soft"><svg class="icon icon-store" aria-hidden="true"><use href="/assets/icons/ui.svg#store"/></svg></span><div><h3 class="title-3">GameShop</h3><p class="mt-1.5 text-muted">Command-line game store written in C++.</p>
+                        <a href="https://github.com/s1kopath/GameShop" class="link mt-1" target="_blank" rel="noopener noreferrer" data-goatcounter-click="prototype-gameshop"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>View code<span class="sr-only"> GameShop (opens in a new tab)</span></a></div>
+                    </li>
+                </ul>
+            </section>
         </div>
-    </header>
 
-    <!-- Prototypes Section -->
-    <section id="prototypes" class="projects">
-        <div class="container">
-            <h2 class="projects-group-title" data-aos="fade-up">Prototypes</h2>
-            <div class="projects-grid">
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Field Inspector is a progressive enforcement platform demo for field operations and
-                            on-site inspections, built as a web app.
-                        </p>
-                        <p class="title">
-                            Field Inspector
-                            <a href="https://field-inspector-demo.netlify.app" title="https://field-inspector-demo.netlify.app" aria-label="Visit Field Inspector (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
+        <section id="contact" aria-labelledby="contact-title">
+            <div class="wrap pb-20 lg:pb-28">
+                <div class="contact on-dark rise">
+                    <div>
+                        <p class="font-semibold">Contact</p>
+                        <h2 id="contact-title" class="contact-title">Have an idea to test? <span class="block">Let’s build it.</span></h2>
+                        <div class="contact-actions">
+                            <a href="https://wa.me/8801762979871?text=Hi%20Asaduzzaman%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." class="btn btn-white" target="_blank" rel="noopener noreferrer" data-goatcounter-click="whatsapp-contact"><svg class="icon icon-whatsapp" aria-hidden="true"><use href="/assets/icons/ui.svg#whatsapp"/></svg>Message on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+                            <a href="mailto:asaduzzaman.arob@gmail.com?subject=Project%20inquiry" class="btn btn-line" data-goatcounter-click="email-address"><svg class="icon icon-mail" aria-hidden="true"><use href="/assets/icons/ui.svg#mail"/></svg><span data-email>asaduzzaman.arob@gmail.com</span></a>
+                            <button type="button" class="btn btn-line btn-round" title="Copy email address" data-copy="asaduzzaman.arob@gmail.com" data-goatcounter-click="email-copy" hidden><svg class="icon icon-copy when-idle" aria-hidden="true"><use href="/assets/icons/ui.svg#copy"/></svg><svg class="icon icon-check when-copied" aria-hidden="true"><use href="/assets/icons/ui.svg#check"/></svg><span class="sr-only" data-copy-label aria-live="polite">Copy email address</span></button>
+                        </div>
                     </div>
-                    <img src="assets/images/projects/field-inspector.webp" alt="Field Inspector screenshot" width="1280" height="800" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            CNG LGABE connects riders with verified CNG auto-rickshaw drivers across Barishal
-                            Division, Bangladesh — with upfront metered fares, OTP-verified trips and transparent
-                            commission.
-                        </p>
-                        <p class="title">
-                            CNG LGABE
-                            <a href="https://cng-lgabe-prototype.netlify.app/" title="https://cng-lgabe-prototype.netlify.app/" aria-label="Visit CNG LGABE (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/cng-lgabe.webp" alt="CNG LGABE screenshot" width="1280" height="800" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            A Trivia Quiz app built with Next.js, Open Trivia API and integrated with a custom dark
-                            mode.
-                        </p>
-                        <p class="title">
-                            OpenTrivia Quiz
-                            <a href="https://opentriviaquiz.vercel.app" title="https://opentriviaquiz.vercel.app" aria-label="Visit OpenTrivia Quiz (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/opentriviaquiz.webp" alt="OpenTrivia Quiz screenshot" width="800" height="446" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            My Grocery App is a simple and intuitive grocery list app built with ReactJs,
-                            Tailwind CSS and local storage. It allows users to add, remove, and manage their grocery
-                            items with a beautiful and user-friendly interface.
-                        </p>
-                        <p class="title">
-                            My Grocery App
-                            <a href="https://grocary-app-react.vercel.app" title="https://grocary-app-react.vercel.app" aria-label="Visit My Grocery App (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/groceryapp.webp" alt="My Grocery App screenshot" width="800" height="443" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            A simple screen recorder desktop app built with Electron.js. It allows users to record
-                            their screen and save the recordings locally with an easy-to-use interface.
-                        </p>
-                        <p class="title">
-                            Electron Screen Recorder
-                            <a href="https://github.com/s1kopath/electron-js-screen-recorder"
-                                title="https://github.com/s1kopath/electron-js-screen-recorder" aria-label="Visit Electron Screen Recorder (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/elecron-screen-recorder.webp" alt="Electron Screen Recorder screenshot" width="800" height="425" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            A simple game shop project using c++. It allows users to purchase games, update the game
-                            list, and display the game list. The game list is stored in a file and updated in real-time.
-                        </p>
-                        <p class="title">
-                            GameShop
-                            <a href="https://github.com/s1kopath/GameShop" title="https://github.com/s1kopath/GameShop" aria-label="Visit GameShop (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/gameshop.webp" alt="GameShop screenshot" width="800" height="417" loading="lazy" decoding="async" />
+                    <ul>
+                        <li><a href="https://www.linkedin.com/in/asaduzzaman-arob" class="contact-link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="linkedin"><svg class="icon icon-linkedin" aria-hidden="true"><use href="/assets/icons/ui.svg#linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span><svg class="icon icon-arrow-up-right ml-auto" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a></li>
+                        <li><a href="https://t.me/+8801762979871" class="contact-link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="telegram"><svg class="icon icon-telegram" aria-hidden="true"><use href="/assets/icons/ui.svg#telegram"/></svg>Telegram<span class="sr-only"> (opens in a new tab)</span><svg class="icon icon-arrow-up-right ml-auto" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a></li>
+                        <li><a href="https://github.com/s1kopath" class="contact-link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="github"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span><svg class="icon icon-arrow-up-right ml-auto" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a></li>
+                    </ul>
                 </div>
             </div>
+        </section>
+    </main>
+
+    <footer class="site-end">
+        <div class="wrap flex flex-col gap-3 py-8 font-medium text-muted lg:flex-row lg:items-center lg:justify-between">
+            <p class="flex items-center gap-2"><svg class="icon icon-map-pin" aria-hidden="true"><use href="/assets/icons/ui.svg#map-pin"/></svg>Md. Asaduzzaman, Dhaka, Bangladesh</p>
+            <ul class="flex flex-wrap gap-x-6">
+                <li><a href="/prototypes" class="inline-flex min-h-11 items-center gap-2 hover:text-brand hover:underline hover:underline-offset-4"><svg class="icon icon-flask-conical" aria-hidden="true"><use href="/assets/icons/ui.svg#flask-conical"/></svg>Prototypes</a></li>
+                <li><a href="assets/cv/Md-Asaduzzaman-CV.pdf" class="inline-flex min-h-11 items-center gap-2 hover:text-brand hover:underline hover:underline-offset-4" download="Md-Asaduzzaman-CV.pdf" data-goatcounter-click="cv-download"><svg class="icon icon-download" aria-hidden="true"><use href="/assets/icons/ui.svg#download"/></svg>Download CV (PDF)</a></li>
+            </ul>
         </div>
-    </section>
+        <div class="skyline" aria-hidden="true"><svg class="skyline-far" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#far"/></svg><svg class="skyline-mid" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#mid"/></svg><svg class="skyline-front" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#front"/></svg><svg class="skyline-train" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#train"/></svg></div>
+    </footer>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container" data-aos="fade-up">
-            <h2>Let's Work Together</h2>
-            <p class="contact-description">
-                Open to remote senior roles and contract projects. Based in Dhaka (GMT+6), and I usually reply within
-                24 hours.
-            </p>
-            <p class="contact-email">
-                <a href="mailto:asaduzzaman.arob@gmail.com" data-goatcounter-click="email-address">asaduzzaman.arob@gmail.com</a>
-                <button type="button" class="copy-email" data-goatcounter-click="email-copy" data-email="asaduzzaman.arob@gmail.com"
-                    aria-label="Copy email address" title="Copy email address">
-                    <i class="far fa-copy" aria-hidden="true"></i>
-                </button>
-                <span class="copy-status visually-hidden" role="status"></span>
-            </p>
-            <div class="contact-content">
-                <div class="social-links">
-                    <a href="https://github.com/s1kopath" class="social-link" data-goatcounter-click="github" data-aos="flip-left" data-aos-delay="100"
-                        title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-github" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/asaduzzaman-arob" class="social-link" data-goatcounter-click="linkedin" data-aos="flip-left"
-                        data-aos-delay="200" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-linkedin" aria-hidden="true"></i>
-                    </a>
-                    <a href="mailto:asaduzzaman.arob@gmail.com" class="social-link" data-goatcounter-click="email-icon" data-aos="flip-left"
-                        data-aos-delay="300" title="Email" aria-label="Email">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://wa.me/8801762979871" class="social-link" data-goatcounter-click="whatsapp-icon" data-aos="flip-left" data-aos-delay="400"
-                        title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://t.me/+8801762979871" class="social-link" data-goatcounter-click="telegram" data-aos="flip-left" data-aos-delay="500"
-                        title="Telegram" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-telegram" aria-hidden="true"></i>
-                    </a>
-                    <a href="assets/cv/Md-Asaduzzaman-CV.pdf" class="social-link" data-goatcounter-click="cv-download" data-aos="flip-left"
-                        data-aos-delay="600" title="Download CV" aria-label="Download CV"
-                        download="Md-Asaduzzaman-CV.pdf">
-                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="signature" data-aos="fade-up">
-                <img src="assets/images/signature.png" alt="Signature" width="200">
-            </div>
-
-            <div class="copyright" data-aos="fade-up">
-                Copyright &copy;
-                <script>document.write(new Date().getFullYear())</script> — Made by Md. Asaduzzaman
-            </div>
-        </div>
-    </section>
-
-    <!-- Project screenshot viewer (opens when a project card is clicked) -->
-    <dialog class="image-viewer" aria-label="Project screenshot">
-        <button type="button" class="image-viewer-close" aria-label="Close">
-            <i class="fas fa-xmark" aria-hidden="true"></i>
-        </button>
-        <img alt="">
-        <p class="image-viewer-caption"></p>
-    </dialog>
-
-    <!-- Floating WhatsApp button -->
-    <a href="https://wa.me/8801762979871" class="whatsapp-float" data-goatcounter-click="whatsapp-float" target="_blank" rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
-        <i class="fab fa-whatsapp" aria-hidden="true"></i>
-    </a>
-
-    <script src="assets/js/aos.js"></script>
-    <script src="assets/js/lenis.min.js"></script>
-    <script src="assets/js/script.js"></script>
-    <script data-goatcounter="https://s1kopath.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+    <script src="assets/js/site.js" defer></script>
+    <script data-goatcounter="https://s1kopath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            "name": "Prototypes & Experiments - Md. Asaduzzaman",
-            "description": "Side projects, prototypes and experiments — small apps and tools built to explore ideas and technologies.",
-            "author": {
-                "@type": "Person",
-                "name": "Md. Asaduzzaman",
-                "url": "https://s1kopath.github.io"
-            }
-        }
+{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Prototypes and Experiments | Md. Asaduzzaman",
+    "description": "Prototypes and small experiments by Md. Asaduzzaman, built to explore ideas and technologies.",
+    "author": {
+        "@type": "Person",
+        "name": "Md. Asaduzzaman",
+        "url": "https://s1kopath.github.io"
+    }
+}
     </script>
 </body>
 

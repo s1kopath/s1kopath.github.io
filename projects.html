@@ -2,515 +2,313 @@
 <html lang="en">
 
 <head>
-    <!-- meta tags -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Explore my portfolio of web development projects showcasing expertise in PHP Laravel, Vue.js, React.js, and Next.js. View detailed case studies of successful implementations and technical solutions.">
-    <meta name="keywords"
-        content="Software Engineer Portfolio, Web Development Projects, PHP Laravel Projects, Vue.js Applications, React.js Projects, Next.js Solutions, Full Stack Development, Md. Asaduzzaman Projects, Web Developer Portfolio">
+    <title>Projects: SaaS, E-commerce and ERP | Md. Asaduzzaman</title>
+    <meta name="description" content="Web products by Md. Asaduzzaman: SaaS platforms, online stores, ERP systems and news portals, mostly built with Laravel and Vue.js.">
     <meta name="author" content="Md. Asaduzzaman">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="Projects & Portfolio - Md. Asaduzzaman | Senior Software Engineer">
-    <meta property="og:site_name" content="Md. Asaduzzaman Portfolio">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="canonical" href="https://s1kopath.github.io/projects">
+
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Md. Asaduzzaman">
+    <meta property="og:title" content="Projects: SaaS, E-commerce and ERP | Md. Asaduzzaman">
+    <meta property="og:description" content="Web products by Md. Asaduzzaman: SaaS platforms, online stores, ERP systems and news portals, mostly built with Laravel and Vue.js.">
+    <meta property="og:url" content="https://s1kopath.github.io/projects">
     <meta property="og:image" content="https://s1kopath.github.io/assets/images/og-card-projects.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Some of My Projects by Md. Asaduzzaman">
-    <meta property="og:url" content="https://s1kopath.github.io/projects">
-    <meta property="og:description"
-        content="Browse through my collection of web development projects showcasing expertise in PHP Laravel, Vue.js, React.js, and Next.js. See how I've helped businesses achieve their digital goals.">
+    <meta property="og:image:alt" content="Screens of three projects by Md. Asaduzzaman">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Projects & Portfolio - Md. Asaduzzaman | Senior Software Engineer">
-    <meta name="twitter:description"
-        content="Browse through my collection of web development projects showcasing expertise in PHP Laravel, Vue.js, React.js, and Next.js. See how I've helped businesses achieve their digital goals.">
-    <meta name="twitter:image" content="https://s1kopath.github.io/assets/images/og-card-projects.jpg">
-    <meta name="twitter:image:alt" content="Some of My Projects by Md. Asaduzzaman">
 
-    <link rel="canonical" href="https://s1kopath.github.io/projects">
-
-    <!-- title & favicons -->
-    <title>Projects - Md. Asaduzzaman</title>
     <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon_io/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon_io/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon_io/favicon-16x16.png">
     <link rel="manifest" href="assets/favicon_io/site.webmanifest">
-    <link rel="shortcut icon" href="assets/favicon_io/favicon.ico" type="image/x-icon">
 
-    <!-- font awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <!-- aos -->
-    <link href="assets/css/aos.css" rel="stylesheet">
-
-    <!-- main css -->
-    <link rel="stylesheet" href="assets/css/style.css">
-
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
 
-<body>
-    <!-- Projects Header -->
-    <header class="projects-header">
-        <div class="container">
-            <h1>Some of My Projects</h1>
-            <p>Here are a few projects I've worked on, showcasing my expertise in web development.</p>
-            <a href="/" class="back-to-home"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Home</a>
+<body class="flex min-h-dvh flex-col">
+
+    <main class="grow">
+        <div class="wrap pt-6 pb-20 lg:pt-12 lg:pb-28">
+            <a href="/" class="link mb-5"><svg class="icon icon-house" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>Home</a>
+            <h1 class="title-1">Projects</h1>
+            <p class="lead mt-5 max-w-[46ch]">SaaS platforms, online stores, internal systems and news portals. Choose a type to narrow the list.</p>
+            <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by type" data-filters hidden>
+                    <button type="button" class="filter" value="all" aria-pressed="true" data-goatcounter-click="filter-all"><svg class="icon icon-layout-grid" aria-hidden="true"><use href="/assets/icons/ui.svg#layout-grid"/></svg>All</button>
+                    <button type="button" class="filter" value="saas" aria-pressed="false" data-goatcounter-click="filter-saas"><svg class="icon icon-app-window" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>SaaS and web apps</button>
+                    <button type="button" class="filter" value="ecommerce" aria-pressed="false" data-goatcounter-click="filter-ecommerce"><svg class="icon icon-shopping-bag" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>E-commerce and marketplaces</button>
+                    <button type="button" class="filter" value="erp" aria-pressed="false" data-goatcounter-click="filter-erp"><svg class="icon icon-clipboard-list" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>ERP and internal tools</button>
+                    <button type="button" class="filter" value="web" aria-pressed="false" data-goatcounter-click="filter-web"><svg class="icon icon-globe" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Websites and news</button>
+            </div>
+            <p class="sr-only" role="status" data-filter-status></p>
+            <ul class="mt-9 grid gap-x-5 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+                <li id="bkash-cattle-market" data-type="ecommerce" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/bkash-cattle-market.webp" alt="bKash Cattle Market screenshot" width="800" height="450" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-shopping-bag mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>bKash Cattle Market</h2>
+                        <p class="mt-2">A shop inside the bKash app for booking and buying cattle. I built it alone.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, Vue.js, Inertia.js, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://cattle-market-dbd950.gitlab.io" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-bkash-cattle-market"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> bKash Cattle Market (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="nagadhat-promise-mart" data-type="ecommerce" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/nagadhat.webp" alt="Nagadhat (Promise Mart) screenshot" width="800" height="372" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-shopping-bag mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>Nagadhat (Promise Mart)</h2>
+                        <p class="mt-2">Multivendor store with multi-level affiliate marketing and APIs for POS and mobile. I led the team.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, REST API, MySQL, PWA</p>
+                        <div class="mt-auto pt-2"><a href="https://promisemart.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-nagadhat-promise-mart"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Nagadhat (Promise Mart) (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="ahmed-mashuque-co-erp" data-type="erp" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/jms-amc.webp" alt="Ahmed Mashuque &amp; Co. ERP screenshot" width="800" height="494" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-clipboard-list mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>Ahmed Mashuque &amp; Co. ERP</h2>
+                        <p class="mt-2">Jobs, timesheets, billing and approvals for an audit firm. I was the lead developer.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, MySQL</p>
+                        <div class="mt-auto pt-2"><p class="flex min-h-11 items-center gap-2 text-muted"><svg class="icon icon-lock" aria-hidden="true"><use href="/assets/icons/ui.svg#lock"/></svg>Private system</p></div>
+                    </div>
+                </li>
+                <li id="utshob" data-type="ecommerce" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/utshob.webp" alt="Utshob screenshot" width="800" height="450" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-shopping-bag mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>Utshob</h2>
+                        <p class="mt-2">Marketplace for booking event services. I built the backend, including payment gateways.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, REST API, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://www.utshob.xyz" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-utshob"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Utshob (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="timeq" data-type="saas" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/timeq.webp" alt="TimeQ screenshot" width="800" height="369" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-app-window mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>TimeQ</h2>
+                        <p class="mt-2">Project management tool for planning, running and tracking team work.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, Vue.js, Pusher, Agora.io</p>
+                    </div>
+                </li>
+                <li id="ruchi-explore-limitless" data-type="web" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/ruchiexplorelimitless.webp" alt="RUCHI Explore Limitless screenshot" width="800" height="399" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-globe mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>RUCHI Explore Limitless</h2>
+                        <p class="mt-2">Travel platform with destinations, stories, videos and trip albums.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://www.ruchiexplorelimitless.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-ruchi-explore-limitless"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> RUCHI Explore Limitless (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="vidmology" data-type="saas" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/vidmology.webp" alt="Vidmology screenshot" width="800" height="374" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-app-window mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>Vidmology</h2>
+                        <p class="mt-2">Video learning platform with short, categorised lessons and subscription tiers.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, Next.js, AWS S3</p>
+                        <div class="mt-auto pt-2"><a href="https://www.vidmology.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-vidmology"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Vidmology (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="1commerce" data-type="saas" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/1commerce.webp" alt="1Commerce screenshot" width="800" height="448" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-app-window mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>1Commerce</h2>
+                        <p class="mt-2">One-page shop builder for small businesses.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, Vue.js, Bootstrap</p>
+                        <div class="mt-auto pt-2"><a href="https://1commerce.qtecsolution.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-1commerce"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> 1Commerce (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="hireme" data-type="saas" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/hireme.webp" alt="HireMe screenshot" width="800" height="450" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-app-window mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>HireMe</h2>
+                        <p class="mt-2">Career portal with job posts, résumé management and a form builder.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, Vue.js, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://hireme.qtecsolution.net" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-hireme"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> HireMe (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="mono-marnaz-inventory" data-type="erp" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/mono-marnaz.webp" alt="Mono Marnaz Inventory screenshot" width="800" height="450" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-clipboard-list mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>Mono Marnaz Inventory</h2>
+                        <p class="mt-2">Inventory system for warehouses, products, suppliers and purchase orders.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel</p>
+                        <div class="mt-auto pt-2"><p class="flex min-h-11 items-center gap-2 text-muted"><svg class="icon icon-lock" aria-hidden="true"><use href="/assets/icons/ui.svg#lock"/></svg>Private system</p></div>
+                    </div>
+                </li>
+                <li id="paikarihat" data-type="ecommerce" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/paikarihat.webp" alt="Paikarihat screenshot" width="800" height="449" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-shopping-bag mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>Paikarihat</h2>
+                        <p class="mt-2">Wholesale store for businesses that buy in bulk.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://paikarihat.promisemart.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-paikarihat"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Paikarihat (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="aicontentpro" data-type="saas" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/aicontentpro.webp" alt="AIContentPro screenshot" width="800" height="444" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-app-window mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>AIContentPro</h2>
+                        <p class="mt-2">Writing and image generation tool with an AI chat interface.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel</p>
+                        <div class="mt-auto pt-2"><a href="https://aicontentpro.qtecsolution.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-aicontentpro"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> AIContentPro (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="dataghor" data-type="saas" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/dataghor.webp" alt="Dataghor screenshot" width="800" height="443" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-app-window mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>Dataghor</h2>
+                        <p class="mt-2">Subscription platform for datasets in PDF, Excel and video.</p>
+                        <div class="mt-auto pt-2"><a href="https://dataghor.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-dataghor"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Dataghor (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="plant-shop" data-type="ecommerce" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/plantshop.webp" alt="Plant Shop screenshot" width="800" height="370" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-shopping-bag mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>Plant Shop</h2>
+                        <p class="mt-2">Single-page store with a customisable layout and several payment gateways.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, Vue.js, Inertia.js</p>
+                        <div class="mt-auto pt-2"><a href="https://plantshop.qtecsolution.net" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-plant-shop"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Plant Shop (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="qtec-marketplace" data-type="ecommerce" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/qtecmarketplace.webp" alt="Qtec Marketplace screenshot" width="800" height="448" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-shopping-bag mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#shopping-bag"/></svg>Qtec Marketplace</h2>
+                        <p class="mt-2">Store for business software products and services.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, MySQL</p>
+                    </div>
+                </li>
+                <li id="turbo-ridez" data-type="web" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/tarbo-ridez.webp" alt="Turbo Ridez screenshot" width="800" height="372" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-globe mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Turbo Ridez</h2>
+                        <p class="mt-2">Transport booking website with Google Maps location tracking.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">React, Node.js, Express, Firebase</p>
+                        <div class="mt-auto pt-2"><a href="https://turbo-ridez.web.app" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-turbo-ridez"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Turbo Ridez (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="pharmachine" data-type="erp" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/pharmachine.webp" alt="Pharmachine screenshot" width="800" height="451" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-clipboard-list mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>Pharmachine</h2>
+                        <p class="mt-2">Production management for manufacturing, with real-time production data.</p>
+                        <div class="mt-auto pt-2"><a href="https://github.com/s1kopath/pharmachine" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-pharmachine"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>View code<span class="sr-only"> Pharmachine (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="takowa-pharmacy-management" data-type="erp" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/takwa-pharma.webp" alt="Takowa Pharmacy Management screenshot" width="509" height="252" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-clipboard-list mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#clipboard-list"/></svg>Takowa Pharmacy Management</h2>
+                        <p class="mt-2">Open-source pharmacy management system.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">PHP, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://github.com/s1kopath/Takowa-Pharmacy-Management" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-takowa-pharmacy-management"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>View code<span class="sr-only"> Takowa Pharmacy Management (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="pixwin" data-type="saas" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/pixwin.webp" alt="PixWin screenshot" width="800" height="449" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-app-window mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#app-window"/></svg>PixWin</h2>
+                        <p class="mt-2">Image converter for changing files from one format to another.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, MySQL, Tailwind CSS</p>
+                        <div class="mt-auto pt-2"><a href="https://pixwin.qtecsolution.net" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-pixwin"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> PixWin (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="daily-bangladesh-mirror" data-type="web" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/dailybangladeshmirror.webp" alt="Daily Bangladesh Mirror screenshot" width="800" height="370" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-globe mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Daily Bangladesh Mirror</h2>
+                        <p class="mt-2">Online news portal with an admin panel for managing content.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://daily-bangladeshmirror.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-daily-bangladesh-mirror"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Daily Bangladesh Mirror (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="megna-tv" data-type="web" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/megnatv.webp" alt="Megna TV screenshot" width="800" height="446" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-globe mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Megna TV</h2>
+                        <p class="mt-2">Online news portal for a local broadcaster in Bangladesh.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://megnatv.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-megna-tv"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Megna TV (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="cumilla24" data-type="web" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/cumilla24.webp" alt="Cumilla24 screenshot" width="800" height="447" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-globe mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Cumilla24</h2>
+                        <p class="mt-2">Local news portal for Cumilla, Bangladesh.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://cumilla24.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-cumilla24"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Cumilla24 (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="e-learning-and-earning" data-type="web" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/e-laeltd.webp" alt="E-Learning and Earning screenshot" width="800" height="368" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-globe mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>E-Learning and Earning</h2>
+                        <p class="mt-2">Company website for an IT training institute.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">PHP, MySQL, Bootstrap</p>
+                        <div class="mt-auto pt-2"><a href="https://e-laeltd.com" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-e-learning-and-earning"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> E-Learning and Earning (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+                <li id="global-fast-coder" data-type="web" class="card">
+                    <div class="card-shot"><img src="assets/images/projects/global-fast-coder.webp" alt="Global Fast Coder screenshot" width="800" height="370" loading="lazy" decoding="async"></div>
+                    <div class="flex grow flex-col p-6 pb-4">
+                        <h2 class="title-3 flex gap-2.5"><svg class="icon icon-globe mt-[.08em] text-brand" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Global Fast Coder</h2>
+                        <p class="mt-2">Company website for a software firm in Bangladesh.</p>
+                        <p class="mt-2 text-[.95rem] text-muted">Laravel, MySQL</p>
+                        <div class="mt-auto pt-2"><a href="https://globalfastcoder.com/" class="link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="project-global-fast-coder"><svg class="icon icon-external-link" aria-hidden="true"><use href="/assets/icons/ui.svg#external-link"/></svg>Visit site<span class="sr-only"> Global Fast Coder (opens in a new tab)</span></a></div>
+                    </div>
+                </li>
+            </ul>
         </div>
-    </header>
 
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="projects-group-title" data-aos="fade-up">Featured</h2>
-            <div class="projects-grid">
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            bKash Cattle Market is a microsite application that allows users to buy and book cattle. It
-                            is an In-App Web Application that launches on the bKash App. Technologies: Laravel, VueJs,
-                            InertiaJs, SPA, bKash PGW (v2), MinIO, Azure SSO, MySQL.
-                        </p>
-                        <p class="title">
-                            bKash Cattle Market
-                            <a href="https://cattle-market-dbd950.gitlab.io"
-                                title="https://cattle-market-dbd950.gitlab.io" aria-label="Visit bKash Cattle Market (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
+        <section id="contact" aria-labelledby="contact-title">
+            <div class="wrap pb-20 lg:pb-28">
+                <div class="contact on-dark rise">
+                    <div>
+                        <p class="font-semibold">Contact</p>
+                        <h2 id="contact-title" class="contact-title">Have a similar project? <span class="block">Let’s build it.</span></h2>
+                        <div class="contact-actions">
+                            <a href="https://wa.me/8801762979871?text=Hi%20Asaduzzaman%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." class="btn btn-white" target="_blank" rel="noopener noreferrer" data-goatcounter-click="whatsapp-contact"><svg class="icon icon-whatsapp" aria-hidden="true"><use href="/assets/icons/ui.svg#whatsapp"/></svg>Message on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+                            <a href="mailto:asaduzzaman.arob@gmail.com?subject=Project%20inquiry" class="btn btn-line" data-goatcounter-click="email-address"><svg class="icon icon-mail" aria-hidden="true"><use href="/assets/icons/ui.svg#mail"/></svg><span data-email>asaduzzaman.arob@gmail.com</span></a>
+                            <button type="button" class="btn btn-line btn-round" title="Copy email address" data-copy="asaduzzaman.arob@gmail.com" data-goatcounter-click="email-copy" hidden><svg class="icon icon-copy when-idle" aria-hidden="true"><use href="/assets/icons/ui.svg#copy"/></svg><svg class="icon icon-check when-copied" aria-hidden="true"><use href="/assets/icons/ui.svg#check"/></svg><span class="sr-only" data-copy-label aria-live="polite">Copy email address</span></button>
+                        </div>
                     </div>
-                    <img src="assets/images/projects/bkash-cattle-market.webp" alt="bKash Cattle Market screenshot" width="800" height="450" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Utshob is a service booking platform that allows users to book various services for events.
-                            Build the backend complete with Laravel, REST API, MySQL, Payment gateways and multiple
-                            third party services.
-                        </p>
-                        <p class="title">
-                            utshob.xyz
-                            <a href="https://www.utshob.xyz" title="https://www.utshob.xyz" aria-label="Visit utshob.xyz (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/utshob.webp" alt="utshob.xyz screenshot" width="800" height="450" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            TimeQ is a project management tool designed to streamline task planning, execution, and team
-                            collaboration for improved productivity. Built with Laravel, VueJs, REST API, Agora.io,
-                            Pusher, Firebase, and MySQL.
-                        </p>
-                        <p class="title">
-                            TimeQ
-                            <a href="https://timeq.io" title="https://timeq.io" aria-label="Visit TimeQ (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/timeq.webp" alt="TimeQ screenshot" width="800" height="369" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            RUCHI Explore Limitless is a travel and tourism-focused digital platform that showcases
-                            destinations, travel stories, videos, blogs, trip albums, and travel-related content. Built
-                            with Laravel, and MySQL.
-                        </p>
-                        <p class="title">
-                            RUCHI Explore Limitless
-                            <a href="https://www.ruchiexplorelimitless.com"
-                                title="https://www.ruchiexplorelimitless.com" aria-label="Visit RUCHI Explore Limitless (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/ruchiexplorelimitless.webp" alt="RUCHI Explore Limitless screenshot" width="800" height="399" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            A micro video streaming platform built using Laravel backend with REST API, Next.js
-                            frontend, integrated with S3 for storage and Google Authentication.
-                        </p>
-                        <p class="title">
-                            Vidmology
-                            <a href="https://www.vidmology.com" title="https://www.vidmology.com" aria-label="Visit Vidmology (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/vidmology.webp" alt="Vidmology screenshot" width="800" height="374" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Multivendor e-commerce with Multi-level Affiliate marketing, featuring REST API for
-                            Outlet POS and mobile App with PWA support. Technologies: Laravel, Next.Js,
-                            REST API, MySQL.
-                        </p>
-                        <p class="title">
-                            Nagadhat.com
-                            <a href="https://promisemart.com" title="https://promisemart.com" aria-label="Visit Nagadhat.com (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/nagadhat.webp" alt="Nagadhat.com screenshot" width="800" height="372" loading="lazy" decoding="async" />
+                    <ul>
+                        <li><a href="https://www.linkedin.com/in/asaduzzaman-arob" class="contact-link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="linkedin"><svg class="icon icon-linkedin" aria-hidden="true"><use href="/assets/icons/ui.svg#linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span><svg class="icon icon-arrow-up-right ml-auto" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a></li>
+                        <li><a href="https://t.me/+8801762979871" class="contact-link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="telegram"><svg class="icon icon-telegram" aria-hidden="true"><use href="/assets/icons/ui.svg#telegram"/></svg>Telegram<span class="sr-only"> (opens in a new tab)</span><svg class="icon icon-arrow-up-right ml-auto" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a></li>
+                        <li><a href="https://github.com/s1kopath" class="contact-link" target="_blank" rel="noopener noreferrer" data-goatcounter-click="github"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span><svg class="icon icon-arrow-up-right ml-auto" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-up-right"/></svg></a></li>
+                    </ul>
                 </div>
             </div>
+        </section>
+    </main>
 
-            <h2 class="projects-group-title" data-aos="fade-up">More projects</h2>
-            <div class="projects-grid">
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            A single page e-commerce website with dynamic customization and multiple payment gateways
-                            built using Laravel, VueJs, InertiaJs and MySQL.
-                        </p>
-                        <p class="title">
-                            Plant Shop
-                            <a href="https://plantshop.qtecsolution.net" title="https://plantshop.qtecsolution.net" aria-label="Visit Plant Shop (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/plantshop.webp" alt="Plant Shop screenshot" width="800" height="370" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            AMC-JMS is an ERP software for Ahmed Mashuque & Co., a leading audit firm in
-                            Bangladesh, built with PHP Laravel and MySQL.
-                        </p>
-                        <p class="title">
-                            Ahmed Mashuque & Co.
-                            <a href="https://jms.ahmedmashuque.com" title="https://jms.ahmedmashuque.com" aria-label="Visit Ahmed Mashuque &amp; Co. (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/jms-amc.webp" alt="Ahmed Mashuque &amp; Co. screenshot" width="800" height="494" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Dailybangladeshmirror.com is an online news portal in Bangladesh built with PHP Laravel,
-                            MySQL and features an admin panel for dynamic content management.
-                        </p>
-                        <p class="title">
-                            Daily Bangladesh Mirror
-                            <a href="https://daily-bangladeshmirror.com" title="https://daily-bangladeshmirror.com" aria-label="Visit Daily Bangladesh Mirror (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/dailybangladeshmirror.webp" alt="Daily Bangladesh Mirror screenshot" width="800" height="370" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Discover the innovative approach of E-Learning and Earning Ltd in revolutionizing online
-                            education and income generation using cutting edge technologies such as PHP, MySQL,
-                            HTML, CSS and Bootstrap.
-                        </p>
-                        <p class="title">
-                            E-Learning and Earning Ltd
-                            <a href="https://e-laeltd.com" title="https://e-laeltd.com" aria-label="Visit E-Learning and Earning Ltd (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/e-laeltd.webp" alt="E-Learning and Earning Ltd screenshot" width="800" height="368" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            A software development company based in Bangladesh, offering services in web development,
-                            mobile app development, and more. Built with PHP Laravel, MySQL.
-                        </p>
-                        <p class="title">
-                            GLOBAL FAST CODER
-                            <a href="https://globalfastcoder.com/" title="https://globalfastcoder.com/" aria-label="Visit GLOBAL FAST CODER (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/global-fast-coder.webp" alt="GLOBAL FAST CODER screenshot" width="800" height="370" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            An open-source pharmacy management system built with PHP, MySQL, HTML, and CSS.
-                        </p>
-                        <p class="title">
-                            Takowa Pharmacy Management
-                            <a href="https://github.com/s1kopath/Takowa-Pharmacy-Management"
-                                title="https://github.com/s1kopath/Takowa-Pharmacy-Management" aria-label="Visit Takowa Pharmacy Management (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/takwa-pharma.webp" alt="Takowa Pharmacy Management screenshot" width="509" height="252" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            A transportation booking website built with React.js, Node.js, Express.js, Firebase, and
-                            Bootstrap. Implemented google map to for real-time location tracking.
-                        </p>
-                        <p class="title">
-                            Turbo Ridez Transport Ltd.
-                            <a href="https://turbo-ridez.web.app" title="https://turbo-ridez.web.app" aria-label="Visit Turbo Ridez Transport Ltd. (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/tarbo-ridez.webp" alt="Turbo Ridez Transport Ltd. screenshot" width="800" height="372" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Paikarihat is a wholesale e-commerce platform built with Laravel, MySQL, and a custom
-                            template design to facilitate bulk purchases and streamline the procurement process for
-                            businesses.
-                        </p>
-                        <p class="title">
-                            Paikarihat
-                            <a href="https://paikarihat.promisemart.com" title="https://paikarihat.promisemart.com" aria-label="Visit Paikarihat (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/paikarihat.webp" alt="Paikarihat screenshot" width="800" height="449" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Dataghor is a data subscription platform offering datasets in PDF, Excel, and Video formats
-                            to registered users, with comprehensive admin management features.
-                        </p>
-                        <p class="title">
-                            Dataghor
-                            <a href="https://dataghor.com" title="https://dataghor.com" aria-label="Visit Dataghor (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/dataghor.webp" alt="Dataghor screenshot" width="800" height="443" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            A SaaS platform built with Laravel, featuring a chat interface with AI for content creation,
-                            image generation, and real-time conversations. The platform is open-source and customizable,
-                            providing a seamless creative and marketing experience for users.
-                        </p>
-                        <p class="title">
-                            AIContentPro
-                            <a href="https://aicontentpro.qtecsolution.com"
-                                title="https://aicontentpro.qtecsolution.com" aria-label="Visit AIContentPro (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/aicontentpro.webp" alt="AIContentPro screenshot" width="800" height="444" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Qtec Marketplace is a software purchasing website for businesses, featuring a wide
-                            range of software products and services from various vendors. The platform is built with
-                            Laravel, MySQL and a custom template design to provide a seamless user experience.
-                        </p>
-                        <p class="title">
-                            Qtec Marketplace
-                            <a href="https://qtecsolution.net" title="https://qtecsolution.net" aria-label="Visit Qtec Marketplace (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/qtecmarketplace.webp" alt="Qtec Marketplace screenshot" width="800" height="448" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            A comprehensive inventory management system built with Laravel, designed to efficiently
-                            manage warehouses, products, suppliers, and purchase orders.
-                        </p>
-                        <p class="title">
-                            Mono Marnaz Inventory
-                            <a href="https://dev.mono.business" title="https://dev.mono.business" aria-label="Visit Mono Marnaz Inventory (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/mono-marnaz.webp" alt="Mono Marnaz Inventory screenshot" width="800" height="450" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            1Commerce SaaS is the ultimate platform for SMEs to craft and launch high-converting single
-                            page shops with ease. Powered by PHP, Laravel, Vue.js, and Bootstrap.
-                        </p>
-                        <p class="title">
-                            1Commerce: One-Page Shop Builder
-                            <a href="https://1commerce.qtecsolution.com" title="https://1commerce.qtecsolution.com" aria-label="Visit 1Commerce: One-Page Shop Builder (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/1commerce.webp" alt="1Commerce: One-Page Shop Builder screenshot" width="800" height="448" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            PixWin is an image converter Laravel project that allows users to convert images from one
-                            format to another seamlessly. Built with Laravel, MySQL, tailwindcss and custom template.
-                        </p>
-                        <p class="title">
-                            PixWin
-                            <a href="https://pixwin.qtecsolution.net" title="https://pixwin.qtecsolution.net" aria-label="Visit PixWin (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/pixwin.webp" alt="PixWin screenshot" width="800" height="449" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            HireMe is a job management career portal SaaS built with Laravel, MySQL & VueJs. It is
-                            designed to facilitate job posting, resume management, dynamic form
-                            builder, etc.
-                        </p>
-                        <p class="title">
-                            HireMe
-                            <a href="https://hireme.qtecsolution.net" title="https://hireme.qtecsolution.net" aria-label="Visit HireMe (opens in a new tab)"
-                                target="_blank" rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/hireme.webp" alt="HireMe screenshot" width="800" height="450" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Cumilla24.com is a local online news portal for Cumilla, Bangladesh. Built with Laravel,
-                            MySQL and a custom template design to provide a seamless user experience.
-                        </p>
-                        <p class="title">
-                            Cumilla24.com
-                            <a href="https://cumilla24.com" title="https://cumilla24.com" aria-label="Visit Cumilla24.com (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/cumilla24.webp" alt="Cumilla24.com screenshot" width="800" height="447" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            megnatv.com is a local online news portal for Meghna TV, Bangladesh. Built with Laravel,
-                            MySQL and a custom template design to provide a seamless user experience.
-                        </p>
-                        <p class="title">
-                            megnatv.com
-                            <a href="https://megnatv.com" title="https://megnatv.com" aria-label="Visit megnatv.com (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/megnatv.webp" alt="megnatv.com screenshot" width="800" height="446" loading="lazy" decoding="async" />
-                </div>
-                <div class="projects-article-card" data-aos="fade-up">
-                    <div class="content">
-                        <p class="header">
-                            Pharmachine is a system to streamline production in manufacturing, enhancing efficiency by
-                            automating tasks and providing real-time production insights.
-                        </p>
-                        <p class="title">
-                            Pharmachine
-                            <a href="https://github.com/s1kopath/pharmachine"
-                                title="https://github.com/s1kopath/pharmachine" aria-label="Visit Pharmachine (opens in a new tab)" target="_blank"
-                                rel="noopener noreferrer">🔗</a>
-                        </p>
-                    </div>
-                    <img src="assets/images/projects/pharmachine.webp" alt="Pharmachine screenshot" width="800" height="451" loading="lazy" decoding="async" />
-                </div>
-            </div>
+    <footer class="site-end">
+        <div class="wrap flex flex-col gap-3 py-8 font-medium text-muted lg:flex-row lg:items-center lg:justify-between">
+            <p class="flex items-center gap-2"><svg class="icon icon-map-pin" aria-hidden="true"><use href="/assets/icons/ui.svg#map-pin"/></svg>Md. Asaduzzaman, Dhaka, Bangladesh</p>
+            <ul class="flex flex-wrap gap-x-6">
+                <li><a href="/prototypes" class="inline-flex min-h-11 items-center gap-2 hover:text-brand hover:underline hover:underline-offset-4"><svg class="icon icon-flask-conical" aria-hidden="true"><use href="/assets/icons/ui.svg#flask-conical"/></svg>Prototypes</a></li>
+                <li><a href="assets/cv/Md-Asaduzzaman-CV.pdf" class="inline-flex min-h-11 items-center gap-2 hover:text-brand hover:underline hover:underline-offset-4" download="Md-Asaduzzaman-CV.pdf" data-goatcounter-click="cv-download"><svg class="icon icon-download" aria-hidden="true"><use href="/assets/icons/ui.svg#download"/></svg>Download CV (PDF)</a></li>
+            </ul>
         </div>
-    </section>
+        <div class="skyline" aria-hidden="true"><svg class="skyline-far" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#far"/></svg><svg class="skyline-mid" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#mid"/></svg><svg class="skyline-front" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#front"/></svg><svg class="skyline-train" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#train"/></svg></div>
+    </footer>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container" data-aos="fade-up">
-            <h2>Let's Work Together</h2>
-            <p class="contact-description">
-                Open to remote senior roles and contract projects. Based in Dhaka (GMT+6), and I usually reply within
-                24 hours.
-            </p>
-            <p class="contact-email">
-                <a href="mailto:asaduzzaman.arob@gmail.com" data-goatcounter-click="email-address">asaduzzaman.arob@gmail.com</a>
-                <button type="button" class="copy-email" data-goatcounter-click="email-copy" data-email="asaduzzaman.arob@gmail.com"
-                    aria-label="Copy email address" title="Copy email address">
-                    <i class="far fa-copy" aria-hidden="true"></i>
-                </button>
-                <span class="copy-status visually-hidden" role="status"></span>
-            </p>
-            <div class="contact-content">
-                <div class="social-links">
-                    <a href="https://github.com/s1kopath" class="social-link" data-goatcounter-click="github" data-aos="flip-left" data-aos-delay="100"
-                        title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-github" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/in/asaduzzaman-arob" class="social-link" data-goatcounter-click="linkedin" data-aos="flip-left"
-                        data-aos-delay="200" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-linkedin" aria-hidden="true"></i>
-                    </a>
-                    <a href="mailto:asaduzzaman.arob@gmail.com" class="social-link" data-goatcounter-click="email-icon" data-aos="flip-left"
-                        data-aos-delay="300" title="Email" aria-label="Email">
-                        <i class="fas fa-envelope" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://wa.me/8801762979871" class="social-link" data-goatcounter-click="whatsapp-icon" data-aos="flip-left" data-aos-delay="400"
-                        title="WhatsApp" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://t.me/+8801762979871" class="social-link" data-goatcounter-click="telegram" data-aos="flip-left" data-aos-delay="500"
-                        title="Telegram" aria-label="Telegram" target="_blank" rel="noopener noreferrer">
-                        <i class="fab fa-telegram" aria-hidden="true"></i>
-                    </a>
-                    <a href="assets/cv/Md-Asaduzzaman-CV.pdf" class="social-link" data-goatcounter-click="cv-download" data-aos="flip-left"
-                        data-aos-delay="600" title="Download CV" aria-label="Download CV"
-                        download="Md-Asaduzzaman-CV.pdf">
-                        <i class="fas fa-file-arrow-down" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="signature" data-aos="fade-up">
-                <img src="assets/images/signature.png" alt="Signature" width="200">
-            </div>
-
-            <div class="copyright" data-aos="fade-up">
-                Copyright &copy;
-                <script>document.write(new Date().getFullYear())</script> — Made by Md. Asaduzzaman
-            </div>
-        </div>
-    </section>
-
-    <!-- Project screenshot viewer (opens when a project card is clicked) -->
-    <dialog class="image-viewer" aria-label="Project screenshot">
-        <button type="button" class="image-viewer-close" aria-label="Close">
-            <i class="fas fa-xmark" aria-hidden="true"></i>
-        </button>
-        <img alt="">
-        <p class="image-viewer-caption"></p>
-    </dialog>
-
-    <!-- Floating WhatsApp button -->
-    <a href="https://wa.me/8801762979871" class="whatsapp-float" data-goatcounter-click="whatsapp-float" target="_blank" rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
-        <i class="fab fa-whatsapp" aria-hidden="true"></i>
-    </a>
-
-    <script src="assets/js/aos.js"></script>
-    <script src="assets/js/lenis.min.js"></script>
-    <script src="assets/js/script.js"></script>
-    <script data-goatcounter="https://s1kopath.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+    <script src="assets/js/site.js" defer></script>
+    <script data-goatcounter="https://s1kopath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "CollectionPage",
-            "name": "Projects & Portfolio - Md. Asaduzzaman",
-            "description": "Browse through my collection of web development projects showcasing expertise in PHP Laravel, Vue.js, React.js, and Next.js.",
-            "author": {
-                "@type": "Person",
-                "name": "Md. Asaduzzaman",
-                "url": "https://s1kopath.github.io"
-            }
-        }
+{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Projects: SaaS, E-commerce and ERP | Md. Asaduzzaman",
+    "description": "Web products by Md. Asaduzzaman: SaaS platforms, online stores, ERP systems and news portals, mostly built with Laravel and Vue.js.",
+    "author": {
+        "@type": "Person",
+        "name": "Md. Asaduzzaman",
+        "url": "https://s1kopath.github.io"
+    }
+}
     </script>
 </body>
 
