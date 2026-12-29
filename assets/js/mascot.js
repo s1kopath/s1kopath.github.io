@@ -92,7 +92,7 @@ const follow = event => {
 /* What he says */
 
 let greeting; // the timer of the first hello, while that is on the screen
-let ending = false; // the contact section or the end of the page is on the screen
+let ending = false; // a part of the page where he steps aside is on the screen
 
 const pose = () => {
     const open = !talk.hidden;
@@ -173,21 +173,23 @@ const start = async () => {
     drawing.dataset.face = '';
     document.body.append(mascot);
 
-    // The contact section and the footer have links in this corner, so he steps aside there
-    const ends = new Map([...document.querySelectorAll('#contact, .site-end')].map(end => [end, false]));
-    const watch = new IntersectionObserver(entries => {
+    // The contact section and the footer have links in this corner, so he steps aside there.
+    // He also leaves it while he runs through "How a project starts" (runner.js), so there is only one of him.
+    const ends = new Map([...document.querySelectorAll('#contact, .site-end, [data-run]')].map(end => [end, false]));
+    const watch = margin => new IntersectionObserver(entries => {
         entries.forEach(entry => ends.set(entry.target, entry.isIntersecting));
         const now = [...ends.values()].includes(true);
         if (now === ending) return;
         ending = now;
         if (ending) hush();
         pose();
-    }, { rootMargin: '0px 0px -25% 0px' });
+    }, { rootMargin: margin });
 
     let met = false;
     try { met = sessionStorage.getItem('asad-said-hi') === '1'; } catch { /* private window: he has not met anyone */ }
     await wait(calm ? 0 : 1100);
-    ends.forEach((_, end) => watch.observe(end));
+    const [early, late] = [watch('0px'), watch('0px 0px -25% 0px')];
+    ends.forEach((_, end) => (end.matches('[data-run]') ? early : late).observe(end));
     if (met || scrollY > innerHeight) pose(); else await greet();
 
     addEventListener('scroll', () => { if (greeting && scrollY > innerHeight * .6) hush(); pose(); }, { passive: true });

@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "./hover.css";
 @import "./mascot.css";
+@import "./runner.css";
 @source "../*.html";
 @source "../assets/js/site.js";
 
@@ -543,13 +544,15 @@
         margin-top: 2.75rem;
 
         &::before, &::after { content: ""; position: absolute; inset: 0 auto 0 1.55rem; width: 3px; border-radius: 3px; background: #cfdcfa; }
-        &::after { background: var(--color-brand); transform-origin: 0 0; }
+        /* It fills as Asad runs along it: --fill comes from assets/js/runner.js, and without that the line is full */
+        &::after { background: var(--color-brand); transform-origin: 0 0; transform: scaleY(var(--fill, 1)); }
 
         @media (width >= 48rem) {
             grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
             /* The line ends at the third icon: two gaps and two of the three columns */
             &::before, &::after { inset: 1.55rem calc((100% - 4rem) / 3) auto 0; width: auto; height: 3px; }
+            &::after { transform: scaleX(var(--fill, 1)); }
         }
     }
 
@@ -949,9 +952,6 @@
             .job-2 { animation-range: cover 28% cover 39%; }
             .job-3 { animation-range: cover 32% cover 44%; }
         }
-
-        .steps::after { animation: run-down linear both; animation-timeline: view(); animation-range: entry 45% cover 48%; }
-        @media (width >= 48rem) { .steps::after { animation-name: run-across; } }
     }
 }
 
@@ -982,8 +982,6 @@
 @keyframes lamp { 0%, 44% { opacity: 0; } 47%, 93% { opacity: 1; } 96%, 100% { opacity: 0; } }
 @keyframes from-ask { from { opacity: .15; translate: -2.5rem 0; } }
 @keyframes from-reply { from { opacity: .15; translate: 2.5rem 0; } }
-@keyframes run-down { from { transform: scaleY(0); } }
-@keyframes run-across { from { transform: scaleX(0); } }
 
 /* Projects page: cards glide to their new places when a type is chosen */
 @media (prefers-reduced-motion: no-preference) {
