@@ -34,25 +34,23 @@
 <body class="flex min-h-dvh flex-col">
 
     <main class="grow">
+        <div class="opening">
         <section class="hero wrap" aria-labelledby="hero-title">
             <div>
-                <h1 id="hero-title" class="title-1">I build web products for growing businesses</h1>
-                <p class="lead mt-6 max-w-[34em]">I’m Md. Asaduzzaman, a senior Laravel and Vue developer. I plan, build and launch SaaS products, online shops and ERP systems.</p>
+                <h1 id="hero-title" class="hero-title">Software that <br><span class="text-brand">fits how your</span> <br>business works.</h1>
+                <p class="lead mt-6 max-w-[33em]">I’m <strong class="font-bold text-ink">Md.&nbsp;Asaduzzaman</strong>. I help business owners and founders <strong class="font-bold text-ink">work out what to build</strong>, plan it properly and get it delivered: online stores, booking platforms, inventory systems and custom business tools.</p>
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <a href="#contact" class="btn" data-goatcounter-click="hero-contact"><svg class="icon icon-message-square-text" aria-hidden="true"><use href="/assets/icons/ui.svg#message-square-text"/></svg>Discuss your project</a>
-                    <a href="#work" class="btn btn-soft" data-goatcounter-click="hero-work"><svg class="icon icon-briefcase" aria-hidden="true"><use href="/assets/icons/ui.svg#briefcase"/></svg>See my work</a>
+                    <a href="#work" class="btn btn-soft" data-goatcounter-click="hero-work"><svg class="icon icon-briefcase" aria-hidden="true"><use href="/assets/icons/ui.svg#briefcase"/></svg>See selected work</a>
                 </div>
-                <ul class="facts mt-9">
-                    <li><svg class="icon icon-layout-grid" aria-hidden="true"><use href="/assets/icons/ui.svg#layout-grid"/></svg>24 projects to browse</li>
-                    <li><svg class="icon icon-calendar-check" aria-hidden="true"><use href="/assets/icons/ui.svg#calendar-check"/></svg>Building since 2021</li>
-                    <li><svg class="icon icon-globe" aria-hidden="true"><use href="/assets/icons/ui.svg#globe"/></svg>Remote from Dhaka</li>
-                </ul>
             </div>
+            <a href="#services" class="cue" aria-label="Scroll down to what I can build" data-goatcounter-click="hero-scroll" data-cue><svg class="icon icon-arrow-down" aria-hidden="true"><use href="/assets/icons/ui.svg#arrow-down"/></svg></a>
             <div class="hero-pic" data-tilt>
-                <div class="hero-panel"><img src="assets/images/home/portrait.webp" alt="Md. Asaduzzaman, wearing glasses and a black shirt" width="800" height="800" fetchpriority="high"></div>
-                <div class="float float-wide" aria-hidden="true"><img src="assets/images/projects/hireme.webp" alt="" width="800" height="450" decoding="async"></div>
-                <div class="float float-phone" aria-hidden="true"><div class="reel"><img src="assets/images/home/cattle-1-small.webp" alt="" width="360" height="591" decoding="async"><img src="assets/images/home/cattle-2-small.webp" alt="" width="360" height="591" decoding="async"><img src="assets/images/home/cattle-3-small.webp" alt="" width="360" height="591" decoding="async"></div></div>
-                <button type="button" class="scene-toggle" aria-label="Pause the 3D animation" aria-pressed="false" hidden><svg class="icon icon-pause" aria-hidden="true"><use href="/assets/icons/ui.svg#pause"/></svg><svg class="icon icon-play" aria-hidden="true"><use href="/assets/icons/ui.svg#play"/></svg></button>
+                <div class="arch" aria-hidden="true"><svg viewBox="0 0 780 320" preserveAspectRatio="xMinYMax slice"><use class="city-far" href="/assets/images/skyline.svg#far" x="-31" width="1600" height="320"/><use class="city-mid" href="/assets/images/skyline.svg#mid" x="-31" width="1600" height="320"/></svg></div>
+                <svg class="hero-string" viewBox="0 0 1080 290" aria-hidden="true"><path d="M12 270Q540 262 1068 14"/><path class="twist" d="M12 270Q540 262 1068 14"/><circle cx="12" cy="270" r="9"/><circle cx="1068" cy="14" r="9"/></svg>
+                <img class="hero-me" src="assets/images/home/portrait-full.webp" alt="Md. Asaduzzaman, in glasses and a black shirt, hands folded" width="820" height="954" fetchpriority="high">
+                <p class="tag tag-1"><svg class="peg" viewBox="0 0 16 42" aria-hidden="true"><path class="peg-back" d="M8.6 1.5a1.5 1.5 0 0 1 3 0l1.9 13-1.6 25a1.7 1.7 0 0 1-3.3 0z"/><path d="M7.4 1.5a1.5 1.5 0 0 0-3 0l-1.9 13 1.6 25a1.7 1.7 0 0 0 3.3 0z"/><rect x="1.6" y="14.6" width="12.8" height="3.6" rx="1.8"/></svg><svg class="icon icon-trending-up" aria-hidden="true"><use href="/assets/icons/ui.svg#trending-up"/></svg>Ideas into revenue</p>
+                <p class="tag tag-2"><svg class="peg" viewBox="0 0 16 42" aria-hidden="true"><path class="peg-back" d="M8.6 1.5a1.5 1.5 0 0 1 3 0l1.9 13-1.6 25a1.7 1.7 0 0 1-3.3 0z"/><path d="M7.4 1.5a1.5 1.5 0 0 0-3 0l-1.9 13 1.6 25a1.7 1.7 0 0 0 3.3 0z"/><rect x="1.6" y="14.6" width="12.8" height="3.6" rx="1.8"/></svg><svg class="icon icon-clock-3" aria-hidden="true"><use href="/assets/icons/ui.svg#clock-3"/></svg>Replies within 24&nbsp;hours</p>
             </div>
         </section>
         <div class="slider wrap pt-4 pb-6" data-slider>
@@ -61,6 +59,7 @@
                 <ul class="tools" aria-hidden="true"><li><img src="assets/icons/tools/laravel.svg" alt="" width="23" height="24" decoding="async">Laravel</li><li><img src="assets/icons/tools/vue.svg" alt="" width="28" height="24" decoding="async">Vue.js</li><li><img src="assets/icons/tools/react.svg" alt="" width="27" height="24" decoding="async">React</li><li><img src="assets/icons/tools/nextjs.svg" alt="" width="24" height="24" decoding="async">Next.js</li><li><img src="assets/icons/tools/tailwindcss.svg" alt="" width="40" height="24" decoding="async">Tailwind CSS</li><li><img src="assets/icons/tools/mysql.svg" alt="" width="24" height="24" decoding="async">MySQL</li><li><img src="assets/icons/tools/docker.svg" alt="" width="33" height="24" decoding="async">Docker</li><li><img src="assets/icons/tools/aws.svg" alt="" width="40" height="24" decoding="async">AWS</li><li><img src="assets/icons/tools/php.svg" alt="" width="46" height="24" decoding="async">PHP</li><li><img src="assets/icons/tools/inertia.svg" alt="" width="42" height="24" decoding="async">Inertia.js</li><li><img src="assets/icons/tools/typescript.svg" alt="" width="24" height="24" decoding="async">TypeScript</li><li><img src="assets/icons/tools/postgres.svg" alt="" width="23" height="24" decoding="async">PostgreSQL</li><li><img src="assets/icons/tools/livewire.svg" alt="" width="21" height="24" decoding="async">Livewire</li><li><img src="assets/icons/tools/nodejs.svg" alt="" width="21" height="24" decoding="async">Node.js</li><li><img src="assets/icons/tools/redis.svg" alt="" width="28" height="24" decoding="async">Redis</li><li><img src="assets/icons/tools/mongodb.svg" alt="" width="11" height="24" decoding="async">MongoDB</li><li><img src="assets/icons/tools/google-cloud.svg" alt="" width="30" height="24" decoding="async">Google Cloud</li><li><img src="assets/icons/tools/digitalocean.svg" alt="" width="24" height="24" decoding="async">DigitalOcean</li></ul>
             </div>
             <button type="button" class="btn btn-soft slider-toggle" aria-pressed="false" hidden><svg class="icon icon-pause" aria-hidden="true"><use href="/assets/icons/ui.svg#pause"/></svg>Pause the moving logos</button>
+        </div>
         </div>
 
         <section id="services" class="wrap section" aria-labelledby="services-title">

@@ -83,50 +83,22 @@ if (!calm.matches) {
     }
 }
 
-// Opening picture: a 3D laptop and phone with real projects on their screens. A browser that cannot draw them,
-// or a visitor who saves data, sees two flat screens instead, which shift a little with the mouse.
+// The opening portrait turns a little towards the mouse
 const picture = document.querySelector('[data-tilt]');
-
-const canDraw = () => {
-    if (navigator.connection?.saveData) return false;
-    const gl = document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true });
-    gl?.getExtension('WEBGL_lose_context')?.loseContext();
-    return Boolean(gl);
-};
-
-if (picture && !calm.matches && canDraw()) {
-    const flat = () => picture.removeAttribute('data-3d');
-    const slow = setTimeout(flat, 5000);
-    const toggle = picture.querySelector('.scene-toggle');
-    picture.dataset['3d'] = 'wait';
-
-    // The portrait comes first
-    picture.querySelector('.hero-panel img').decode().catch(() => {}).then(() => import('./scene.js')).then(scene => scene.start(picture, {
-        laptopScreens: ['assets/images/projects/hireme.webp', 'assets/images/home/store-1000.webp'],
-        phoneScreens: [1, 2, 3].map(n => `assets/images/home/cattle-${n}-small.webp`),
-        onReady() {
-            clearTimeout(slow);
-            picture.dataset['3d'] = 'on';
-        },
-    })).then(devices => {
-        const pause = stop => {
-            toggle.setAttribute('aria-pressed', String(stop));
-            devices.pause(stop);
-        };
-        toggle.hidden = false;
-        toggle.addEventListener('click', () => pause(toggle.getAttribute('aria-pressed') !== 'true'));
-        calm.addEventListener('change', () => pause(calm.matches));
-    }).catch(() => {
-        clearTimeout(slow);
-        flat();
-    });
-}
 
 if (picture && !calm.matches && matchMedia('(hover: hover)').matches) {
     picture.closest('section').addEventListener('pointermove', event => {
         picture.style.setProperty('--x', (event.clientX / innerWidth * 2 - 1).toFixed(3));
         picture.style.setProperty('--y', (event.clientY / innerHeight * 2 - 1).toFixed(3));
     });
+}
+
+// The arrow at the bottom of the first screen has done its work once the page moves
+const cue = document.querySelector('[data-cue]');
+if (cue) {
+    const leave = () => cue.classList.toggle('is-away', scrollY > 60);
+    addEventListener('scroll', leave, { passive: true });
+    leave();
 }
 
 // Selected work: a project can sit under the next one. When the keyboard reaches a link in it, scroll back to it.
