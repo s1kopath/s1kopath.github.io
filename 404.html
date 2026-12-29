@@ -28,50 +28,56 @@
 
     <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/404.css">
 </head>
 
-<body class="flex min-h-dvh flex-col">
+<body class="lost flex min-h-dvh flex-col">
 
-    <main class="grow">
-        <div class="wrap grid items-center gap-10 pt-10 pb-20 lg:grid-cols-2 lg:pt-16">
-            <div>
-                <h1 class="title-1">This page does not exist</h1>
-                <p class="lead mt-5">The link may be old, or the address may have a typo.</p>
-                <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                    <a href="/" class="btn"><svg class="icon icon-house" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>Go to the homepage</a>
-                    <a href="/projects" class="btn btn-soft"><svg class="icon icon-layout-grid" aria-hidden="true"><use href="/assets/icons/ui.svg#layout-grid"/></svg>See all projects</a>
-                </div>
-            </div>
-            <p class="grid aspect-[16/10] place-items-center rounded-[2rem] bg-linear-160 from-[#cfddff] to-[#eaf0ff] text-[clamp(6rem,17vw,13rem)] leading-none font-extrabold tracking-[-0.06em] text-brand" aria-hidden="true" data-letters>404</p>
+    <main class="lost-text wrap grow">
+        <h1 class="title-1">There is no page here</h1>
+        <p class="lead">The link may be old, or the address may have a typo.</p>
+        <div class="lost-actions">
+            <a href="/" class="btn"><svg class="icon icon-house" aria-hidden="true"><use href="/assets/icons/ui.svg#house"/></svg>Go to the homepage</a>
+            <a href="/projects" class="btn btn-white"><svg class="icon icon-layout-grid" aria-hidden="true"><use href="/assets/icons/ui.svg#layout-grid"/></svg>See all projects</a>
         </div>
     </main>
 
     <footer class="site-end">
-        <div class="wrap flex flex-col gap-3 py-8 font-medium text-muted lg:flex-row lg:items-center lg:justify-between">
-            <p class="flex items-center gap-2"><svg class="icon icon-map-pin" aria-hidden="true"><use href="/assets/icons/ui.svg#map-pin"/></svg>Md. Asaduzzaman, Dhaka, Bangladesh</p>
-            <ul class="flex flex-wrap gap-x-6">
-                <li><a href="https://www.linkedin.com/in/asaduzzaman-arob" class="inline-flex min-h-11 items-center gap-2 hover:text-brand" target="_blank" rel="noopener noreferrer" data-goatcounter-click="linkedin"><svg class="icon icon-linkedin" aria-hidden="true"><use href="/assets/icons/ui.svg#linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
-                <li><a href="https://t.me/+8801762979871" class="inline-flex min-h-11 items-center gap-2 hover:text-brand" target="_blank" rel="noopener noreferrer" data-goatcounter-click="telegram"><svg class="icon icon-telegram" aria-hidden="true"><use href="/assets/icons/ui.svg#telegram"/></svg>Telegram<span class="sr-only"> (opens in a new tab)</span></a></li>
-                <li><a href="https://github.com/s1kopath" class="inline-flex min-h-11 items-center gap-2 hover:text-brand" target="_blank" rel="noopener noreferrer" data-goatcounter-click="github"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-                <li><a href="/prototypes" class="inline-flex min-h-11 items-center gap-2 hover:text-brand"><svg class="icon icon-flask-conical" aria-hidden="true"><use href="/assets/icons/ui.svg#flask-conical"/></svg>Prototypes</a></li>
-                <li><a href="/assets/cv/Md-Asaduzzaman-CV.pdf" class="inline-flex min-h-11 items-center gap-2 hover:text-brand" download="Md-Asaduzzaman-CV.pdf" data-goatcounter-click="cv-download"><svg class="icon icon-download" aria-hidden="true"><use href="/assets/icons/ui.svg#download"/></svg>Download CV (PDF)</a></li>
-            </ul>
-        </div>
         <div class="skyline" data-slider data-city>
-            <div class="city" data-slider-view aria-hidden="true">
-                <svg class="cloud cloud-1" viewBox="0 0 200 56"><use href="/assets/images/skyline.svg#cloud"/></svg><svg class="cloud cloud-2" viewBox="0 0 200 56"><use href="/assets/images/skyline.svg#cloud"/></svg><svg class="cloud cloud-3" viewBox="0 0 200 56"><use href="/assets/images/skyline.svg#cloud"/></svg>
-                <div class="layer layer-far"><svg viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#far"/></svg></div>
-                <div class="flock"><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg></div>
-                <div class="layer layer-mid"><svg viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#mid"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-1"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-2"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-3"/></svg></div>
-                <div class="layer layer-front"><svg viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#front"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-4"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-5"/></svg><svg class="train" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#train"/></svg><svg class="water" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#water-1"/></svg><svg class="water" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#water-2"/></svg></div>
-                <svg class="boat boat-1" viewBox="0 0 124 36"><use class="wake" href="/assets/images/skyline.svg#wake"/><use class="oar" href="/assets/images/skyline.svg#oar"/><use href="/assets/images/skyline.svg#boat"/><use class="rower" href="/assets/images/skyline.svg#rower"/></svg><svg class="boat boat-2" viewBox="0 0 124 36"><use class="wake" href="/assets/images/skyline.svg#wake"/><use class="oar" href="/assets/images/skyline.svg#oar"/><use href="/assets/images/skyline.svg#boat"/><use class="rower" href="/assets/images/skyline.svg#rower"/></svg><svg class="boat boat-3" viewBox="0 0 124 36"><use class="wake" href="/assets/images/skyline.svg#wake"/><use class="oar" href="/assets/images/skyline.svg#oar"/><use href="/assets/images/skyline.svg#boat"/><use class="rower" href="/assets/images/skyline.svg#rower"/></svg><svg class="boat boat-4" viewBox="0 0 124 36"><use class="wake" href="/assets/images/skyline.svg#wake"/><use class="oar" href="/assets/images/skyline.svg#oar"/><use href="/assets/images/skyline.svg#boat"/><use class="rower" href="/assets/images/skyline.svg#rower"/></svg>
+            <div class="city" data-slider-view>
+                <svg class="cloud cloud-1" aria-hidden="true" viewBox="0 0 200 56"><use href="/assets/images/skyline.svg#cloud"/></svg><svg class="cloud cloud-2" aria-hidden="true" viewBox="0 0 200 56"><use href="/assets/images/skyline.svg#cloud"/></svg><svg class="cloud cloud-3" aria-hidden="true" viewBox="0 0 200 56"><use href="/assets/images/skyline.svg#cloud"/></svg>
+                <div class="layer layer-far" aria-hidden="true"><svg viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#far"/></svg></div>
+                <div class="flock" aria-hidden="true"><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg><svg class="bird" viewBox="0 0 24 11"><use href="/assets/images/skyline.svg#bird"/></svg></div>
+                <div class="layer layer-mid" aria-hidden="true"><svg viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#mid"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-1"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-2"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-3"/></svg></div>
+                <div class="towers">
+                    <div class="tower" aria-hidden="true"><svg class="wide" viewBox="0 0 330 470"><use href="/assets/images/404.svg#four"/><use class="lamps" href="/assets/images/404.svg#four-lamps-1"/><use class="lamps" href="/assets/images/404.svg#four-lamps-2"/></svg><svg class="tall" viewBox="0 0 290 640"><use href="/assets/images/404.svg#four-tall"/><use class="lamps" href="/assets/images/404.svg#four-tall-lamps-1"/><use class="lamps" href="/assets/images/404.svg#four-tall-lamps-2"/></svg></div>
+                    <div class="tower" aria-hidden="true"><svg class="wide" viewBox="0 0 400 470"><use href="/assets/images/404.svg#zero"/><use class="lamps" href="/assets/images/404.svg#zero-lamps-1"/><use class="lamps" href="/assets/images/404.svg#zero-lamps-2"/></svg><svg class="tall" viewBox="0 0 360 640"><use href="/assets/images/404.svg#zero-tall"/><use class="lamps" href="/assets/images/404.svg#zero-tall-lamps-1"/><use class="lamps" href="/assets/images/404.svg#zero-tall-lamps-2"/></svg></div>
+                    <div class="tower" aria-hidden="true"><svg class="wide" viewBox="0 0 330 470"><use href="/assets/images/404.svg#four"/><use class="lamps" href="/assets/images/404.svg#four-lamps-3"/><use class="lamps" href="/assets/images/404.svg#four-lamps-4"/></svg><svg class="tall" viewBox="0 0 290 640"><use href="/assets/images/404.svg#four-tall"/><use class="lamps" href="/assets/images/404.svg#four-tall-lamps-3"/><use class="lamps" href="/assets/images/404.svg#four-tall-lamps-4"/></svg></div>
+                    <div class="zero mascot"><span class="mascot-asad"><img src="/assets/images/asad.svg" width="232" height="274" alt=""></span></div>
+                    <p class="zero-says" aria-live="polite">Not in here either.</p>
+                </div>
+                <div class="layer layer-front" aria-hidden="true"><svg viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#front"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-4"/></svg><svg class="lamps" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#lamps-5"/></svg><svg class="train" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#train"/></svg><svg class="water" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#water-1"/></svg><svg class="water" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice"><use href="/assets/images/skyline.svg#water-2"/></svg></div>
+                <svg class="boat boat-1" aria-hidden="true" viewBox="0 0 124 36"><use class="wake" href="/assets/images/skyline.svg#wake"/><use class="oar" href="/assets/images/skyline.svg#oar"/><use href="/assets/images/skyline.svg#boat"/><use class="rower" href="/assets/images/skyline.svg#rower"/></svg><svg class="boat boat-2" aria-hidden="true" viewBox="0 0 124 36"><use class="wake" href="/assets/images/skyline.svg#wake"/><use class="oar" href="/assets/images/skyline.svg#oar"/><use href="/assets/images/skyline.svg#boat"/><use class="rower" href="/assets/images/skyline.svg#rower"/></svg><svg class="boat boat-3" aria-hidden="true" viewBox="0 0 124 36"><use class="wake" href="/assets/images/skyline.svg#wake"/><use class="oar" href="/assets/images/skyline.svg#oar"/><use href="/assets/images/skyline.svg#boat"/><use class="rower" href="/assets/images/skyline.svg#rower"/></svg><svg class="boat boat-4" aria-hidden="true" viewBox="0 0 124 36"><use class="wake" href="/assets/images/skyline.svg#wake"/><use class="oar" href="/assets/images/skyline.svg#oar"/><use href="/assets/images/skyline.svg#boat"/><use class="rower" href="/assets/images/skyline.svg#rower"/></svg>
             </div>
             <button type="button" class="btn btn-soft slider-toggle" aria-pressed="false" hidden><svg class="icon icon-pause" aria-hidden="true"><use href="/assets/icons/ui.svg#pause"/></svg>Pause the moving city</button>
+        </div>
+        <div class="lost-links on-dark">
+            <div class="wrap">
+                <p><svg class="icon icon-map-pin" aria-hidden="true"><use href="/assets/icons/ui.svg#map-pin"/></svg>Md. Asaduzzaman, Dhaka, Bangladesh</p>
+                <ul>
+                    <li><a href="https://www.linkedin.com/in/asaduzzaman-arob" target="_blank" rel="noopener noreferrer" data-goatcounter-click="linkedin"><svg class="icon icon-linkedin" aria-hidden="true"><use href="/assets/icons/ui.svg#linkedin"/></svg>LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://t.me/+8801762979871" target="_blank" rel="noopener noreferrer" data-goatcounter-click="telegram"><svg class="icon icon-telegram" aria-hidden="true"><use href="/assets/icons/ui.svg#telegram"/></svg>Telegram<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="https://github.com/s1kopath" target="_blank" rel="noopener noreferrer" data-goatcounter-click="github"><svg class="icon icon-github" aria-hidden="true"><use href="/assets/icons/ui.svg#github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+                    <li><a href="/prototypes"><svg class="icon icon-flask-conical" aria-hidden="true"><use href="/assets/icons/ui.svg#flask-conical"/></svg>Prototypes</a></li>
+                    <li><a href="/assets/cv/Md-Asaduzzaman-CV.pdf" download="Md-Asaduzzaman-CV.pdf" data-goatcounter-click="cv-download"><svg class="icon icon-download" aria-hidden="true"><use href="/assets/icons/ui.svg#download"/></svg>Download CV (PDF)</a></li>
+                </ul>
+            </div>
         </div>
     </footer>
 
     <script src="/assets/js/site.js" defer></script>
     <script src="/assets/js/hover.js" defer></script>
+    <script src="/assets/js/404.js" type="module"></script>
     <script data-goatcounter="https://s1kopath.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 

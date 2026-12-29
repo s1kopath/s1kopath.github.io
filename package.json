@@ -2,7 +2,8 @@
   "name": "s1kopath-portfolio",
   "private": true,
   "scripts": {
-    "build": "tailwindcss -i src/site.css -o assets/css/site.css --minify",
+    "build": "tailwindcss -i src/site.css -o assets/css/site.css --minify && npm run build:404",
+    "build:404": "tailwindcss -i src/404.css -o assets/css/404.css --minify",
     "dev": "tailwindcss -i src/site.css -o assets/css/site.css --watch"
   },
   "devDependencies": {
