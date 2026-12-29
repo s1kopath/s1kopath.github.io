@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @import "./hover.css";
+@import "./mascot.css";
 @source "../*.html";
 @source "../assets/js/site.js";
 
