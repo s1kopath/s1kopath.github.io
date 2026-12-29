@@ -101,7 +101,7 @@ if (cue) {
     leave();
 }
 
-// Selected work: a project can sit under the next one. When the keyboard reaches a link in it, scroll back to it.
+// Featured Projects: a project can sit under the next one. When the keyboard reaches a link in it, scroll back to it.
 const cases = document.querySelector('[data-cases]');
 
 if (cases) {
