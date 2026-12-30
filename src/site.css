@@ -3,6 +3,7 @@
 @import "./mascot.css";
 @import "./runner.css";
 @source "../*.html";
+@source "../case-studies/*.html";
 @source "../assets/js/site.js";
 
 @font-face {
@@ -564,6 +565,16 @@
             .badge { position: absolute; inset: 0 auto auto 0; }
             &:last-child::before { content: ""; position: absolute; z-index: -1; inset: 1.6rem auto -1px 0; width: 3.25rem; background: var(--color-mist); }
         }
+    }
+
+    /* Case study: the old way of working, one step under the other on a line */
+    .flow {
+        display: grid;
+
+        li { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; padding-bottom: 2rem; }
+        li:last-child { padding-bottom: 0; }
+        li:not(:last-child)::before { content: ""; position: absolute; inset: 0 auto 0 1.55rem; width: 3px; background: #cfdcfa; }
+        .badge { position: relative; }
     }
 
     /* Common questions as a conversation: the question on the left, my reply on the right */
