@@ -1,6 +1,6 @@
-// Asad as a cartoon in the corner of the homepage. He comes up, waves and says hi, his eyes follow the mouse,
+// Asad as a cartoon in the corner of the homepage. He comes up, waves and says hi once the visitor has scrolled past the hero, his eyes follow the mouse,
 // and a click opens a few questions that he answers; the "Ask me" button on his shirt says so. The cross beside his head
-// sends him away for good (localStorage: asad-hidden). The drawing is assets/images/asad.svg; src/mascot.css moves its parts.
+// sends him away until the next visit (sessionStorage: asad-hidden, which ends with the tab). The drawing is assets/images/asad.svg; src/mascot.css moves its parts.
 // The answers repeat what the page says, so change them together with the page.
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -98,6 +98,8 @@ const follow = event => {
 
 let greeting; // the timer of the first hello, while that is on the screen
 let ending = false; // a part of the page where he steps aside is on the screen
+let met = false; // he has said hi, or the visitor has clicked him
+let metAt = 0; // how far down the page he said hi
 
 const pose = () => {
     const open = !talk.hidden;
@@ -135,10 +137,18 @@ const hush = () => {
     if (held && !asad.inert) asad.focus({ preventScroll: true });
 };
 
+// His words would cover the end of the moving list in the hero, so he waits until that is off the screen
+const pastHero = () => scrollY > innerHeight * .85;
+
+let waiting = false;
 const greet = async () => {
-    mascot.dataset.pose = 'up';
+    if (met || waiting || ending || !pastHero()) return;
+    waiting = true;
     await wait(500);
-    if (!talk.hidden || ending || gone.signal.aborted) return; // the visitor was faster
+    waiting = false;
+    if (met || !talk.hidden || ending || !pastHero() || gone.signal.aborted) return; // the visitor was faster, or has moved on
+    met = true;
+    metAt = scrollY;
     if (!calm) wave();
     show(`Hi, I’m Asad. ${matchMedia('(hover: hover)').matches ? 'Click' : 'Tap'} me if you have a question.`, false);
     const leave = () => { if (greeting) mascot.matches(':hover') ? greeting = setTimeout(leave, 2000) : hush(); };
@@ -147,6 +157,7 @@ const greet = async () => {
 };
 
 asad.addEventListener('click', () => {
+    met = true;
     if (!talk.hidden && !greeting) {
         hush();
         return face('wink', 700);
@@ -166,7 +177,7 @@ asks.addEventListener('click', event => {
 
 close.addEventListener('click', hush);
 bye.addEventListener('click', async () => {
-    try { localStorage.setItem('asad-hidden', '1'); } catch { /* then he is only gone from this page */ }
+    try { sessionStorage.setItem('asad-hidden', '1'); } catch { /* then he is only gone from this page */ }
     hush();
     gone.abort();
     asad.inert = bye.inert = true;
@@ -180,7 +191,10 @@ mascot.addEventListener('keydown', event => { if (event.key === 'Escape') hush()
 /* He comes in */
 
 const start = async () => {
-    try { if (localStorage.getItem('asad-hidden') === '1') return; } catch { /* nothing is remembered here, so he comes */ }
+    try {
+        localStorage.removeItem('asad-hidden'); // the cross used to hide him for good
+        if (sessionStorage.getItem('asad-hidden') === '1') return;
+    } catch { /* nothing is remembered here, so he comes */ }
     const answer = await fetch('/assets/images/asad.svg');
     if (!answer.ok) return;
     asad.innerHTML = `<span class="mascot-pic">${await answer.text()}</span><span class="mascot-cue">${icon('message-square-text')}<span>Ask me</span></span>`;
@@ -201,17 +215,17 @@ const start = async () => {
         pose();
     }, { rootMargin: margin });
 
-    let met = false;
-    try { met = sessionStorage.getItem('asad-said-hi') === '1'; } catch { /* private window: he has not met anyone */ }
+    try { met ||= sessionStorage.getItem('asad-said-hi') === '1'; } catch { /* private window: he has not met anyone */ }
     await wait(calm ? 0 : 1100);
     const [early, late] = [watch('0px'), watch('0px 0px -25% 0px')];
     ends.forEach((_, end) => (end.matches('[data-run]') ? early : late).observe(end));
     gone.signal.addEventListener('abort', () => { early.disconnect(); late.disconnect(); });
-    if (met || scrollY > innerHeight) pose(); else await greet();
     if (gone.signal.aborted) return;
+    pose();
+    greet();
 
     const live = { passive: true, signal: gone.signal };
-    addEventListener('scroll', () => { if (greeting && scrollY > innerHeight * .6) hush(); pose(); }, live);
+    addEventListener('scroll', () => { if (greeting && Math.abs(scrollY - metAt) > innerHeight * .6) hush(); pose(); greet(); }, live);
     narrow.addEventListener('change', pose, live);
     if (calm) return;
     addEventListener('pointermove', follow, live);
