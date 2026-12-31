@@ -577,6 +577,8 @@
         .badge { position: relative; }
     }
 
+    .flow-warm { li:not(:last-child)::before { background: #e9cf94; } .badge { background: #452e08; } }
+
     /* Common questions as a conversation: the question on the left, my reply on the right */
     .talks {
         display: grid;
